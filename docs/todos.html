@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Todos os produtos</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f4f4f6; color: #222; }
+  header { position: sticky; top: 0; background: #fff; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.1); z-index: 1; }
+  h1 { font-size: 18px; margin: 0 0 8px; }
+  .filtros { display: flex; gap: 8px; }
+  input, select { font-size: 16px; padding: 8px; border: 1px solid #ccc; border-radius: 8px; }
+  input { flex: 1; min-width: 0; }
+  #status { font-size: 13px; color: #666; margin-top: 6px; }
+  main { padding: 12px; max-width: 700px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 10px; padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .card h2 { font-size: 15px; margin: 0 0 4px; }
+  .info { font-size: 13px; color: #555; margin-bottom: 6px; }
+  .obs { font-size: 12px; color: #8a6d00; background: #fff8e0; padding: 4px 6px; border-radius: 6px; margin-bottom: 6px; }
+  pre { white-space: pre-wrap; font-family: inherit; font-size: 14px; background: #f7f7f7; padding: 8px; border-radius: 6px; margin: 0 0 8px; }
+  .botoes { display: flex; gap: 8px; }
+  .botoes button, .botoes a { flex: 1; text-align: center; font-size: 15px; padding: 10px; border-radius: 8px; border: 0; text-decoration: none; cursor: pointer; }
+  .copiar { background: #e8e8ee; color: #222; }
+  .enviar { background: #25d366; color: #fff; }
+  .copiado { background: #c8f0d4 !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📦 Todos os produtos</h1>
+  <div class="filtros">
+    <input id="busca" type="search" placeholder="Buscar produto...">
+    <select id="grupo"><option value="">Todos</option></select>
+  </div>
+  <div id="status">Carregando a planilha...</div>
+</header>
+<main id="lista"></main>
+
+<script>
+const PLANILHA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQZ19YbcBHt-8YrS3CHdi0QuYCia6-hjJyN-qaARDFTPNxsaOrB8l_XCMrrBrHyDktCXTrH_GCA2fsq/pub?gid=778268460&single=true&output=csv";
+const EMOJI = { "Nail": "💅", "Achados": "🔥" };
+const FRASE_INDICA = "💖 *Esse usamos aqui no studio!*";
+const RODAPE = "_⚠️ Preço e estoque podem mudar a qualquer momento._";
+
+let produtos = [];
+
+function lerCSV(texto) {
+  const linhas = []; let linha = []; let campo = ""; let aspas = false;
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (aspas) {
+      if (c === '"' && texto[i + 1] === '"') { campo += '"'; i++; }
+      else if (c === '"') aspas = false;
+      else campo += c;
+    } else if (c === '"') aspas = true;
+    else if (c === ",") { linha.push(campo); campo = ""; }
+    else if (c === "\n") { linha.push(campo); linhas.push(linha); linha = []; campo = ""; }
+    else if (c !== "\r") campo += c;
+  }
+  if (campo || linha.length) { linha.push(campo); linhas.push(linha); }
+  return linhas;
+}
+
+function numero(v) {
+  return parseFloat(String(v).replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".")) || 0;
+}
+
+function montarMensagem(p) {
+  const emoji = EMOJI[p.grupo] || "🛍️";
+  const partes = [`${emoji} *${p.titulo}*`, ""];
+  const atual = numero(p.preco), antigo = numero(p.preco_antigo);
+  if (antigo > atual && atual > 0) {
+    const off = Math.round((1 - atual / antigo) * 100);
+    partes.push(`De ~R$ ${p.preco_antigo}~ por *R$ ${p.preco}* (${off}% OFF)`);
+  } else if (p.preco) {
+    partes.push(`Por *R$ ${p.preco}*`);
+  }
+  if (p.cupom) partes.push(`🎟️ Cupom: *${p.cupom}*`);
+  if (p.indica) partes.push(FRASE_INDICA);
+  partes.push("", `🛒 ${p.link}`, "", RODAPE);
+  return partes.join("\n");
+}
+
+function mostrar() {
+  const busca = document.getElementById("busca").value.toLowerCase().trim();
+  const grupo = document.getElementById("grupo").value;
+  const lista = document.getElementById("lista");
+  lista.innerHTML = "";
+  const filtrados = produtos.filter(p =>
+    (!grupo || p.grupo === grupo) &&
+    (!busca || p.titulo.toLowerCase().includes(busca)));
+  document.getElementById("status").textContent =
+    `${filtrados.length} de ${produtos.length} produtos`;
+  for (const p of filtrados) {
+    const msg = montarMensagem(p);
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <h2></h2>
+      <div class="info"></div>
+      ${p.observacao ? '<div class="obs"></div>' : ""}
+      <pre></pre>
+      <div class="botoes">
+        <button class="copiar">📋 Copiar</button>
+        <a class="enviar" target="_blank">Enviar no WhatsApp</a>
+      </div>`;
+    card.querySelector("h2").textContent = p.titulo;
+    card.querySelector(".info").textContent = `${p.loja || ""} · ${p.grupo || ""} · R$ ${p.preco || "?"}`;
+    if (p.observacao) card.querySelector(".obs").textContent = "📝 " + p.observacao;
+    card.querySelector("pre").textContent = msg;
+    card.querySelector(".enviar").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    const botao = card.querySelector(".copiar");
+    botao.onclick = () => copiar(msg, botao);
+    lista.appendChild(card);
+  }
+}
+
+function copiar(texto, botao) {
+  const ok = () => { botao.textContent = "✅ Copiado"; botao.classList.add("copiado"); };
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(texto).then(ok, () => copiarAntigo(texto, ok));
+  } else copiarAntigo(texto, ok);
+}
+
+function copiarAntigo(texto, ok) {
+  const t = document.createElement("textarea");
+  t.value = texto; document.body.appendChild(t); t.select();
+  try { document.execCommand("copy"); ok(); } catch (e) { alert("Não consegui copiar"); }
+  t.remove();
+}
+
+fetch(PLANILHA + "&t=" + Date.now())
+  .then(r => r.text())
+  .then(texto => {
+    const linhas = lerCSV(texto);
+    const cab = linhas.shift().map(c => c.trim().toLowerCase());
+    produtos = linhas
+      .map(l => Object.fromEntries(cab.map((c, i) => [c, (l[i] || "").trim()])))
+      .filter(p => p.link && p.titulo);
+    const grupos = [...new Set(produtos.map(p => p.grupo).filter(Boolean))];
+    const sel = document.getElementById("grupo");
+    for (const g of grupos) sel.add(new Option(`${EMOJI[g] || ""} ${g}`, g));
+    mostrar();
+  })
+  .catch(() => {
+    document.getElementById("status").textContent = "Erro ao carregar a planilha. Recarregue a página.";
+  });
+
+document.getElementById("busca").oninput = mostrar;
+document.getElementById("grupo").onchange = mostrar;
+</script>
+</body>
+</html>
