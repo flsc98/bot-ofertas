@@ -1,12 +1,25 @@
 {
-  "nichos": [
+  "planilha_publicada": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQZ19YbcBHt-8YrS3CHdi0QuYCia6-hjJyN-qaARDFTPNxsaOrB8l_XCMrrBrHyDktCXTrH_GCA2fsq/pub",
+  "abas": {
+    "ofertas": 778268460,
+    "banco": 72993983,
+    "cupons": 1264063943
+  },
+  "link_cupons": "",
+  "preparar_amanha_a_partir_das": 12,
+  "horario_inicio": "08:00",
+  "horario_fim": "22:00",
+  "dias_sem_repetir": 2,
+  "dias_especiais": {
+    "2026-12-12": 20
+  },
+  "rodape": "⚠️ Preço e estoque podem mudar a qualquer momento.",
+  "grupos": [
     {
-      "id": "unhas",
+      "id": "Nail",
       "nome": "Ofertas Nail Designer",
       "emoji": "💅",
-      "ativo": true,
       "ofertas_por_dia": 12,
-      "planilha": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQZ19YbcBHt-8YrS3CHdi0QuYCia6-hjJyN-qaARDFTPNxsaOrB8l_XCMrrBrHyDktCXTrH_GCA2fsq/pub?gid=778268460&single=true&output=csv",
       "shopee": {
         "palavras_chave": [
           "esmalte em gel",
@@ -19,10 +32,14 @@
           "builder gel"
         ],
         "avaliacao_minima": 4.6,
-        "desconto_minimo": 10,
         "vendas_minimas": 100
-      },
-      "rodape": "⚠️ Preço e estoque podem mudar a qualquer momento."
+      }
+    },
+    {
+      "id": "Achados",
+      "nome": "Achados do Dia",
+      "emoji": "🔥",
+      "ofertas_por_dia": 12
     }
   ]
 }

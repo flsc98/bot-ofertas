@@ -1,11 +1,14 @@
 """
-Bot de ofertas para grupos de WhatsApp (modelo semiautomático).
+Bot de ofertas para grupos de WhatsApp (modelo semiautomático) — versão 2.
 
-Todo dia ele:
-  1. pega as ofertas de cada nicho (API da Shopee, se configurada, ou a planilha);
-  2. escolhe as melhores que ainda não foram postadas;
-  3. monta as mensagens prontas e gera a página docs/index.html,
-     com um botão "Enviar no WhatsApp" para cada oferta.
+O que ele faz:
+  1. lê a planilha (abas Ofertas, Banco e Cupons) e, se configurada, a API da Shopee;
+  2. à noite (depois das 12h) prepara as ofertas do DIA SEGUINTE; de manhã, as do dia;
+  3. escolhe de 10 a 12 ofertas por grupo (Nail, Achados...), em rodízio,
+     colocando primeiro os produtos do Banco com alerta POSTAR;
+  4. dá um horário sugerido para cada oferta e monta a mensagem fixa de cupons das 00:00;
+  5. se a planilha mudar, refaz a seleção do dia na próxima vez que rodar;
+  6. gera a página docs/index.html com botões "Copiar" e "Abrir no WhatsApp".
 
 Só usa bibliotecas que já vêm com o Python (não precisa instalar nada).
 """
@@ -18,6 +21,7 @@ import io
 import json
 import os
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -27,76 +31,155 @@ ARQ_CONFIG = BASE / "config.json"
 ARQ_ESTADO = BASE / "estado.json"
 ARQ_PAGINA = BASE / "docs" / "index.html"
 FUSO_BR = datetime.timezone(datetime.timedelta(hours=-3))
-DIAS_SEM_REPETIR = 30  # um produto não volta antes disso
 SHOPEE_URL = "https://open-api.affiliate.shopee.com.br/graphql"
+DIAS_SEMANA = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
+PALAVRAS_INTERNAS = ("conferir", "inflado", "verificar", "checar", "interno")
 
 
 # ---------------------------------------------------------------- utilidades
 
-def hoje() -> str:
-    return datetime.datetime.now(FUSO_BR).date().isoformat()
+def agora() -> datetime.datetime:
+    return datetime.datetime.now(FUSO_BR)
+
+
+def sem_acento(texto: str) -> str:
+    texto = unicodedata.normalize("NFKD", str(texto or ""))
+    return "".join(c for c in texto if not unicodedata.combining(c)).strip().lower()
+
+
+def numero(valor, padrao=0.0) -> float:
+    """Entende 32,90 / 32.90 / R$ 1.234,56 / 44%."""
+    t = str(valor or "").replace("R$", "").replace("%", "").replace(" ", "").strip()
+    if "," in t and "." in t:
+        t = t.replace(".", "")
+    t = t.replace(",", ".")
+    try:
+        return float(t)
+    except ValueError:
+        return padrao
 
 
 def reais(valor) -> str:
-    try:
-        v = float(str(valor).replace("R$", "").replace(",", ".").strip())
-    except ValueError:
+    v = numero(valor, None)
+    if v is None:
         return str(valor)
     return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-def numero(valor, padrao=0.0) -> float:
+def data_br(texto: str):
+    """'12/12/2026' -> date (ou None)."""
     try:
-        return float(str(valor).replace(",", ".").strip())
-    except (TypeError, ValueError):
-        return padrao
+        d, m, a = [int(x) for x in str(texto).strip().split("/")]
+        return datetime.date(a if a > 100 else 2000 + a, m, d)
+    except (ValueError, TypeError):
+        return None
 
 
 def baixar_texto(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "bot-ofertas/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "bot-ofertas/2.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read().decode("utf-8-sig")
 
 
+def ler_csv(texto: str) -> list:
+    linhas = []
+    for linha in csv.DictReader(io.StringIO(texto)):
+        linhas.append({sem_acento(k): (v or "").strip() for k, v in linha.items() if k})
+    return linhas
+
+
+def eh_exemplo(*textos) -> bool:
+    return any("exemplo" in sem_acento(t) for t in textos)
+
+
 def carregar_estado() -> dict:
+    estado = {}
     if ARQ_ESTADO.exists():
-        return json.loads(ARQ_ESTADO.read_text(encoding="utf-8"))
-    return {"postados": {}, "dia": None, "selecao": {}}
+        try:
+            estado = json.loads(ARQ_ESTADO.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            estado = {}
+    if not isinstance(estado.get("postados"), dict) or "dias" not in estado:
+        estado = {"postados": {}, "dias": {}}  # formato antigo: começa do zero
+    return estado
 
 
 def salvar_estado(estado: dict) -> None:
     ARQ_ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-# ---------------------------------------------------------------- fontes
+# ---------------------------------------------------------------- planilha
 
-def ofertas_da_planilha(nicho: dict) -> list:
-    origem = nicho.get("planilha", "").strip()
-    if not origem:
+def url_aba(config: dict, aba: str) -> str:
+    base = config.get("planilha_publicada", "").strip()
+    gid = config.get("abas", {}).get(aba)
+    if not base or gid in (None, ""):
+        return ""
+    return f"{base}?gid={gid}&single=true&output=csv"
+
+
+def oferta(link, titulo, preco, preco_antigo="", cupom="", observacao="", loja="", grupo="", origem="planilha"):
+    p, a = numero(preco), numero(preco_antigo)
+    desconto = round((1 - p / a) * 100) if a > p > 0 else 0
+    if desconto > 75:  # desconto alto demais costuma ser preço "inflado"
+        preco_antigo, desconto = "", 0
+    return {
+        "id": link, "link": link, "titulo": titulo, "preco": preco, "preco_antigo": preco_antigo,
+        "desconto": desconto, "cupom": cupom, "observacao": observacao, "loja": loja,
+        "grupo": grupo, "origem": origem, "imagem": "", "avaliacao": None, "vendidos": None,
+    }
+
+
+def ler_ofertas(config: dict) -> list:
+    url = url_aba(config, "ofertas")
+    if not url:
         return []
-    texto = baixar_texto(origem) if origem.startswith("http") else (BASE / origem).read_text(encoding="utf-8-sig")
-    ofertas = []
-    for linha in csv.DictReader(io.StringIO(texto)):
-        linha = {(k or "").strip().lower(): (v or "").strip() for k, v in linha.items()}
-        if not linha.get("link") or not linha.get("titulo"):
+    saida = []
+    for l in ler_csv(baixar_texto(url)):
+        if not l.get("link") or not l.get("titulo") or eh_exemplo(l["titulo"], l["link"]):
             continue
-        preco, antigo = numero(linha.get("preco")), numero(linha.get("preco_antigo"))
-        desconto = round((1 - preco / antigo) * 100) if antigo > preco > 0 else 0
-        ofertas.append({
-            "id": linha["link"],
-            "titulo": linha["titulo"],
-            "preco": linha.get("preco", ""),
-            "preco_antigo": linha.get("preco_antigo", ""),
-            "desconto": desconto,
-            "cupom": linha.get("cupom", ""),
-            "observacao": linha.get("observacao", ""),
-            "link": linha["link"],
-            "imagem": "",
-            "avaliacao": None,
-            "vendidos": None,
-        })
-    return ofertas  # a ordem da planilha é respeitada
+        saida.append(oferta(l["link"], l["titulo"], l.get("preco", ""), l.get("preco_antigo", ""),
+                            l.get("cupom", ""), l.get("observacao", ""), l.get("loja", ""), l.get("grupo", "")))
+    return saida
 
+
+def ler_banco(config: dict) -> list:
+    """Só os produtos do Banco com alerta POSTAR (e não reprovados)."""
+    url = url_aba(config, "banco")
+    if not url:
+        return []
+    saida = []
+    for l in ler_csv(baixar_texto(url)):
+        if sem_acento(l.get("alerta")) != "postar" or sem_acento(l.get("aprovado")) in ("nao", "n"):
+            continue
+        if not l.get("link") or not l.get("titulo") or eh_exemplo(l["titulo"], l["link"]):
+            continue
+        # a observação do Banco é anotação sua: não vai para a mensagem
+        o = oferta(l["link"], l["titulo"], l.get("preco_atual", ""), l.get("preco_normal", ""), "",
+                   "", l.get("loja", ""), l.get("grupo", ""), origem="banco")
+        saida.append(o)
+    return saida
+
+
+def ler_cupons(config: dict, dia: datetime.date) -> list:
+    url = url_aba(config, "cupons")
+    if not url:
+        return []
+    saida = []
+    for l in ler_csv(baixar_texto(url)):
+        if not (l.get("codigo") or l.get("observacao")) or eh_exemplo(l.get("codigo"), l.get("observacao")):
+            continue
+        if sem_acento(l.get("situacao")) == "vencido":
+            continue
+        validade = data_br(l.get("valido_ate"))
+        if validade and validade < dia:
+            continue
+        l["_validade"] = validade
+        saida.append(l)
+    return saida
+
+
+# ---------------------------------------------------------------- API Shopee (quando sair)
 
 def shopee_configurada() -> bool:
     return bool(os.environ.get("SHOPEE_APP_ID") and os.environ.get("SHOPEE_SECRET"))
@@ -108,12 +191,9 @@ def shopee_consulta(query: str) -> dict:
     ts = str(int(time.time()))
     assinatura = hashlib.sha256((app_id + ts + corpo + segredo).encode()).hexdigest()
     req = urllib.request.Request(
-        SHOPEE_URL,
-        data=corpo.encode(),
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"SHA256 Credential={app_id}, Timestamp={ts}, Signature={assinatura}",
-        },
+        SHOPEE_URL, data=corpo.encode(),
+        headers={"Content-Type": "application/json",
+                 "Authorization": f"SHA256 Credential={app_id}, Timestamp={ts}, Signature={assinatura}"},
     )
     with urllib.request.urlopen(req, timeout=30) as r:
         resposta = json.loads(r.read().decode())
@@ -122,9 +202,9 @@ def shopee_consulta(query: str) -> dict:
     return resposta["data"]
 
 
-def ofertas_da_shopee(nicho: dict) -> list:
-    regras = nicho.get("shopee", {})
-    vistos, ofertas = set(), []
+def ofertas_da_shopee(grupo: dict) -> list:
+    regras = grupo.get("shopee", {})
+    vistos, saida = set(), []
     for palavra in regras.get("palavras_chave", []):
         query = (
             "{ productOfferV2(keyword: %s, sortType: 2, page: 1, limit: 30) {"
@@ -133,7 +213,7 @@ def ofertas_da_shopee(nicho: dict) -> list:
         )
         try:
             nos = shopee_consulta(query)["productOfferV2"]["nodes"]
-        except Exception as erro:  # uma palavra com erro não derruba as outras
+        except Exception as erro:
             print(f"  ! falha ao buscar '{palavra}': {erro}")
             continue
         for n in nos:
@@ -141,58 +221,89 @@ def ofertas_da_shopee(nicho: dict) -> list:
             if item in vistos:
                 continue
             vistos.add(item)
-            avaliacao = numero(n.get("ratingStar"))
-            desconto = int(numero(n.get("priceDiscountRate")))
-            vendidos = int(numero(n.get("sales")))
-            if avaliacao < regras.get("avaliacao_minima", 0):
+            avaliacao, vendidos = numero(n.get("ratingStar")), int(numero(n.get("sales")))
+            if avaliacao < regras.get("avaliacao_minima", 0) or vendidos < regras.get("vendas_minimas", 0):
                 continue
-            if desconto < regras.get("desconto_minimo", 0):
-                continue
-            if vendidos < regras.get("vendas_minimas", 0):
-                continue
-            ofertas.append({
-                "id": item,
-                "titulo": n.get("productName", "").strip(),
-                "preco": n.get("priceMin", ""),
-                "preco_antigo": "",
-                "desconto": desconto,
-                "cupom": "",
-                "observacao": "",
-                "link": n.get("offerLink", ""),
-                "imagem": n.get("imageUrl", ""),
-                "avaliacao": avaliacao,
-                "vendidos": vendidos,
-                "_nota": desconto * 2 + min(vendidos, 5000) / 100 + numero(n.get("commissionRate")) * 100,
-            })
-    ofertas.sort(key=lambda o: o["_nota"], reverse=True)
-    return ofertas
+            o = oferta(n.get("offerLink", ""), n.get("productName", "").strip(), n.get("priceMin", ""),
+                       loja="Shopee", grupo=grupo["id"], origem="api")
+            o.update({"imagem": n.get("imageUrl", ""), "avaliacao": avaliacao, "vendidos": vendidos})
+            saida.append(o)
+    saida.sort(key=lambda o: (o["vendidos"] or 0), reverse=True)  # mais vendidos primeiro
+    return saida
 
 
 # ---------------------------------------------------------------- seleção
 
-def escolher(nicho: dict, ofertas: list, estado: dict) -> list:
-    postados = estado["postados"].setdefault(nicho["id"], {})
-    limite = (datetime.date.fromisoformat(hoje()) - datetime.timedelta(days=DIAS_SEM_REPETIR)).isoformat()
-    for chave in [k for k, dia in postados.items() if dia < limite]:
-        del postados[chave]  # liberado para voltar depois de 30 dias
-    novas = [o for o in ofertas if o["id"] not in postados and o["link"]]
-    escolhidas = novas[: int(nicho.get("ofertas_por_dia", 4))]
-    for o in escolhidas:
-        postados[o["id"]] = hoje()
-        o.pop("_nota", None)
-    return escolhidas
+def dia_alvo(config: dict) -> datetime.date:
+    """Depois do horário de virada (12h), prepara o dia seguinte."""
+    virada = int(config.get("preparar_amanha_a_partir_das", 12))
+    a = agora()
+    return a.date() + datetime.timedelta(days=1) if a.hour >= virada else a.date()
 
 
-# ---------------------------------------------------------------- mensagem e página
+def quantidade_do_dia(config: dict, grupo: dict, dia: datetime.date) -> int:
+    especiais = config.get("dias_especiais", {})
+    return int(especiais.get(dia.isoformat(), grupo.get("ofertas_por_dia", 12)))
 
-def montar_mensagem(o: dict, nicho: dict) -> str:
-    linhas = [f"{nicho.get('emoji', '🔥')} *{o['titulo']}*", ""]
-    if o.get("preco_antigo"):
-        linhas.append(f"De ~{reais(o['preco_antigo'])}~ por *{reais(o['preco'])}*")
-    else:
-        linhas.append(f"Por *{reais(o['preco'])}*" + (f" ({o['desconto']}% OFF)" if o.get("desconto") else ""))
-    if o.get("preco_antigo") and o.get("desconto"):
-        linhas[-1] += f" ({o['desconto']}% OFF)"
+
+def horarios(config: dict, n: int) -> list:
+    """Espalha n horários entre o início e o fim do dia (de 5 em 5 minutos)."""
+    def minutos(h):
+        hh, mm = h.split(":")
+        return int(hh) * 60 + int(mm)
+    ini, fim = minutos(config.get("horario_inicio", "08:00")), minutos(config.get("horario_fim", "22:00"))
+    if n <= 1:
+        return [f"{ini // 60:02d}:{ini % 60:02d}"][:n]
+    passo = (fim - ini) / (n - 1)
+    saida = []
+    for i in range(n):
+        m = int(round((ini + passo * i) / 5) * 5)
+        saida.append(f"{m // 60:02d}:{m % 60:02d}")
+    return saida
+
+
+def escolher(candidatas: list, postados: dict, dia: datetime.date, n: int, folga: int) -> list:
+    """Rodízio: Banco (POSTAR) primeiro; depois as nunca postadas, na ordem da planilha;
+    depois as postadas há mais tempo. Pula o que saiu nos últimos `folga` dias."""
+    limite = (dia - datetime.timedelta(days=folga)).isoformat()
+    hoje_iso = dia.isoformat()
+    vistos, livres, recentes = set(), [], []
+    for pos, o in enumerate(candidatas):
+        if not o["link"] or o["id"] in vistos:
+            continue
+        vistos.add(o["id"])
+        ultimo = postados.get(o["id"])
+        if ultimo and ultimo >= hoje_iso:
+            ultimo = ""  # marca de uma seleção antiga deste mesmo dia
+        prioridade = 0 if o["origem"] == "banco" else 1
+        item = (prioridade, ultimo or "", pos, o)
+        (recentes if ultimo and ultimo >= limite else livres).append(item)
+    livres.sort(key=lambda t: (t[0], t[1], t[2]))
+    recentes.sort(key=lambda t: (t[1], t[2]))  # se faltar, completa com as que saíram há mais tempo
+    return [t[3] for t in (livres + recentes)[:n]]
+
+
+def assinatura(dados) -> str:
+    return hashlib.sha256(json.dumps(dados, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+
+
+# ---------------------------------------------------------------- mensagens
+
+def observacao_publica(obs: str) -> str:
+    partes = [p.strip() for p in str(obs or "").split(";")]
+    return "; ".join(p for p in partes if p and not any(w in sem_acento(p) for w in PALAVRAS_INTERNAS))
+
+
+def montar_mensagem(o: dict, grupo: dict, config: dict) -> str:
+    topo = f"{grupo.get('emoji', '🔥')} *{o['titulo']}*"
+    if o["origem"] == "banco":
+        topo = "🚨 *BAIXOU O PREÇO!*\n" + topo
+    linhas = [topo, ""]
+    preco = f"*{reais(o['preco'])}*" if o.get("preco") else ""
+    if o.get("preco_antigo") and preco:
+        linhas.append(f"De ~{reais(o['preco_antigo'])}~ por {preco}" + (f" ({o['desconto']}% OFF)" if o.get("desconto") else ""))
+    elif preco:
+        linhas.append(f"Por {preco}")
     extras = []
     if o.get("avaliacao"):
         extras.append(f"⭐ {str(o['avaliacao']).replace('.', ',')}")
@@ -200,39 +311,75 @@ def montar_mensagem(o: dict, nicho: dict) -> str:
         extras.append(f"{o['vendidos']}+ vendidos")
     if extras:
         linhas.append(" | ".join(extras))
-    if o.get("observacao"):
-        linhas.append(f"✅ {o['observacao']}")
+    obs = observacao_publica(o.get("observacao"))
+    if obs:
+        linhas.append(f"✅ {obs}")
     if o.get("cupom"):
         linhas.append(f"🎟️ Cupom: *{o['cupom']}*")
-    linhas += ["", f"🛒 {o['link']}"]
-    if nicho.get("rodape"):
-        linhas += ["", f"_{nicho['rodape']}_"]
+    loja = o.get("loja") or ""
+    linhas += ["", f"🛒 {'Comprar na ' + loja + ': ' if loja else ''}{o['link']}"]
+    rodape = grupo.get("rodape", config.get("rodape", ""))
+    if rodape:
+        linhas += ["", f"_{rodape}_"]
     return "\n".join(linhas)
 
 
-def gerar_pagina(selecao: dict, nichos: dict, avisos: list) -> str:
-    dia_br = datetime.date.fromisoformat(hoje()).strftime("%d/%m/%Y")
-    blocos = []
-    for nid, ofertas in selecao.items():
-        nicho = nichos[nid]
-        cartoes = []
-        for i, o in enumerate(ofertas):
-            msg = montar_mensagem(o, nicho)
-            chave = f"{hoje()}-{nid}-{i}"
-            img = f'<img src="{html.escape(o["imagem"])}" alt="">' if o.get("imagem") else ""
-            cartoes.append(f"""
-      <div class="card" id="{chave}">
-        {img}
+def mensagem_cupons(config: dict, cupons: list, dia: datetime.date) -> str:
+    linhas = [f"🎟️ *CUPONS DO DIA — {dia.strftime('%d/%m')}*", ""]
+    if config.get("link_cupons"):
+        linhas += ["Pegue os cupons da Shopee *antes* de comprar 👇", config["link_cupons"], ""]
+    if cupons:
+        linhas.append("Cupons que encontramos:")
+        for c in cupons:
+            partes = [f"*{c['codigo']}*" if c.get("codigo") else ""]
+            if c.get("desconto"):
+                partes.append(c["desconto"])
+            if numero(c.get("compra_minima")):
+                partes.append(f"acima de {reais(c['compra_minima'])}")
+            if c.get("loja"):
+                partes.append(f"({c['loja']}{' · ' + c['categoria'] if c.get('categoria') else ''})")
+            if c.get("_validade"):
+                partes.append(f"até {c['_validade'].strftime('%d/%m')}")
+            linha = "• " + " ".join(p for p in partes if p)
+            if c.get("observacao"):
+                linha += f" — {c['observacao']}"
+            linhas.append(linha)
+        linhas.append("")
+    linhas.append("_Os cupons acabam rápido: resgate logo cedo!_")
+    return "\n".join(linhas)
+
+
+# ---------------------------------------------------------------- página
+
+def cartao(chave: str, msg: str, hora: str, alerta: str = "", destaque: bool = False) -> str:
+    alerta_html = f'<p class="alerta">⚠️ {html.escape(alerta)}</p>' if alerta else ""
+    return f"""
+      <div class="card{' fixo' if destaque else ''}" id="{chave}">
+        <div class="hora">⏰ Agendar para <b>{hora}</b></div>
+        {alerta_html}
         <pre>{html.escape(msg)}</pre>
         <div class="acoes">
-          <a class="zap" href="https://wa.me/?text={urllib.parse.quote(msg)}" onclick="marcar('{chave}')">Enviar no WhatsApp</a>
-          <button onclick="copiar(this, '{chave}')">Copiar</button>
+          <button class="principal" onclick="copiar(this, '{chave}')">Copiar</button>
+          <a class="zap" href="https://wa.me/?text={urllib.parse.quote(msg)}" onclick="marcar('{chave}')">Abrir no WhatsApp</a>
         </div>
         <textarea hidden>{html.escape(msg)}</textarea>
-      </div>""")
-        if not cartoes:
-            cartoes.append('<p class="vazio">Sem ofertas novas hoje. Adicione mais linhas na planilha.</p>')
-        blocos.append(f"<h2>{html.escape(nicho.get('emoji', ''))} {html.escape(nicho['nome'])}</h2>{''.join(cartoes)}")
+      </div>"""
+
+
+def gerar_pagina(dia: datetime.date, secoes: list, avisos: list) -> str:
+    titulo_dia = f"{DIAS_SEMANA[dia.weekday()]}, {dia.strftime('%d/%m/%Y')}"
+    gerado = agora().strftime("%d/%m às %H:%M")
+    blocos = []
+    for s in secoes:
+        g = s["grupo"]
+        cartoes = [cartao(f"{dia}-{g['id']}-cupons", s["msg_cupons"], "00:00", destaque=True)]
+        for i, (hora, o) in enumerate(s["itens"]):
+            alerta = "conferir o link antes de postar" if "conferir" in sem_acento(o.get("observacao")) else ""
+            cartoes.append(cartao(f"{dia}-{g['id']}-{i}", montar_mensagem(o, g, s["config"]), hora, alerta))
+        falta = s["pedidas"] - len(s["itens"])
+        extra = f'<p class="vazio">Faltaram {falta} ofertas: cadastre mais produtos deste grupo na planilha.</p>' if falta > 0 else ""
+        blocos.append(f"<h2>{html.escape(g.get('emoji', ''))} {html.escape(g['nome'])} "
+                      f"<small>({len(s['itens'])} ofertas)</small></h2>{''.join(cartoes)}{extra}")
     avisos_html = "".join(f'<p class="aviso">{html.escape(a)}</p>' for a in avisos)
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -240,27 +387,33 @@ def gerar_pagina(selecao: dict, nichos: dict, avisos: list) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Ofertas do dia</title>
+<title>Ofertas de {dia.strftime('%d/%m')}</title>
 <style>
-  body {{ font-family: system-ui, sans-serif; background:#f3f4f6; margin:0; padding:16px; color:#111; }}
-  h1 {{ font-size:1.3rem; margin:0 0 4px; }}
+  body {{ font-family: system-ui, sans-serif; background:#f3f4f6; margin:0; padding:16px; color:#111; max-width:640px; margin:auto; }}
+  h1 {{ font-size:1.3rem; margin:8px 0 4px; }}
   .sub {{ color:#555; margin:0 0 16px; font-size:.9rem; }}
   h2 {{ font-size:1.1rem; margin:24px 0 8px; }}
+  h2 small {{ color:#777; font-weight:normal; }}
   .card {{ background:#fff; border-radius:12px; padding:14px; margin-bottom:12px; box-shadow:0 1px 3px #0002; }}
-  .card img {{ width:100%; max-height:220px; object-fit:contain; border-radius:8px; }}
+  .card.fixo {{ border:2px solid #f59e0b; }}
   .card.feito {{ opacity:.45; }}
-  .card.feito .zap::after {{ content:" ✓"; }}
+  .card.feito .principal::after {{ content:" ✓"; }}
+  .hora {{ font-size:.95rem; color:#1d4ed8; }}
+  .alerta {{ color:#b45309; margin:6px 0 0; font-size:.9rem; }}
   pre {{ white-space:pre-wrap; font-family:inherit; font-size:.95rem; margin:8px 0 12px; }}
   .acoes {{ display:flex; gap:8px; }}
-  .zap {{ flex:1; text-align:center; background:#25d366; color:#fff; padding:12px; border-radius:10px; text-decoration:none; font-weight:600; }}
-  button {{ border:1px solid #ccc; background:#fff; border-radius:10px; padding:12px 14px; font-size:.95rem; }}
+  .acoes > * {{ flex:1; text-align:center; padding:12px; border-radius:10px; font-size:.95rem; font-weight:600; }}
+  .principal {{ background:#111; color:#fff; border:0; }}
+  .zap {{ background:#25d366; color:#fff; text-decoration:none; }}
   .aviso {{ background:#fff3cd; padding:10px; border-radius:8px; }}
   .vazio {{ color:#777; }}
+  .dica {{ background:#e0f2fe; padding:10px; border-radius:8px; font-size:.9rem; }}
 </style>
 </head>
 <body>
-<h1>Ofertas do dia</h1>
-<p class="sub">{dia_br} · toque em "Enviar no WhatsApp" e escolha o grupo</p>
+<h1>Ofertas de {titulo_dia}</h1>
+<p class="sub">Atualizada em {gerado}</p>
+<p class="dica">Para agendar: toque em <b>Copiar</b>, cole no grupo, <b>segure o botão de enviar</b> e escolha o horário indicado no cartão.</p>
 {avisos_html}
 {''.join(blocos)}
 <script>
@@ -283,31 +436,81 @@ def gerar_pagina(selecao: dict, nichos: dict, avisos: list) -> str:
 
 def main() -> None:
     config = json.loads(ARQ_CONFIG.read_text(encoding="utf-8"))
-    nichos = {n["id"]: n for n in config["nichos"] if n.get("ativo", True)}
+    grupos = config["grupos"]
+    padrao = grupos[0]["id"]
+    por_nome = {sem_acento(g["id"]): g for g in grupos}
     estado = carregar_estado()
+    dia = dia_alvo(config)
     avisos = []
+    print(f"Preparando ofertas de {dia.strftime('%d/%m/%Y')}")
 
-    if estado.get("dia") != hoje():  # só sorteia uma vez por dia
-        estado["dia"], estado["selecao"] = hoje(), {}
-        for nid, nicho in nichos.items():
-            print(f"Nicho: {nicho['nome']}")
-            ofertas = []
-            if shopee_configurada() and nicho.get("shopee"):
-                ofertas = ofertas_da_shopee(nicho)
-                print(f"  {len(ofertas)} ofertas da API Shopee")
-            try:
-                ofertas += ofertas_da_planilha(nicho)  # a planilha entra junto (ou sozinha, sem API)
-            except Exception as erro:
-                avisos.append(f"Não consegui ler a planilha de {nicho['nome']}: {erro}")
-            estado["selecao"][nid] = escolher(nicho, ofertas, estado)
-            print(f"  {len(estado['selecao'][nid])} escolhidas para hoje")
+    def tentar(nome, funcao, *args):
+        try:
+            return funcao(*args)
+        except Exception as erro:
+            avisos.append(f"Não consegui ler a aba {nome} da planilha: {erro}")
+            return []
+
+    banco = tentar("Banco", ler_banco, config)
+    ofertas = tentar("Ofertas", ler_ofertas, config)
+    cupons = tentar("Cupons", ler_cupons, config, dia)
+    if not config.get("link_cupons"):
+        avisos.append("Falta o link de afiliado da página de cupons da Shopee (campo link_cupons do config.json).")
+
+    candidatas = {g["id"]: [] for g in grupos}
+    for o in banco + ofertas:
+        g = por_nome.get(sem_acento(o["grupo"]) or sem_acento(padrao))
+        if not g:
+            avisos.append(f"O grupo \"{o['grupo']}\" (produto: {o['titulo']}) não existe no config.json.")
+            continue
+        candidatas[g["id"]].append(o)
+    if shopee_configurada():
+        for g in grupos:
+            if g.get("shopee"):
+                candidatas[g["id"]] += ofertas_da_shopee(g)
+
+    pedidas = {g["id"]: quantidade_do_dia(config, g, dia) for g in grupos}
+    marca = assinatura([candidatas, pedidas, config.get("dias_sem_repetir", 2)])
+    registro = estado["dias"].get(dia.isoformat())
+
+    if registro and registro.get("assinatura") == marca:
+        print("A planilha não mudou: mantendo a seleção já feita.")
     else:
-        print("As ofertas de hoje já foram escolhidas; só refazendo a página.")
+        print("Planilha nova ou alterada: fazendo a seleção." if registro else "Fazendo a seleção.")
+        postados = estado["postados"]
+        for k in [k for k, d in postados.items() if d == dia.isoformat()]:
+            del postados[k]  # desfaz a seleção anterior deste mesmo dia
+        selecao = {}
+        for g in grupos:
+            escolhidas = escolher(candidatas[g["id"]], postados, dia, pedidas[g["id"]],
+                                  int(config.get("dias_sem_repetir", 2)))
+            for o in escolhidas:
+                postados[o["id"]] = dia.isoformat()
+            selecao[g["id"]] = escolhidas
+            print(f"  {g['nome']}: {len(escolhidas)} de {pedidas[g['id']]}")
+        registro = {"assinatura": marca, "selecao": selecao}
+        estado["dias"][dia.isoformat()] = registro
 
-    selecao = {nid: estado["selecao"].get(nid, []) for nid in nichos}
+    # limpeza: guarda só os últimos dias de seleção e 90 dias de histórico
+    for d in sorted(estado["dias"])[:-3]:
+        del estado["dias"][d]
+    corte = (dia - datetime.timedelta(days=90)).isoformat()
+    estado["postados"] = {k: d for k, d in estado["postados"].items() if d >= corte}
+
+    secoes = []
+    msg_cupons = mensagem_cupons(config, cupons, dia)
+    for g in grupos:
+        itens = registro["selecao"].get(g["id"], [])
+        if not itens and not candidatas[g["id"]]:
+            continue  # grupo ainda sem produtos: não aparece
+        secoes.append({"grupo": g, "config": config, "msg_cupons": msg_cupons, "pedidas": pedidas[g["id"]],
+                       "itens": list(zip(horarios(config, len(itens)), itens))})
+
     ARQ_PAGINA.parent.mkdir(exist_ok=True)
-    ARQ_PAGINA.write_text(gerar_pagina(selecao, nichos, avisos), encoding="utf-8")
+    ARQ_PAGINA.write_text(gerar_pagina(dia, secoes, avisos), encoding="utf-8")
     salvar_estado(estado)
+    for a in avisos:
+        print("AVISO:", a)
     print(f"Página gerada em {ARQ_PAGINA}")
 
 
