@@ -5,7 +5,8 @@
     "banco": 72993983,
     "cupons": 1264063943
   },
-  "link_cupons": "",
+  "link_cupons": "https://s.shopee.com.br/20xVye5LLg",
+  "link_resgatar_codigo": "https://s.shopee.com.br/W8iBwj6k2",
   "preparar_amanha_a_partir_das": 12,
   "horario_inicio": "08:00",
   "horario_fim": "22:00",
@@ -20,6 +21,7 @@
       "nome": "Ofertas Nail Designer",
       "emoji": "💅",
       "ofertas_por_dia": 12,
+      "frase_indica": "💖 *Esse usamos aqui no studio!*",
       "shopee": {
         "palavras_chave": [
           "esmalte em gel",

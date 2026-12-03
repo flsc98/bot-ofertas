@@ -118,7 +118,7 @@ def url_aba(config: dict, aba: str) -> str:
     return f"{base}?gid={gid}&single=true&output=csv"
 
 
-def oferta(link, titulo, preco, preco_antigo="", cupom="", observacao="", loja="", grupo="", origem="planilha"):
+def oferta(link, titulo, preco, preco_antigo="", cupom="", observacao="", loja="", grupo="", origem="planilha", destaque="", indica=""):
     p, a = numero(preco), numero(preco_antigo)
     desconto = round((1 - p / a) * 100) if a > p > 0 else 0
     if desconto > 75:  # desconto alto demais costuma ser preço "inflado"
@@ -126,7 +126,7 @@ def oferta(link, titulo, preco, preco_antigo="", cupom="", observacao="", loja="
     return {
         "id": link, "link": link, "titulo": titulo, "preco": preco, "preco_antigo": preco_antigo,
         "desconto": desconto, "cupom": cupom, "observacao": observacao, "loja": loja,
-        "grupo": grupo, "origem": origem, "imagem": "", "avaliacao": None, "vendidos": None,
+        "grupo": grupo, "origem": origem, "destaque": destaque, "indica": indica, "imagem": "", "avaliacao": None, "vendidos": None,
     }
 
 
@@ -139,7 +139,8 @@ def ler_ofertas(config: dict) -> list:
         if not l.get("link") or not l.get("titulo") or eh_exemplo(l["titulo"], l["link"]):
             continue
         saida.append(oferta(l["link"], l["titulo"], l.get("preco", ""), l.get("preco_antigo", ""),
-                            l.get("cupom", ""), l.get("observacao", ""), l.get("loja", ""), l.get("grupo", "")))
+                            l.get("cupom", ""), l.get("observacao", ""), l.get("loja", ""), l.get("grupo", ""),
+                            destaque=l.get("destaque", ""), indica=l.get("indica", "")))
     return saida
 
 
@@ -156,7 +157,7 @@ def ler_banco(config: dict) -> list:
             continue
         # a observação do Banco é anotação sua: não vai para a mensagem
         o = oferta(l["link"], l["titulo"], l.get("preco_atual", ""), l.get("preco_normal", ""), "",
-                   "", l.get("loja", ""), l.get("grupo", ""), origem="banco")
+                   "", l.get("loja", ""), l.get("grupo", ""), origem="banco", indica=l.get("indica", ""))
         saida.append(o)
     return saida
 
@@ -295,29 +296,45 @@ def observacao_publica(obs: str) -> str:
 
 
 def montar_mensagem(o: dict, grupo: dict, config: dict) -> str:
+    """Modelo:
+        💅 *Título*
+
+        💰 De ~R$ 43,56~ por *R$ 16,99*
+        📉 61% OFF
+        ✨ destaque (coluna opcional)
+
+        💖 frase de indicação (coluna indica: Sim = frase padrão do grupo; ou escreva a frase)
+
+        👉 *Compre aqui:* link do produto
+
+        🎟️ Cupom: *CODIGO* (só quando a coluna cupom estiver preenchida)
+        Insira o código aqui antes de pagar: link de resgate
+
+        _⚠️ rodapé_
+    O link do produto vem ANTES do link de resgate porque o WhatsApp
+    mostra a foto do primeiro link da mensagem."""
     topo = f"{grupo.get('emoji', '🔥')} *{o['titulo']}*"
     if o["origem"] == "banco":
         topo = "🚨 *BAIXOU O PREÇO!*\n" + topo
     linhas = [topo, ""]
-    preco = f"*{reais(o['preco'])}*" if o.get("preco") else ""
-    if o.get("preco_antigo") and preco:
-        linhas.append(f"De ~{reais(o['preco_antigo'])}~ por {preco}" + (f" ({o['desconto']}% OFF)" if o.get("desconto") else ""))
-    elif preco:
-        linhas.append(f"Por {preco}")
-    extras = []
-    if o.get("avaliacao"):
-        extras.append(f"⭐ {str(o['avaliacao']).replace('.', ',')}")
-    if o.get("vendidos"):
-        extras.append(f"{o['vendidos']}+ vendidos")
-    if extras:
-        linhas.append(" | ".join(extras))
-    obs = observacao_publica(o.get("observacao"))
-    if obs:
-        linhas.append(f"✅ {obs}")
+    if o.get("preco"):
+        if o.get("preco_antigo"):
+            linhas.append(f"💰 De ~{reais(o['preco_antigo'])}~ por *{reais(o['preco'])}*")
+        else:
+            linhas.append(f"💰 Por *{reais(o['preco'])}*")
+    if o.get("desconto"):
+        linhas.append(f"📉 {o['desconto']}% OFF")
+    if o.get("destaque"):
+        linhas.append(f"✨ {o['destaque']}")
+    indica = (o.get("indica") or "").strip()
+    if indica and sem_acento(indica) not in ("nao", "n", "-"):
+        padrao = grupo.get("frase_indica", "💖 *Usamos e indicamos!*")
+        linhas += ["", padrao if sem_acento(indica) in ("sim", "s", "x") else f"💖 {indica}"]
+    linhas += ["", f"👉 *Compre aqui:* {o['link']}"]
     if o.get("cupom"):
-        linhas.append(f"🎟️ Cupom: *{o['cupom']}*")
-    loja = o.get("loja") or ""
-    linhas += ["", f"🛒 {'Comprar na ' + loja + ': ' if loja else ''}{o['link']}"]
+        linhas += ["", f"🎟️ Cupom: *{o['cupom']}*"]
+        if config.get("link_resgatar_codigo"):
+            linhas.append(f"Insira o código aqui antes de pagar: {config['link_resgatar_codigo']}")
     rodape = grupo.get("rodape", config.get("rodape", ""))
     if rodape:
         linhas += ["", f"_{rodape}_"]
@@ -327,11 +344,14 @@ def montar_mensagem(o: dict, grupo: dict, config: dict) -> str:
 def mensagem_cupons(config: dict, cupons: list, dia: datetime.date) -> str:
     linhas = [f"🎟️ *CUPONS DO DIA — {dia.strftime('%d/%m')}*", ""]
     if config.get("link_cupons"):
-        linhas += ["Pegue os cupons da Shopee *antes* de comprar 👇", config["link_cupons"], ""]
+        linhas += ["👉 Resgate os cupons da Shopee *antes* de comprar:", config["link_cupons"], ""]
+    cupons = [c for c in cupons if c.get("codigo")]
     if cupons:
-        linhas.append("Cupons que encontramos:")
+        linhas.append("🔑 *Cupons com código*")
+        if config.get("link_resgatar_codigo"):
+            linhas += ["Insira o código aqui:", config["link_resgatar_codigo"]]
         for c in cupons:
-            partes = [f"*{c['codigo']}*" if c.get("codigo") else ""]
+            partes = [f"*{c['codigo']}*"]
             if c.get("desconto"):
                 partes.append(c["desconto"])
             if numero(c.get("compra_minima")):
@@ -455,14 +475,17 @@ def main() -> None:
     ofertas = tentar("Ofertas", ler_ofertas, config)
     cupons = tentar("Cupons", ler_cupons, config, dia)
     if not config.get("link_cupons"):
-        avisos.append("Falta o link de afiliado da página de cupons da Shopee (campo link_cupons do config.json).")
+        avisos.append("Falta o link da página de cupons da Shopee (campo link_cupons do config.json).")
 
     candidatas = {g["id"]: [] for g in grupos}
     for o in banco + ofertas:
-        g = por_nome.get(sem_acento(o["grupo"]) or sem_acento(padrao))
-        if not g:
-            avisos.append(f"O grupo \"{o['grupo']}\" (produto: {o['titulo']}) não existe no config.json.")
-            continue
+        chave = sem_acento(o["grupo"]) or sem_acento(padrao)
+        g = por_nome.get(chave)
+        if not g:  # grupo novo escrito na planilha: cria sozinho, com o padrão
+            g = {"id": o["grupo"].strip(), "nome": o["grupo"].strip(), "emoji": "🔥", "ofertas_por_dia": 12}
+            grupos.append(g)
+            por_nome[chave] = g
+            candidatas[g["id"]] = []
         candidatas[g["id"]].append(o)
     if shopee_configurada():
         for g in grupos:
