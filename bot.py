@@ -386,7 +386,7 @@ def cartao(chave: str, msg: str, hora: str, alerta: str = "", destaque: bool = F
       </div>"""
 
 
-def gerar_pagina(dia: datetime.date, secoes: list, avisos: list) -> str:
+def gerar_pagina(dia: datetime.date, secoes: list, avisos: list, config: dict) -> str:
     titulo_dia = f"{DIAS_SEMANA[dia.weekday()]}, {dia.strftime('%d/%m/%Y')}"
     gerado = agora().strftime("%d/%m às %H:%M")
     blocos = []
@@ -401,6 +401,22 @@ def gerar_pagina(dia: datetime.date, secoes: list, avisos: list) -> str:
         blocos.append(f"<h2>{html.escape(g.get('emoji', ''))} {html.escape(g['nome'])} "
                       f"<small>({len(s['itens'])} ofertas)</small></h2>{''.join(cartoes)}{extra}")
     avisos_html = "".join(f'<p class="aviso">{html.escape(a)}</p>' for a in avisos)
+    links_js = json.dumps({"cupons": config.get("link_cupons", ""), "codigo": config.get("link_resgatar_codigo", "")})
+    relampago = """
+<details class="card relampago">
+  <summary>⚡ Saiu um cupom agora? Monte a mensagem aqui</summary>
+  <label>Código (deixe vazio se for só resgatar na página)<input id="rc_codigo" placeholder="EX: BELEZA15"></label>
+  <label>Desconto<input id="rc_desc" placeholder="EX: R$ 20 off ou 15% off"></label>
+  <label>Compra mínima<input id="rc_min" placeholder="EX: 49,00"></label>
+  <label>Vale até<input id="rc_ate" placeholder="EX: hoje às 23h59 ou acabar"></label>
+  <label>Observação<input id="rc_obs" placeholder="EX: só para itens de beleza"></label>
+  <button class="principal" onclick="montarCupom()">Montar mensagem</button>
+  <pre id="rc_msg"></pre>
+  <div class="acoes" id="rc_acoes" hidden>
+    <button class="principal" onclick="copiarCupom(this)">Copiar</button>
+    <a class="zap" id="rc_zap" href="#">Abrir no WhatsApp</a>
+  </div>
+</details>"""
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -427,6 +443,10 @@ def gerar_pagina(dia: datetime.date, secoes: list, avisos: list) -> str:
   .zap {{ background:#25d366; color:#fff; text-decoration:none; }}
   .aviso {{ background:#fff3cd; padding:10px; border-radius:8px; }}
   .vazio {{ color:#777; }}
+  .relampago summary {{ font-weight:600; cursor:pointer; }}
+  .relampago label {{ display:block; font-size:.85rem; color:#444; margin-top:10px; }}
+  .relampago input {{ display:block; width:100%; box-sizing:border-box; padding:10px; margin-top:4px; border:1px solid #ccc; border-radius:8px; font-size:1rem; }}
+  .relampago > button {{ width:100%; margin-top:12px; padding:12px; border-radius:10px; font-weight:600; }}
   .dica {{ background:#e0f2fe; padding:10px; border-radius:8px; font-size:.9rem; }}
 </style>
 </head>
@@ -435,8 +455,34 @@ def gerar_pagina(dia: datetime.date, secoes: list, avisos: list) -> str:
 <p class="sub">Atualizada em {gerado}</p>
 <p class="dica">Para agendar: toque em <b>Copiar</b>, cole no grupo, <b>segure o botão de enviar</b> e escolha o horário indicado no cartão.</p>
 {avisos_html}
+{relampago}
 {''.join(blocos)}
 <script>
+  const LINKS = {links_js};
+  function montarCupom() {{
+    const v = id => document.getElementById(id).value.trim();
+    const codigo = v("rc_codigo"), desc = v("rc_desc"), min = v("rc_min"), ate = v("rc_ate"), obs = v("rc_obs");
+    const l = ["⚡ *CUPOM RELÂMPAGO NA SHOPEE!*", ""];
+    if (desc) l.push("🎟️ *" + desc + "*" + (min ? " em compras acima de R$ " + min.replace(/^R\\$\\s*/, "") : ""));
+    else if (min) l.push("🎟️ Compras acima de R$ " + min.replace(/^R\\$\\s*/, ""));
+    if (ate) l.push("⏰ Vale até " + ate);
+    if (obs) l.push("ℹ️ " + obs);
+    l.push("");
+    if (codigo) {{
+      l.push("🔑 Código: *" + codigo.toUpperCase() + "*");
+      if (LINKS.codigo) l.push("👉 Insira o código aqui: " + LINKS.codigo);
+    }} else if (LINKS.cupons) {{
+      l.push("👉 Resgate aqui: " + LINKS.cupons);
+    }}
+    l.push("", "_Corre que esses cupons acabam rápido!_");
+    const msg = l.join("\\n");
+    document.getElementById("rc_msg").textContent = msg;
+    document.getElementById("rc_zap").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    document.getElementById("rc_acoes").hidden = false;
+  }}
+  function copiarCupom(b) {{
+    navigator.clipboard.writeText(document.getElementById("rc_msg").textContent).then(() => b.textContent = "Copiado!");
+  }}
   function salvar(k) {{ try {{ localStorage.setItem(k, "1"); }} catch (e) {{}} }}
   function marcar(k) {{ salvar(k); document.getElementById(k).classList.add("feito"); }}
   function copiar(botao, k) {{
@@ -530,7 +576,7 @@ def main() -> None:
                        "itens": list(zip(horarios(config, len(itens)), itens))})
 
     ARQ_PAGINA.parent.mkdir(exist_ok=True)
-    ARQ_PAGINA.write_text(gerar_pagina(dia, secoes, avisos), encoding="utf-8")
+    ARQ_PAGINA.write_text(gerar_pagina(dia, secoes, avisos, config), encoding="utf-8")
     salvar_estado(estado)
     for a in avisos:
         print("AVISO:", a)
