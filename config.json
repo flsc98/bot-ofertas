@@ -5,8 +5,8 @@
       "nome": "Ofertas Nail Designer",
       "emoji": "💅",
       "ativo": true,
-      "ofertas_por_dia": 4,
-      "planilha": "planilhas/unhas.csv",
+      "ofertas_por_dia": 12,
+      "planilha": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQZ19YbcBHt-8YrS3CHdi0QuYCia6-hjJyN-qaARDFTPNxsaOrB8l_XCMrrBrHyDktCXTrH_GCA2fsq/pub?gid=778268460&single=true&output=csv",
       "shopee": {
         "palavras_chave": [
           "esmalte em gel",
