@@ -1,0 +1,67 @@
+{
+  "postados": {
+    "unhas": {
+      "https://s.shopee.com.br/EXEMPLO1": "2026-12-03",
+      "https://s.shopee.com.br/EXEMPLO2": "2026-12-03",
+      "https://s.shopee.com.br/EXEMPLO3": "2026-12-03",
+      "https://s.shopee.com.br/EXEMPLO4": "2026-12-03"
+    }
+  },
+  "dia": "2026-12-03",
+  "selecao": {
+    "unhas": [
+      {
+        "id": "https://s.shopee.com.br/EXEMPLO1",
+        "titulo": "EXEMPLO - Cabine LED UV 48W",
+        "preco": "49.90",
+        "preco_antigo": "89.90",
+        "desconto": 44,
+        "cupom": "",
+        "observacao": "Seca gel em 30s",
+        "link": "https://s.shopee.com.br/EXEMPLO1",
+        "imagem": "",
+        "avaliacao": null,
+        "vendidos": null
+      },
+      {
+        "id": "https://s.shopee.com.br/EXEMPLO2",
+        "titulo": "EXEMPLO - Kit 6 esmaltes em gel",
+        "preco": "39.90",
+        "preco_antigo": "59.90",
+        "desconto": 33,
+        "cupom": "UNHA10",
+        "observacao": "",
+        "link": "https://s.shopee.com.br/EXEMPLO2",
+        "imagem": "",
+        "avaliacao": null,
+        "vendidos": null
+      },
+      {
+        "id": "https://s.shopee.com.br/EXEMPLO3",
+        "titulo": "EXEMPLO - Alicate de cutícula inox",
+        "preco": "24.90",
+        "preco_antigo": "",
+        "desconto": 0,
+        "cupom": "",
+        "observacao": "Corte preciso",
+        "link": "https://s.shopee.com.br/EXEMPLO3",
+        "imagem": "",
+        "avaliacao": null,
+        "vendidos": null
+      },
+      {
+        "id": "https://s.shopee.com.br/EXEMPLO4",
+        "titulo": "EXEMPLO - 500 tips de fibra",
+        "preco": "19.90",
+        "preco_antigo": "29.90",
+        "desconto": 33,
+        "cupom": "",
+        "observacao": "",
+        "link": "https://s.shopee.com.br/EXEMPLO4",
+        "imagem": "",
+        "avaliacao": null,
+        "vendidos": null
+      }
+    ]
+  }
+}
