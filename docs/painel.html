@@ -32,12 +32,21 @@
   .copiar { background: #e8e8ee; color: #222; }
   .enviar { background: #25d366; color: #fff; }
   .copiado { background: #c8f0d4 !important; }
+  #montar { overflow-y: auto; }
+  .form { background: #fff; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .form label { font-size: 13px; color: #555; display: flex; flex-direction: column; gap: 4px; }
+  .form .linha { display: flex; gap: 8px; }
+  .form .linha label { flex: 1; min-width: 0; }
+  .form label.check { flex-direction: row; align-items: center; gap: 8px; font-size: 15px; color: #222; }
+  .dica { font-size: 12px; color: #777; margin: 0; }
+  .limpar { background: none; border: 0; color: #c00; font-size: 14px; padding: 8px; cursor: pointer; }
 </style>
 </head>
 <body>
 <nav>
-  <button data-aba="hoje">📅 Ofertas do dia</button>
-  <button data-aba="todos">📦 Todos os produtos</button>
+  <button data-aba="hoje">📅 Do dia</button>
+  <button data-aba="todos">📦 Todos</button>
+  <button data-aba="montar">✏️ Montar</button>
 </nav>
 <section id="hoje" class="aba"><iframe id="quadro" title="Ofertas do dia"></iframe></section>
 <section id="todos" class="aba">
@@ -49,6 +58,30 @@
   <div id="status">Carregando a planilha...</div>
 </header>
 <main id="lista"></main>
+</section>
+<section id="montar" class="aba">
+<main>
+  <div class="form">
+    <p class="dica">Achou uma promoção agora? Cole o link de afiliado e preencha o resto. A mensagem aparece pronta embaixo.</p>
+    <label>Link de afiliado *<input id="m_link" type="url" placeholder="https://s.shopee.com.br/..."></label>
+    <label>Nome do produto *<input id="m_titulo" placeholder="Ex.: Cabine LED UV 48W"></label>
+    <div class="linha">
+      <label>Preço agora *<input id="m_preco" inputmode="decimal" placeholder="49,90"></label>
+      <label>Preço antigo<input id="m_preco_antigo" inputmode="decimal" placeholder="89,90"></label>
+    </div>
+    <div class="linha">
+      <label>Cupom<input id="m_cupom" placeholder="Ex.: UNHA10"></label>
+      <label>Grupo<select id="m_grupo"><option>Nail</option><option>Achados</option></select></label>
+    </div>
+    <label class="check"><input id="m_indica" type="checkbox"> 💖 Esse usamos aqui no studio</label>
+    <pre id="m_msg"></pre>
+    <div class="botoes">
+      <button class="copiar" id="m_copiar">📋 Copiar</button>
+      <a class="enviar" id="m_enviar" target="_blank">Enviar no WhatsApp</a>
+    </div>
+    <button class="limpar" id="m_limpar">Limpar tudo</button>
+  </div>
+</main>
 </section>
 
 <script>
@@ -172,8 +205,39 @@ quadro.onload = () => {
     }
   } catch (e) {}
 };
+// Aba Montar
+const campos = ["link", "titulo", "preco", "preco_antigo", "cupom", "grupo", "indica"];
+function atualizarMontar() {
+  const p = {};
+  for (const c of campos) {
+    const el = document.getElementById("m_" + c);
+    p[c] = el.type === "checkbox" ? (el.checked ? "sim" : "") : el.value.trim();
+  }
+  const pronto = p.link && p.titulo && p.preco;
+  const msg = pronto ? montarMensagem(p) : "";
+  document.getElementById("m_msg").textContent = pronto ? msg : "Preencha link, nome e preço para ver a mensagem.";
+  const enviar = document.getElementById("m_enviar");
+  enviar.href = pronto ? "https://wa.me/?text=" + encodeURIComponent(msg) : "#";
+  enviar.style.opacity = pronto ? 1 : .4;
+  const copiarBtn = document.getElementById("m_copiar");
+  copiarBtn.textContent = "📋 Copiar"; copiarBtn.classList.remove("copiado");
+  copiarBtn.onclick = () => pronto && copiar(msg, copiarBtn);
+}
+for (const c of campos) {
+  const el = document.getElementById("m_" + c);
+  el.oninput = atualizarMontar; el.onchange = atualizarMontar;
+}
+document.getElementById("m_limpar").onclick = () => {
+  for (const c of campos) {
+    const el = document.getElementById("m_" + c);
+    if (el.type === "checkbox") el.checked = false; else if (el.tagName !== "SELECT") el.value = "";
+  }
+  atualizarMontar();
+};
+atualizarMontar();
+
 function abrirAba(nome) {
-  if (nome !== "todos") nome = "hoje";
+  if (nome !== "todos" && nome !== "montar") nome = "hoje";
   document.querySelectorAll(".aba").forEach(a => a.classList.toggle("ativa", a.id === nome));
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("ativa", b.dataset.aba === nome));
   if (nome === "hoje" && !quadro.src) quadro.src = "index.html?t=" + Date.now();
