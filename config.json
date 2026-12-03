@@ -1,0 +1,28 @@
+{
+  "nichos": [
+    {
+      "id": "unhas",
+      "nome": "Ofertas Nail Designer",
+      "emoji": "💅",
+      "ativo": true,
+      "ofertas_por_dia": 4,
+      "planilha": "planilhas/unhas.csv",
+      "shopee": {
+        "palavras_chave": [
+          "esmalte em gel",
+          "cabine led uv unha",
+          "alicate cuticula",
+          "tips unha fibra",
+          "kit manicure profissional",
+          "lixa unha",
+          "top coat gel",
+          "builder gel"
+        ],
+        "avaliacao_minima": 4.6,
+        "desconto_minimo": 10,
+        "vendas_minimas": 100
+      },
+      "rodape": "⚠️ Preço e estoque podem mudar a qualquer momento."
+    }
+  ]
+}
