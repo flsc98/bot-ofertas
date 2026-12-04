@@ -71,7 +71,7 @@
     </div>
     <div class="linha">
       <label>Cupom<input id="m_cupom" placeholder="Ex.: UNHA10"></label>
-      <label>Grupo<select id="m_grupo"><option>Nail</option><option>Achados</option></select></label>
+      <label>Grupo<select id="m_grupo"><option>Nail</option><option>Beleza</option><option>Achados</option></select></label>
     </div>
     <label class="check"><input id="m_indica" type="checkbox"> 💖 Esse usamos aqui no studio</label>
     <pre id="m_msg"></pre>
@@ -86,8 +86,8 @@
 
 <script>
 const PLANILHA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQZ19YbcBHt-8YrS3CHdi0QuYCia6-hjJyN-qaARDFTPNxsaOrB8l_XCMrrBrHyDktCXTrH_GCA2fsq/pub?gid=778268460&single=true&output=csv";
-const EMOJI = { "Nail": "💅", "Achados": "🔥" };
-const FRASE_INDICA = "💖 *Esse usamos aqui no studio!*";
+const EMOJI = { "Nail": "💅", "Achados": "🔥", "Beleza": "💄" };
+const FRASE_INDICA = { "Nail": "💖 *Esse usamos aqui no studio!*", "Beleza": "💖 *Eu uso e indico!*" };
 const RODAPE = "_⚠️ Preço e estoque podem mudar a qualquer momento._";
 
 let produtos = [];
@@ -124,7 +124,7 @@ function montarMensagem(p) {
     partes.push(`Por *R$ ${p.preco}*`);
   }
   if (p.cupom) partes.push(`🎟️ Cupom: *${p.cupom}*`);
-  if (p.indica) partes.push(FRASE_INDICA);
+  if (p.indica) partes.push(FRASE_INDICA[p.grupo] || "💖 *Eu uso e indico!*");
   partes.push("", `🛒 ${p.link}`, "", RODAPE);
   return partes.join("\n");
 }
