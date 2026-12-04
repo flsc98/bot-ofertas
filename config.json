@@ -42,6 +42,25 @@
       "nome": "Achados do Dia",
       "emoji": "🔥",
       "ofertas_por_dia": 12
+    },
+    {
+      "id": "Beleza",
+      "nome": "Beleza e Autocuidado",
+      "emoji": "💄",
+      "ofertas_por_dia": 12,
+      "frase_indica": "💖 *Eu uso e indico!*",
+      "shopee": {
+        "palavras_chave": [
+          "skincare",
+          "protetor solar facial",
+          "maquiagem",
+          "hidratação capilar",
+          "body splash",
+          "hidratante corporal"
+        ],
+        "avaliacao_minima": 4.6,
+        "vendas_minimas": 100
+      }
     }
   ]
 }
