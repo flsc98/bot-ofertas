@@ -301,8 +301,17 @@ def descobrir_item_id(o: dict, cache: dict) -> str:
     if o.get("item_id"):
         return o["item_id"]
     link = o.get("link", "")
-    if link in cache:
+    if cache.get(link):
+        o["item_id"] = cache[link]
         return cache[link]
+    padroes = (r"shopee\.com\.br/[^/?#]+/\d{4,}/(\d{6,})", r"i\.\d+\.(\d+)", r"itemid=(\d+)")
+
+    def achar(texto):
+        for p in padroes:
+            m = re.search(p, texto, re.I)
+            if m:
+                return m.group(1)
+        return ""
     item = ""
 
     class SemSeguir(urllib.request.HTTPRedirectHandler):
@@ -313,17 +322,13 @@ def descobrir_item_id(o: dict, cache: dict) -> str:
     url = link
     try:
         for _ in range(5):
-            m = (re.search(r"/product/\d+/(\d+)", url) or re.search(r"i\.\d+\.(\d+)", url)
-                 or re.search(r"itemid=(\d+)", url, re.I))
-            if m:
-                item = m.group(1)
+            item = achar(url)
+            if item:
                 break
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             try:
                 with abridor.open(req, timeout=15) as r:
-                    corpo = r.read(200000).decode("utf-8", "ignore")
-                m = (re.search(r"/product/\d+/(\d+)", corpo) or re.search(r"i\.\d+\.(\d+)", corpo))
-                item = m.group(1) if m else ""
+                    item = achar(r.read(200000).decode("utf-8", "ignore"))
                 break
             except urllib.error.HTTPError as e:
                 destino = e.headers.get("Location")
@@ -332,9 +337,11 @@ def descobrir_item_id(o: dict, cache: dict) -> str:
                 url = urllib.parse.urljoin(url, destino)
     except Exception as erro:
         print(f"  ! não consegui abrir {link}: {erro}")
-    cache[link] = item
     if item:
+        cache[link] = item  # só guarda o que deu certo (o que falhou tenta de novo depois)
         o["item_id"] = item
+    else:
+        print(f"  ! não achei o código do produto em {link} (parou em {url[:80]})")
     return item
 
 
