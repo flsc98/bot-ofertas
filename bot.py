@@ -429,20 +429,63 @@ def ordenar(candidatas: list, postados: dict, dia: datetime.date, folga: int, so
     return [t[3] for t in (livres if so_livres else livres + recentes)]
 
 
+def palavras_do_titulo(titulo: str) -> set:
+    return {p for p in re.findall(r"[a-z0-9]+", sem_acento(titulo)) if len(p) >= 3}
+
+
+def parecidos(a: str, b: str) -> bool:
+    """Títulos quase iguais (ex.: o mesmo produto em duas lojas)."""
+    pa, pb = palavras_do_titulo(a), palavras_do_titulo(b)
+    if not pa or not pb:
+        return False
+    return len(pa & pb) / min(len(pa), len(pb)) >= 0.7
+
+
+def bloqueado(o: dict, bloqueadas: list) -> str:
+    """Compara palavras inteiras ('lula' não pega 'celular')."""
+    def normal(t):
+        return " " + " ".join(re.findall(r"[a-z0-9]+", sem_acento(t))) + " "
+    titulo = normal(o.get("titulo"))
+    for p in bloqueadas:
+        if normal(p).strip() and normal(p) in titulo:
+            return p
+    return ""
+
+
+def aceitavel(o: dict, ja: list, bloqueadas: list) -> bool:
+    motivo = bloqueado(o, bloqueadas)
+    if motivo:
+        print(f"  - bloqueado ('{motivo}'): {o['titulo'][:60]}")
+        return False
+    for outro in ja:
+        if parecidos(o["titulo"], outro["titulo"]):
+            print(f"  - parecido com outro já escolhido: {o['titulo'][:60]}")
+            return False
+    return True
+
+
+def lista_bloqueadas(config: dict, g: dict) -> list:
+    return list(config.get("palavras_bloqueadas", [])) + list(g.get("palavras_bloqueadas", []))
+
+
 def selecionar_grupo(g: dict, planilha: list, da_api_lista: list, estado: dict, dia, n: int,
                      folga: int, api: bool, config: dict) -> list:
     postados, cache = estado["postados"], estado["item_ids"]
     escolhidas = []
+    bloqueadas = lista_bloqueadas(config, g)
     limite_api = int(g.get("da_api", 8))
     for o in ordenar(da_api_lista, postados, dia, folga, so_livres=True):
         if len(escolhidas) >= min(n, limite_api):
             break
-        escolhidas.append(o)
+        if aceitavel(o, escolhidas, bloqueadas):
+            escolhidas.append(o)
     da_api = len(escolhidas)
     trocadas = conferidas = 0
     for o in ordenar(planilha, postados, dia, folga):
         if len(escolhidas) >= n:
             break
+        if not aceitavel(o, escolhidas, bloqueadas):
+            continue
         if api and conferidas < n * 2:  # confere o preço de hoje antes de escolher
             conferidas += 1
             resultado, info = preco_atual(o, cache)
@@ -494,9 +537,15 @@ def conferir_dia(registro: dict, estado: dict) -> dict:
 def acrescentar_novas(g: dict, registro: dict, estado: dict, dia, folga: int, qtd: int, config: dict) -> int:
     if qtd <= 0 or not g.get("shopee"):
         return 0
-    ja = {o["id"] for o in registro["selecao"].get(g["id"], [])}
-    novas = [o for o in ordenar(ofertas_da_shopee(g), estado["postados"], dia, folga, so_livres=True)
-             if o["id"] not in ja][:qtd]
+    do_dia = list(registro["selecao"].get(g["id"], []))
+    ids = {o["id"] for o in do_dia}
+    bloqueadas = lista_bloqueadas(config, g)
+    novas = []
+    for o in ordenar(ofertas_da_shopee(g), estado["postados"], dia, folga, so_livres=True):
+        if len(novas) >= qtd:
+            break
+        if o["id"] not in ids and aceitavel(o, do_dia + novas, bloqueadas):
+            novas.append(o)
     rodada = agora().strftime("%H:%M")
     for o, hora in zip(novas, horarios_extras(config, len(novas))):
         o.update({"hora": hora, "preco_base": numero(o["preco"]), "status": "ok", "nova": rodada,

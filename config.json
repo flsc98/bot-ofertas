@@ -11,6 +11,25 @@
   "horario_fim": "22:00",
   "dias_sem_repetir": 2,
   "extras_por_conferencia": 3,
+  "palavras_bloqueadas": [
+    "airpods",
+    "18kg",
+    "18 kg",
+    "18 litros",
+    "18l",
+    "anabolizante",
+    "pré-treino",
+    "emagrece",
+    "emagrecedor",
+    "seca barriga",
+    "remédio",
+    "remédios",
+    "vermífugo",
+    "pneu",
+    "filamento",
+    "bolsonaro",
+    "lula"
+  ],
   "dias_especiais": {
     "2026-12-12": 20
   },
