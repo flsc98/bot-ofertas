@@ -7,10 +7,10 @@
   },
   "link_cupons": "https://s.shopee.com.br/20xVye5LLg",
   "link_resgatar_codigo": "https://s.shopee.com.br/W8iBwj6k2",
-  "preparar_amanha_a_partir_das": 12,
   "horario_inicio": "08:00",
   "horario_fim": "22:00",
   "dias_sem_repetir": 2,
+  "extras_por_conferencia": 3,
   "dias_especiais": {
     "2026-12-12": 20
   },
@@ -21,6 +21,8 @@
       "nome": "Ofertas Nail Designer",
       "emoji": "💅",
       "ofertas_por_dia": 12,
+      "da_api": 8,
+      "desconto_minimo": 20,
       "frase_indica": "💖 *Esse usamos aqui no studio!*",
       "shopee": {
         "palavras_chave": [
@@ -41,13 +43,37 @@
       "id": "Achados",
       "nome": "Achados do Dia",
       "emoji": "🔥",
-      "ofertas_por_dia": 12
+      "ofertas_por_dia": 12,
+      "da_api": 8,
+      "desconto_minimo": 20,
+      "shopee": {
+        "palavras_chave": [
+          "utilidades cozinha",
+          "organizador",
+          "limpeza casa",
+          "luminária led",
+          "fone bluetooth",
+          "carregador celular",
+          "suporte celular",
+          "acessórios carro",
+          "acessórios moto",
+          "ferramentas",
+          "pet",
+          "garrafa térmica",
+          "fitness",
+          "viagem"
+        ],
+        "avaliacao_minima": 4.6,
+        "vendas_minimas": 500
+      }
     },
     {
       "id": "Beleza",
       "nome": "Beleza e Autocuidado",
       "emoji": "💄",
       "ofertas_por_dia": 12,
+      "da_api": 8,
+      "desconto_minimo": 20,
       "frase_indica": "💖 *Eu uso e indico!*",
       "shopee": {
         "palavras_chave": [
