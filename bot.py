@@ -556,6 +556,50 @@ def acrescentar_novas(g: dict, registro: dict, estado: dict, dia, folga: int, qt
     return len(novas)
 
 
+def br(valor) -> str:
+    v = numero(valor, None)
+    return f"{v:.2f}".replace(".", ",") if v else ""
+
+
+def atualizar_catalogo(config: dict, estado: dict, avisos: list) -> None:
+    """Confere o preço de TODOS os produtos da planilha dos grupos em `catalogo_grupos`
+    e grava docs/precos.json, que a aba "Todos" do painel usa."""
+    grupos = {sem_acento(g) for g in config.get("catalogo_grupos", [])}
+    if not grupos or not shopee_configurada():
+        return
+    try:
+        itens = [o for o in ler_ofertas(config) if sem_acento(o["grupo"]) in grupos]
+    except Exception as erro:
+        avisos.append(f"Não consegui ler a planilha para conferir os preços da aba Todos: {erro}")
+        return
+    arq = ARQ_PAGINA.parent / "precos.json"
+    try:
+        guardado = json.loads(arq.read_text(encoding="utf-8")).get("itens", {})
+    except (OSError, json.JSONDecodeError):
+        guardado = {}
+    quando = agora().strftime("%d/%m %H:%M")
+    cont = {"ok": 0, "acabou": 0, "sem conferir": 0}
+    print(f"Conferindo preços da aba Todos ({len(itens)} produtos)...")
+    for o in itens:
+        resultado, info = preco_atual(o, estado["item_ids"])
+        if resultado == "ok":
+            aplicar_preco(o, info)
+            guardado[o["link"]] = {"preco": br(o["preco"]), "preco_antigo": br(o["preco_antigo"]),
+                                   "status": "ok", "quando": quando}
+            cont["ok"] += 1
+        elif resultado == "sumiu":
+            e = guardado.get(o["link"], {})
+            e.update({"status": "acabou", "quando": quando})
+            guardado[o["link"]] = e
+            cont["acabou"] += 1
+        else:
+            cont["sem conferir"] += 1  # mantém a última conferência que deu certo
+    arq.parent.mkdir(exist_ok=True)
+    arq.write_text(json.dumps({"atualizado": quando, "grupos": sorted(config.get("catalogo_grupos", [])),
+                               "itens": guardado}, ensure_ascii=False), encoding="utf-8")
+    print("  " + ", ".join(f"{k}: {v}" for k, v in cont.items()))
+
+
 # ---------------------------------------------------------------- mensagens
 
 def observacao_publica(obs: str) -> str:
@@ -894,6 +938,7 @@ def main() -> None:
             continue
         secoes.append({"grupo": g, "msg_cupons": msg_cupons, "pedidas": pedidas.get(g["id"], 12), "itens": itens})
 
+    atualizar_catalogo(config, estado, avisos)
     ARQ_PAGINA.parent.mkdir(exist_ok=True)
     ARQ_PAGINA.write_text(gerar_pagina(dia, secoes, avisos, config, registro), encoding="utf-8")
     salvar_estado(estado)

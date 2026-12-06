@@ -11,6 +11,7 @@
   "horario_fim": "22:00",
   "dias_sem_repetir": 2,
   "extras_por_conferencia": 3,
+  "catalogo_grupos": ["Nail"],
   "palavras_bloqueadas": [
     "airpods",
     "18kg",
