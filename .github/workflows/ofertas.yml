@@ -2,8 +2,16 @@ name: Ofertas do dia
 
 on:
   schedule:
-    - cron: "7 0 * * *"   # todo dia às 21h07 (Brasília): prepara as ofertas de amanhã
-  workflow_dispatch:       # botão "Run workflow" para rodar na hora
+    - cron: "1 3 * * *"    # 00h01 (Brasília): SELEÇÃO das ofertas do dia
+    - cron: "7 12 * * *"   # 09h07: conferência de preços + ofertas novas
+    - cron: "7 16 * * *"   # 13h07: conferência de preços + ofertas novas
+    - cron: "7 21 * * *"   # 18h07: conferência de preços + ofertas novas
+  workflow_dispatch:       # botão "Run workflow" (faz uma conferência)
+    inputs:
+      refazer:
+        description: "Refazer a seleção do dia (normalmente deixe desmarcado)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -22,9 +30,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Escolher ofertas e gerar a página
+      - name: Escolher ou conferir ofertas e gerar a página
         run: python bot.py
         env:
+          MODO: ${{ (github.event.schedule == '1 3 * * *' || inputs.refazer == true) && 'selecao' || 'conferencia' }}
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
           SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
 
