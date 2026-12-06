@@ -27,6 +27,8 @@
   .card { background: #fff; border-radius: 10px; padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .card h2 { font-size: 15px; margin: 0 0 4px; }
   .info { font-size: 13px; color: #555; margin-bottom: 6px; }
+  .card.esgotado { border: 2px solid #dc2626; background: #fff5f5; }
+  .esg { color: #b91c1c; font-weight: 600; font-size: 13px; margin-bottom: 6px; }
   .obs { font-size: 12px; color: #8a6d00; background: #fff8e0; padding: 4px 6px; border-radius: 6px; margin-bottom: 6px; }
   pre { white-space: pre-wrap; font-family: inherit; font-size: 14px; background: #f7f7f7; padding: 8px; border-radius: 6px; margin: 0 0 8px; }
   .botoes { display: flex; gap: 8px; }
@@ -96,6 +98,7 @@ const FRASE_INDICA = { "Nail": "💖 *Esse usamos aqui no studio!*", "Beleza": "
 const RODAPE = "_⚠️ Preço e estoque podem mudar a qualquer momento._";
 
 let produtos = [];
+let PRECOS = { itens: {} };
 
 function lerCSV(texto) {
   const linhas = []; let linha = []; let campo = ""; let aspas = false;
@@ -143,7 +146,8 @@ function mostrar() {
     (!grupo || p.grupo === grupo) &&
     (!busca || p.titulo.toLowerCase().includes(busca)));
   document.getElementById("status").textContent =
-    `${filtrados.length} de ${produtos.length} produtos`;
+    `${filtrados.length} de ${produtos.length} produtos` +
+    (PRECOS.atualizado ? ` · preços de ${(PRECOS.grupos || []).join(", ")} conferidos na Shopee em ${PRECOS.atualizado}` : "");
   for (const p of filtrados) {
     const msg = montarMensagem(p);
     const card = document.createElement("div");
@@ -158,7 +162,12 @@ function mostrar() {
         <a class="enviar" target="_blank">Enviar no WhatsApp</a>
       </div>`;
     card.querySelector("h2").textContent = p.titulo;
-    card.querySelector(".info").textContent = `${p.loja || ""} · ${p.grupo || ""} · R$ ${p.preco || "?"}`;
+    const conf = p._conf ? `✅ preço de ${p._conf}` : "preço da planilha (pode estar desatualizado)";
+    card.querySelector(".info").textContent = `${p.loja || ""} · ${p.grupo || ""} · R$ ${p.preco || "?"} · ${conf}`;
+    if (p._status === "acabou") {
+      card.classList.add("esgotado");
+      card.querySelector(".info").insertAdjacentHTML("afterend", '<div class="esg">⚠️ Esgotado ou fora do ar: não postar</div>');
+    }
     if (p.observacao) card.querySelector(".obs").textContent = "📝 " + p.observacao;
     card.querySelector("pre").textContent = msg;
     card.querySelector(".enviar").href = "https://wa.me/?text=" + encodeURIComponent(msg);
@@ -182,14 +191,23 @@ function copiarAntigo(texto, ok) {
   t.remove();
 }
 
-fetch(PLANILHA + "&t=" + Date.now())
-  .then(r => r.text())
-  .then(texto => {
+Promise.all([
+  fetch(PLANILHA + "&t=" + Date.now()).then(r => r.text()),
+  fetch("precos.json?t=" + Date.now()).then(r => r.ok ? r.json() : { itens: {} }).catch(() => ({ itens: {} }))
+])
+  .then(([texto, precos]) => {
+    PRECOS = precos || { itens: {} };
     const linhas = lerCSV(texto);
     const cab = linhas.shift().map(c => c.trim().toLowerCase());
     produtos = linhas
       .map(l => Object.fromEntries(cab.map((c, i) => [c, (l[i] || "").trim()])))
       .filter(p => p.link && p.titulo);
+    for (const p of produtos) {
+      const e = (PRECOS.itens || {})[p.link];
+      if (!e) continue;
+      if (e.preco) { p.preco = e.preco; p.preco_antigo = e.preco_antigo || ""; p._conf = e.quando; }
+      p._status = e.status;
+    }
     const grupos = [...new Set(produtos.map(p => p.grupo).filter(Boolean))];
     const sel = document.getElementById("grupo");
     for (const g of grupos) sel.add(new Option(`${EMOJI[g] || ""} ${g}`, g));
