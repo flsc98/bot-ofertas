@@ -359,11 +359,14 @@ def preco_atual(o: dict, cache: dict):
     nos = [n for n in nos if str(n.get("itemId")) == item]
     if not nos:
         return "sumiu", None
-    return "ok", {"preco": numero(nos[0].get("priceMin")), "taxa": nos[0].get("priceDiscountRate")}
+    return "ok", {"preco": numero(nos[0].get("priceMin")), "taxa": nos[0].get("priceDiscountRate"),
+                  "imagem": nos[0].get("imageUrl") or ""}
 
 
 def aplicar_preco(o: dict, info: dict) -> None:
     """Coloca o preço de agora na oferta (e o preço antigo, se der para saber)."""
+    if info.get("imagem"):
+        o["imagem"] = info["imagem"]
     novo = info["preco"]
     if novo <= 0:
         return
@@ -521,6 +524,8 @@ def conferir_dia(registro: dict, estado: dict) -> dict:
             else:
                 novo = info["preco"]
                 o["preco_agora"] = novo
+                if info.get("imagem"):
+                    o["imagem"] = info["imagem"]
                 if novo > base * 1.02 + 0.01:
                     o["status"] = "subiu"
                 elif novo < base * 0.98 - 0.01:
@@ -585,7 +590,7 @@ def atualizar_catalogo(config: dict, estado: dict, avisos: list) -> None:
         if resultado == "ok":
             aplicar_preco(o, info)
             guardado[o["link"]] = {"preco": br(o["preco"]), "preco_antigo": br(o["preco_antigo"]),
-                                   "status": "ok", "quando": quando}
+                                   "status": "ok", "quando": quando, "imagem": o.get("imagem", "")}
             cont["ok"] += 1
         elif resultado == "sumiu":
             e = guardado.get(o["link"], {})
@@ -709,13 +714,17 @@ def avisos_do_item(o: dict) -> list:
     return saida
 
 
-def cartao(chave: str, msg: str, hora: str, avisos=(), destaque: bool = False, ruim: bool = False) -> str:
+def cartao(chave: str, msg: str, hora: str, avisos=(), destaque: bool = False, ruim: bool = False,
+           imagem: str = "", link: str = "") -> str:
     av = "".join(f'<p class="av {c}">{html.escape(t)}</p>' for c, t in avisos)
     classes = "card" + (" fixo" if destaque else "") + (" ruim" if ruim else "")
+    foto = (f'<a href="{html.escape(link)}" target="_blank"><img class="foto" src="{html.escape(imagem)}" '
+            f'loading="lazy" alt=""></a>') if imagem else ""
     quando = "Agendar para <b>%s</b>" % html.escape(hora) if ":" in hora else "Postar <b>%s</b>" % html.escape(hora)
     return f"""
       <div class="{classes}" id="{chave}">
         <div class="hora">⏰ {quando}</div>
+        {foto}
         {av}
         <pre>{html.escape(msg)}</pre>
         <div class="acoes">
@@ -740,7 +749,8 @@ def gerar_pagina(dia: datetime.date, secoes: list, avisos: list, config: dict, r
         for o in itens:
             cartoes.append(cartao(chave_cartao(dia, o["id"]), montar_mensagem(o, g, config),
                                   o.get("hora", ""), avisos_do_item(o),
-                                  ruim=o.get("status") in ("acabou", "subiu")))
+                                  ruim=o.get("status") in ("acabou", "subiu"),
+                                  imagem=o.get("imagem", ""), link=o.get("link", "")))
         falta = s["pedidas"] - len([o for o in s["itens"] if not o.get("nova")])
         extra = f'<p class="vazio">Faltaram {falta} ofertas: cadastre mais produtos deste grupo na planilha.</p>' if falta > 0 else ""
         blocos.append(f"<h2>{html.escape(g.get('emoji', ''))} {html.escape(g['nome'])} "
@@ -781,6 +791,7 @@ def gerar_pagina(dia: datetime.date, secoes: list, avisos: list, config: dict, r
   .card.feito {{ opacity:.45; }}
   .card.feito .principal::after {{ content:" ✓"; }}
   .hora {{ font-size:.95rem; color:#1d4ed8; }}
+  .foto {{ display:block; width:120px; height:120px; object-fit:cover; border-radius:8px; margin:8px 0 0; background:#eee; }}
   .av {{ margin:6px 0 0; font-size:.9rem; }}
   .av.ruim {{ color:#b91c1c; font-weight:600; }}
   .av.bom {{ color:#15803d; font-weight:600; }}
