@@ -161,7 +161,16 @@
   "https://s.shopee.com.br/5VXOdi7jDk": "2026-12-07",
   "https://s.shopee.com.br/5qAF2K6SXq": "2026-12-07",
   "https://s.shopee.com.br/60TfEd5pCv": "2026-12-07",
-  "https://s.shopee.com.br/6L6VdF4YX1": "2026-12-07"
+  "https://s.shopee.com.br/6L6VdF4YX1": "2026-12-07",
+  "shopee:22099284711": "2026-12-07",
+  "shopee:13959278641": "2026-12-07",
+  "shopee:22596650060": "2026-12-07",
+  "shopee:18199529292": "2026-12-07",
+  "shopee:58270107598": "2026-12-07",
+  "shopee:22693960720": "2026-12-07",
+  "shopee:22895058213": "2026-12-07",
+  "shopee:29268871731": "2026-12-07",
+  "shopee:58211424394": "2026-12-07"
  },
  "dias": {
   "2026-12-05": {
@@ -2163,7 +2172,9 @@
       "desconto": 72,
       "hora": "08:00",
       "preco_base": 44.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 44.99,
+      "conferido": true
      },
      {
       "id": "shopee:19497760162",
@@ -2185,7 +2196,9 @@
       "desconto": 68,
       "hora": "09:15",
       "preco_base": 15.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 15.99,
+      "conferido": true
      },
      {
       "id": "shopee:58257435575",
@@ -2207,7 +2220,9 @@
       "desconto": 66,
       "hora": "10:35",
       "preco_base": 20.37,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 20.37,
+      "conferido": true
      },
      {
       "id": "shopee:22793133379",
@@ -2229,7 +2244,9 @@
       "desconto": 65,
       "hora": "11:50",
       "preco_base": 13.74,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 13.74,
+      "conferido": true
      },
      {
       "id": "shopee:20097731166",
@@ -2251,7 +2268,9 @@
       "desconto": 65,
       "hora": "13:05",
       "preco_base": 13.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 13.99,
+      "conferido": true
      },
      {
       "id": "shopee:48017381653",
@@ -2273,7 +2292,9 @@
       "desconto": 65,
       "hora": "14:20",
       "preco_base": 13.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 13.99,
+      "conferido": true
      },
      {
       "id": "shopee:5491767408",
@@ -2295,7 +2316,9 @@
       "desconto": 64,
       "hora": "15:40",
       "preco_base": 39.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 39.99,
+      "conferido": true
      },
      {
       "id": "shopee:58202378786",
@@ -2317,7 +2340,9 @@
       "desconto": 64,
       "hora": "16:55",
       "preco_base": 13.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 13.99,
+      "conferido": true
      },
      {
       "id": "https://s.shopee.com.br/AAJEEgViSn",
@@ -2340,7 +2365,8 @@
       "conferido": true,
       "hora": "18:10",
       "preco_base": 39.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 39.9
      },
      {
       "id": "https://s.shopee.com.br/4LLRI2pu4H",
@@ -2363,7 +2389,8 @@
       "conferido": true,
       "hora": "19:25",
       "preco_base": 49.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 49.99
      },
      {
       "id": "https://s.shopee.com.br/4B215jqXPG",
@@ -2386,7 +2413,8 @@
       "conferido": true,
       "hora": "20:45",
       "preco_base": 12.95,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 12.95
      },
      {
       "id": "https://s.shopee.com.br/40iatQrAkF",
@@ -2409,7 +2437,80 @@
       "conferido": true,
       "hora": "22:00",
       "preco_base": 24.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 24.9
+     },
+     {
+      "id": "shopee:22099284711",
+      "link": "https://s.shopee.com.br/2qWgbQ5sjw",
+      "titulo": "Kit Preparadores Real Love Light Base Gel Top Coat Primer Non Acid Controlador de PH 8ml",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22099284711",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lk-mqhwslc97itf0f",
+      "avaliacao": 4.9,
+      "vendidos": 755,
+      "preco": "17.99",
+      "preco_antigo": "49.97",
+      "desconto": 64,
+      "hora": "10:40",
+      "preco_base": 17.99,
+      "status": "ok",
+      "nova": "10:18",
+      "conferido": true
+     },
+     {
+      "id": "shopee:13959278641",
+      "link": "https://s.shopee.com.br/9AQk93QJH5",
+      "titulo": "LIXA De Unha 100/180 Lavável Profissional",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "13959278641",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820md-mpwn9bmdf5s3ac",
+      "avaliacao": 4.9,
+      "vendidos": 1644,
+      "preco": "1.49",
+      "preco_antigo": "4.03",
+      "desconto": 63,
+      "hora": "11:10",
+      "preco_base": 1.49,
+      "status": "ok",
+      "nova": "10:18",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22596650060",
+      "link": "https://s.shopee.com.br/9AQjmWiZw8",
+      "titulo": "Kit Unha Gel Acrigel Fibra Para Iniciantes Completo Cabine estufa de Unhas e lixadeira elétrica Manicure Profissional",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22596650060",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820md-mn37jqlaqjnkef",
+      "avaliacao": 4.7,
+      "vendidos": 1185,
+      "preco": "65.90",
+      "preco_antigo": "178.11",
+      "desconto": 63,
+      "hora": "11:40",
+      "preco_base": 65.9,
+      "status": "ok",
+      "nova": "10:18",
+      "conferido": true
      }
     ],
     "Achados": [
@@ -2433,7 +2534,9 @@
       "desconto": 72,
       "hora": "08:00",
       "preco_base": 12.96,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 12.96,
+      "conferido": true
      },
      {
       "id": "shopee:20398185214",
@@ -2455,7 +2558,9 @@
       "desconto": 72,
       "hora": "09:15",
       "preco_base": 56.49,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 56.49,
+      "conferido": true
      },
      {
       "id": "shopee:23694958937",
@@ -2477,7 +2582,9 @@
       "desconto": 72,
       "hora": "10:35",
       "preco_base": 27.5,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 27.5,
+      "conferido": true
      },
      {
       "id": "shopee:23698384152",
@@ -2499,7 +2606,9 @@
       "desconto": 71,
       "hora": "11:50",
       "preco_base": 465.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 465.99,
+      "conferido": true
      },
      {
       "id": "shopee:22993575936",
@@ -2521,7 +2630,9 @@
       "desconto": 71,
       "hora": "13:05",
       "preco_base": 11.89,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.89,
+      "conferido": true
      },
      {
       "id": "shopee:22993693932",
@@ -2543,7 +2654,9 @@
       "desconto": 71,
       "hora": "14:20",
       "preco_base": 21.89,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 21.89,
+      "conferido": true
      },
      {
       "id": "shopee:58255641529",
@@ -2565,7 +2678,9 @@
       "desconto": 70,
       "hora": "15:40",
       "preco_base": 20.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 20.99,
+      "conferido": true
      },
      {
       "id": "shopee:8251655644",
@@ -2587,7 +2702,9 @@
       "desconto": 70,
       "hora": "16:55",
       "preco_base": 14.89,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 14.89,
+      "conferido": true
      },
      {
       "id": "https://s.shopee.com.br/1gKg86tUAS",
@@ -2610,7 +2727,8 @@
       "conferido": true,
       "hora": "18:10",
       "preco_base": 11.45,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.45
      },
      {
       "id": "https://s.shopee.com.br/4VerVJihQH",
@@ -2633,7 +2751,8 @@
       "conferido": true,
       "hora": "19:25",
       "preco_base": 11.8,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.8
      },
      {
       "id": "https://s.shopee.com.br/7Kz2sWXugB",
@@ -2656,7 +2775,8 @@
       "conferido": true,
       "hora": "20:45",
       "preco_base": 57.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 57.99
      },
      {
       "id": "https://s.shopee.com.br/2qWdWFp2nr",
@@ -2679,7 +2799,80 @@
       "conferido": true,
       "hora": "22:00",
       "preco_base": 16.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 16.99
+     },
+     {
+      "id": "shopee:18199529292",
+      "link": "https://s.shopee.com.br/2LaSPP0lxI",
+      "titulo": "BUBA Luminária Led Luz Noturna com Sensor Automático Quarto Bebê 13144",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "18199529292",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdy6-m0ugo6pi0ertde",
+      "avaliacao": 4.8,
+      "vendidos": 2383,
+      "preco": "17.99",
+      "preco_antigo": "59.97",
+      "desconto": 70,
+      "hora": "10:45",
+      "preco_base": 17.99,
+      "status": "ok",
+      "nova": "10:21",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58270107598",
+      "link": "https://s.shopee.com.br/9zzsED5Xal",
+      "titulo": "Luminária de Mesa Abajur Cabeceira Escrivaninha LED 3 em 1 Recarregável Tipo C Preto Cromado Dourado",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58270107598",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8259q-mu34lij5zldufd",
+      "avaliacao": 4.8,
+      "vendidos": 5391,
+      "preco": "33.89",
+      "preco_antigo": "109.32",
+      "desconto": 69,
+      "hora": "11:15",
+      "preco_base": 33.89,
+      "status": "ok",
+      "nova": "10:21",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22693960720",
+      "link": "https://s.shopee.com.br/1153VfzwI9",
+      "titulo": "Bluetooth Sem fio Fone de ouvido Ergonômico TWS Suporte Orelha Pendurada Anti-queda",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22693960720",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdx3-mch5g12mgnkkac",
+      "avaliacao": 4.7,
+      "vendidos": 3618,
+      "preco": "25.30",
+      "preco_antigo": "79.06",
+      "desconto": 68,
+      "hora": "11:45",
+      "preco_base": 25.3,
+      "status": "ok",
+      "nova": "10:21",
+      "conferido": true
      }
     ],
     "Beleza": [
@@ -2703,7 +2896,9 @@
       "desconto": 65,
       "hora": "08:00",
       "preco_base": 31.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 31.9,
+      "conferido": true
      },
      {
       "id": "shopee:58218259415",
@@ -2725,7 +2920,9 @@
       "desconto": 58,
       "hora": "09:15",
       "preco_base": 39.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 39.9,
+      "conferido": true
      },
      {
       "id": "shopee:22998720168",
@@ -2747,7 +2944,9 @@
       "desconto": 57,
       "hora": "10:35",
       "preco_base": 29.98,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 29.98,
+      "conferido": true
      },
      {
       "id": "shopee:58264684239",
@@ -2769,7 +2968,9 @@
       "desconto": 56,
       "hora": "11:50",
       "preco_base": 71.16,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 71.16,
+      "conferido": true
      },
      {
       "id": "shopee:23432248399",
@@ -2791,7 +2992,9 @@
       "desconto": 56,
       "hora": "13:05",
       "preco_base": 22.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 22.99,
+      "conferido": true
      },
      {
       "id": "shopee:23598937960",
@@ -2813,7 +3016,9 @@
       "desconto": 54,
       "hora": "14:20",
       "preco_base": 58.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 58.99,
+      "conferido": true
      },
      {
       "id": "shopee:23098851500",
@@ -2835,7 +3040,9 @@
       "desconto": 54,
       "hora": "15:40",
       "preco_base": 45.85,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 45.85,
+      "conferido": true
      },
      {
       "id": "shopee:58257263745",
@@ -2857,7 +3064,9 @@
       "desconto": 53,
       "hora": "16:55",
       "preco_base": 18.98,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 18.98,
+      "conferido": true
      },
      {
       "id": "https://s.shopee.com.br/5VXOdi7jDk",
@@ -2880,7 +3089,8 @@
       "conferido": true,
       "hora": "18:10",
       "preco_base": 11.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.99
      },
      {
       "id": "https://s.shopee.com.br/5qAF2K6SXq",
@@ -2903,7 +3113,8 @@
       "conferido": true,
       "hora": "19:25",
       "preco_base": 39.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 39.9
      },
      {
       "id": "https://s.shopee.com.br/60TfEd5pCv",
@@ -2926,7 +3137,8 @@
       "conferido": true,
       "hora": "20:45",
       "preco_base": 25.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 25.9
      },
      {
       "id": "https://s.shopee.com.br/6L6VdF4YX1",
@@ -2949,12 +3161,85 @@
       "conferido": true,
       "hora": "22:00",
       "preco_base": 14.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 14.99
+     },
+     {
+      "id": "shopee:22895058213",
+      "link": "https://s.shopee.com.br/1BOTi8DGin",
+      "titulo": "Kit Body Splash Feminino Arabe 60ml Shakan Coroa Amber Sereia Rubi Ametysta Presente Bolsa Ambarados",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Beleza",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22895058213",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m3-mpnvskafmdc004",
+      "avaliacao": 4.6,
+      "vendidos": 2967,
+      "preco": "17.90",
+      "preco_antigo": "71.60",
+      "desconto": 75,
+      "hora": "10:45",
+      "preco_base": 17.9,
+      "status": "ok",
+      "nova": "10:22",
+      "conferido": true
+     },
+     {
+      "id": "shopee:29268871731",
+      "link": "https://s.shopee.com.br/4VevgF0z0s",
+      "titulo": "Bella Moça 5D W Extensões De Cílios Em Forma De 0.07 D/C/M/L + Curl Faux Mink Natural Soft Profissionais",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Beleza",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "29268871731",
+      "imagem": "https://cf.shopee.com.br/file/cn-11134207-7ras8-ma891558fsgnce",
+      "avaliacao": 4.6,
+      "vendidos": 5625,
+      "preco": "18.90",
+      "preco_antigo": "40.21",
+      "desconto": 53,
+      "hora": "11:15",
+      "preco_base": 18.9,
+      "status": "ok",
+      "nova": "10:22",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58211424394",
+      "link": "https://s.shopee.com.br/4fyLsY0Lfx",
+      "titulo": "Kit 3 Bolsas Necessaires Washbag Transparente À Prova d’água",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Beleza",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58211424394",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lw-mruiirfj7dol14",
+      "avaliacao": 4.9,
+      "vendidos": 7382,
+      "preco": "23.98",
+      "preco_antigo": "49.96",
+      "desconto": 52,
+      "hora": "11:45",
+      "preco_base": 23.98,
+      "status": "ok",
+      "nova": "10:22",
+      "conferido": true
      }
     ]
    },
    "feita_em": "00:58",
-   "conferido_em": "00:58"
+   "conferido_em": "10:22"
   }
  },
  "item_ids": {
