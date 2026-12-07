@@ -656,7 +656,7 @@ def montar_mensagem(o: dict, grupo: dict, config: dict) -> str:
 
 
 def mensagem_cupons(config: dict, cupons: list, dia: datetime.date) -> str:
-    linhas = [f"🎟️ *CUPONS DO DIA — {dia.strftime('%d/%m')}*", ""]
+    linhas = ["🎟️ *CUPONS DO DIA*", ""]  # sem data: é agendada na véspera para 00:00
     if config.get("link_cupons"):
         linhas += ["👉 Resgate os cupons da Shopee *antes* de comprar:", config["link_cupons"], ""]
     cupons = [c for c in cupons if c.get("codigo")]
