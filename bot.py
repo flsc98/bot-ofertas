@@ -590,7 +590,8 @@ def atualizar_catalogo(config: dict, estado: dict, avisos: list) -> None:
         if resultado == "ok":
             aplicar_preco(o, info)
             guardado[o["link"]] = {"preco": br(o["preco"]), "preco_antigo": br(o["preco_antigo"]),
-                                   "status": "ok", "quando": quando, "imagem": o.get("imagem", "")}
+                                   "status": "ok", "quando": quando, "imagem": o.get("imagem", ""),
+                                   "item_id": o.get("item_id", "")}
             cont["ok"] += 1
         elif resultado == "sumiu":
             e = guardado.get(o["link"], {})
