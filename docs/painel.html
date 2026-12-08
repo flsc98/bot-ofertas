@@ -27,6 +27,10 @@
   .card { background: #fff; border-radius: 10px; padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .card h2 { font-size: 15px; margin: 0 0 4px; }
   .info { font-size: 13px; color: #555; margin-bottom: 6px; }
+  .foto { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; float: right; margin: 0 0 6px 8px; background: #eee; }
+  .card::after { content: ""; display: block; clear: both; }
+  #m_achado { font-size: 13px; margin: -4px 0 8px; color: #555; }
+  #m_achado img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; display: block; margin-top: 6px; }
   .card.esgotado { border: 2px solid #dc2626; background: #fff5f5; }
   .esg { color: #b91c1c; font-weight: 600; font-size: 13px; margin-bottom: 6px; }
   .obs { font-size: 12px; color: #8a6d00; background: #fff8e0; padding: 4px 6px; border-radius: 6px; margin-bottom: 6px; }
@@ -71,6 +75,7 @@
   <div class="form">
     <p class="dica">Achou uma promoção agora? Cole o link de afiliado e preencha o resto. A mensagem aparece pronta embaixo.</p>
     <label>Link de afiliado *<input id="m_link" type="url" placeholder="https://s.shopee.com.br/..."></label>
+    <div id="m_achado"></div>
     <label>Nome do produto *<input id="m_titulo" placeholder="Ex.: Cabine LED UV 48W"></label>
     <div class="linha">
       <label>Preço agora *<input id="m_preco" inputmode="decimal" placeholder="49,90"></label>
@@ -162,6 +167,11 @@ function mostrar() {
         <a class="enviar" target="_blank">Enviar no WhatsApp</a>
       </div>`;
     card.querySelector("h2").textContent = p.titulo;
+    if (p._img) {
+      const img = document.createElement("img");
+      img.className = "foto"; img.loading = "lazy"; img.src = p._img; img.alt = "";
+      card.prepend(img);
+    }
     const conf = p._conf ? `✅ preço de ${p._conf}` : "preço da planilha (pode estar desatualizado)";
     card.querySelector(".info").textContent = `${p.loja || ""} · ${p.grupo || ""} · R$ ${p.preco || "?"} · ${conf}`;
     if (p._status === "acabou") {
@@ -207,6 +217,8 @@ Promise.all([
       if (!e) continue;
       if (e.preco) { p.preco = e.preco; p.preco_antigo = e.preco_antigo || ""; p._conf = e.quando; }
       p._status = e.status;
+      if (e.imagem) p._img = e.imagem;
+      if (e.item_id && !p.item_id) p.item_id = e.item_id;
     }
     const grupos = [...new Set(produtos.map(p => p.grupo).filter(Boolean))];
     const sel = document.getElementById("grupo");
@@ -290,11 +302,43 @@ for (const c of campos) {
   const el = document.getElementById("m_" + c);
   el.oninput = atualizarMontar; el.onchange = atualizarMontar;
 }
+// Ao colar um link que já está na planilha, preenche o resto sozinho
+function idDoLink(l) {
+  const m = l.match(/shopee\.com\.br\/[^\/?#]+\/\d{4,}\/(\d{6,})/) || l.match(/i\.\d+\.(\d+)/);
+  return m ? m[1] : "";
+}
+function procurarLink() {
+  const link = document.getElementById("m_link").value.trim();
+  const caixa = document.getElementById("m_achado");
+  caixa.innerHTML = "";
+  if (!link) return;
+  if (!produtos.length) { caixa.textContent = "Carregando a planilha... cole de novo em alguns segundos."; return; }
+  const id = idDoLink(link);
+  const p = produtos.find(x => x.link === link) || (id && produtos.find(x => x.item_id === id));
+  if (!p) {
+    caixa.textContent = "Produto novo (não está na planilha): preencha nome e preço à mão.";
+    return;
+  }
+  const por = (c, v) => { const el = document.getElementById("m_" + c); if (v) el.value = v; };
+  por("titulo", p.titulo); por("preco", p.preco); por("preco_antigo", p.preco_antigo || "");
+  if (!p.preco_antigo) document.getElementById("m_preco_antigo").value = "";
+  if (p.grupo) document.getElementById("m_grupo").value = p.grupo;
+  document.getElementById("m_indica").checked = !!p.indica && !/^(n|nao|não|-)$/i.test(p.indica);
+  if (p.cupom) por("cupom", p.cupom);
+  if (id && p.link !== link) document.getElementById("m_link").value = p.link;  // usa o seu link de afiliado
+  caixa.textContent = "✅ Achei na planilha: " + (p._conf ? "preço conferido em " + p._conf : "preço da planilha, confira antes") +
+    (p._status === "acabou" ? " · ⚠️ ESGOTADO" : "");
+  if (p._img) { const img = document.createElement("img"); img.src = p._img; caixa.appendChild(img); }
+  atualizarMontar();
+}
+document.getElementById("m_link").addEventListener("change", procurarLink);
+document.getElementById("m_link").addEventListener("paste", () => setTimeout(procurarLink, 50));
 document.getElementById("m_limpar").onclick = () => {
   for (const c of campos) {
     const el = document.getElementById("m_" + c);
     if (el.type === "checkbox") el.checked = false; else if (el.tagName !== "SELECT") el.value = "";
   }
+  document.getElementById("m_achado").innerHTML = "";
   atualizarMontar();
 };
 atualizarMontar();
