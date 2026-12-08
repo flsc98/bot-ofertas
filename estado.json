@@ -242,7 +242,16 @@
   "https://s.shopee.com.br/6fjM1r3Hr7": "2026-12-08",
   "https://s.shopee.com.br/7VIT1O07AK": "2026-12-08",
   "https://s.shopee.com.br/7Kz2p50kVJ": "2026-12-08",
-  "https://s.shopee.com.br/BVsHuS23F": "2026-12-08"
+  "https://s.shopee.com.br/BVsHuS23F": "2026-12-08",
+  "shopee:23128311078": "2026-12-08",
+  "shopee:22898066591": "2026-12-08",
+  "shopee:20799869213": "2026-12-08",
+  "shopee:22397182247": "2026-12-08",
+  "shopee:18725087530": "2026-12-08",
+  "shopee:20607193834": "2026-12-08",
+  "shopee:58205100450": "2026-12-08",
+  "shopee:19399567924": "2026-12-08",
+  "shopee:23298825465": "2026-12-08"
  },
  "dias": {
   "2026-12-06": {
@@ -3577,7 +3586,9 @@
       "desconto": 65,
       "hora": "08:00",
       "preco_base": 13.98,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 13.98,
+      "conferido": true
      },
      {
       "id": "shopee:21397997656",
@@ -3599,7 +3610,9 @@
       "desconto": 60,
       "hora": "09:15",
       "preco_base": 1.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 1.99,
+      "conferido": true
      },
      {
       "id": "shopee:23897248394",
@@ -3621,7 +3634,9 @@
       "desconto": 52,
       "hora": "10:35",
       "preco_base": 46.98,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 46.98,
+      "conferido": true
      },
      {
       "id": "shopee:58266385053",
@@ -3643,7 +3658,9 @@
       "desconto": 51,
       "hora": "11:50",
       "preco_base": 17.98,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 17.98,
+      "conferido": true
      },
      {
       "id": "shopee:10253963938",
@@ -3665,7 +3682,9 @@
       "desconto": 51,
       "hora": "13:05",
       "preco_base": 38.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 38.9,
+      "conferido": true
      },
      {
       "id": "shopee:19499303395",
@@ -3687,7 +3706,9 @@
       "desconto": 51,
       "hora": "14:20",
       "preco_base": 44.0,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 44.0,
+      "conferido": true
      },
      {
       "id": "shopee:18485843529",
@@ -3709,7 +3730,9 @@
       "desconto": 50,
       "hora": "15:40",
       "preco_base": 18.4,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 18.4,
+      "conferido": true
      },
      {
       "id": "shopee:58266565450",
@@ -3731,7 +3754,9 @@
       "desconto": 50,
       "hora": "16:55",
       "preco_base": 12.0,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 12.0,
+      "conferido": true
      },
      {
       "id": "https://s.shopee.com.br/5AuYHZmjNU",
@@ -3754,7 +3779,8 @@
       "conferido": true,
       "hora": "18:10",
       "preco_base": 219.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 219.99
      },
      {
       "id": "https://s.shopee.com.br/50b85GnMiT",
@@ -3777,7 +3803,8 @@
       "conferido": true,
       "hora": "19:25",
       "preco_base": 30.78,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 30.78
      },
      {
       "id": "https://s.shopee.com.br/20xWVhrGfj",
@@ -3800,7 +3827,8 @@
       "conferido": true,
       "hora": "20:45",
       "preco_base": 21.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 21.9
      },
      {
       "id": "https://s.shopee.com.br/1qe6JOru0i",
@@ -3823,7 +3851,80 @@
       "conferido": true,
       "hora": "22:00",
       "preco_base": 41.71,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 41.71
+     },
+     {
+      "id": "shopee:23128311078",
+      "link": "https://s.shopee.com.br/1LhwoOfQ2q",
+      "titulo": "Cabine Led/UV Sun 5 Digital 48w Bivolt Sun5 Unhas Gel Acrigel",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23128311078",
+      "imagem": "https://cf.shopee.com.br/file/br-11134201-23030-ciaifyzvp5nv6d",
+      "avaliacao": 4.9,
+      "vendidos": 2343,
+      "preco": "48.10",
+      "preco_antigo": "98.16",
+      "desconto": 51,
+      "hora": "10:40",
+      "preco_base": 48.1,
+      "status": "ok",
+      "nova": "10:19",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22898066591",
+      "link": "https://s.shopee.com.br/9V3aB8zOCW",
+      "titulo": "Gel Construtor Unha 15g UV LED - Acrigel Hard Builder para Alongamento e Modelagem YOREAL",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22898066591",
+      "imagem": "https://cf.shopee.com.br/file/br-11134201-820m4-mqxyrghq016s56",
+      "avaliacao": 4.8,
+      "vendidos": 689,
+      "preco": "14.89",
+      "preco_antigo": "29.78",
+      "desconto": 50,
+      "hora": "11:10",
+      "preco_base": 14.89,
+      "status": "ok",
+      "nova": "10:19",
+      "conferido": true
+     },
+     {
+      "id": "shopee:20799869213",
+      "link": "https://s.shopee.com.br/2LaR6121P4",
+      "titulo": "Cortador de Unhas em Aço Inoxidável para Cutículas e Espessas  Alicate Profissional para Podologia",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "20799869213",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-me0zf6thudc283",
+      "avaliacao": 4.8,
+      "vendidos": 662,
+      "preco": "11.80",
+      "preco_antigo": "23.60",
+      "desconto": 50,
+      "hora": "11:40",
+      "preco_base": 11.8,
+      "status": "ok",
+      "nova": "10:19",
+      "conferido": true
      }
     ],
     "Achados": [
@@ -3847,7 +3948,9 @@
       "desconto": 68,
       "hora": "08:00",
       "preco_base": 11.88,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.88,
+      "conferido": true
      },
      {
       "id": "shopee:22997591579",
@@ -3869,7 +3972,9 @@
       "desconto": 65,
       "hora": "09:15",
       "preco_base": 20.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 20.99,
+      "conferido": true
      },
      {
       "id": "shopee:23398840189",
@@ -3891,7 +3996,9 @@
       "desconto": 65,
       "hora": "10:35",
       "preco_base": 24.1,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 24.1,
+      "conferido": true
      },
      {
       "id": "shopee:20299662924",
@@ -3913,7 +4020,9 @@
       "desconto": 64,
       "hora": "11:50",
       "preco_base": 38.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 38.99,
+      "conferido": true
      },
      {
       "id": "shopee:58256810554",
@@ -3935,7 +4044,9 @@
       "desconto": 64,
       "hora": "13:05",
       "preco_base": 11.49,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.49,
+      "conferido": true
      },
      {
       "id": "shopee:58215946864",
@@ -3957,7 +4068,9 @@
       "desconto": 64,
       "hora": "14:20",
       "preco_base": 49.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 49.99,
+      "conferido": true
      },
      {
       "id": "shopee:58200879255",
@@ -3979,7 +4092,9 @@
       "desconto": 64,
       "hora": "15:40",
       "preco_base": 24.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 24.99,
+      "conferido": true
      },
      {
       "id": "shopee:19297786862",
@@ -4001,7 +4116,9 @@
       "desconto": 64,
       "hora": "16:55",
       "preco_base": 51.98,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 51.98,
+      "conferido": true
      },
      {
       "id": "https://s.shopee.com.br/6q2mHbZoh0",
@@ -4024,7 +4141,8 @@
       "conferido": true,
       "hora": "18:10",
       "preco_base": 46.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 46.99
      },
      {
       "id": "https://s.shopee.com.br/6fjM5IaS1z",
@@ -4041,13 +4159,14 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m0epmdejhyn47a",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "59.97",
-      "preco_antigo": "171.34",
-      "desconto": 65,
+      "preco": "53.99",
+      "preco_antigo": "163.61",
+      "desconto": 67,
       "conferido": true,
       "hora": "19:25",
       "preco_base": 59.97,
-      "status": "ok"
+      "status": "baixou",
+      "preco_agora": 53.99
      },
      {
       "id": "https://s.shopee.com.br/4qHhtvhQkR",
@@ -4070,7 +4189,8 @@
       "conferido": true,
       "hora": "20:45",
       "preco_base": 19.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 19.99
      },
      {
       "id": "https://s.shopee.com.br/5VXOh9etOc",
@@ -4093,7 +4213,80 @@
       "conferido": true,
       "hora": "22:00",
       "preco_base": 1.49,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 1.49
+     },
+     {
+      "id": "shopee:22397182247",
+      "link": "https://s.shopee.com.br/1gKkIuNndo",
+      "titulo": "Carregador iPhone Turbo Tipo-C 20W + Cabo Lightining para IPhone Carga rápida",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22397182247",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rbkw-lpcg9rytbas79a",
+      "avaliacao": 4.8,
+      "vendidos": 11509,
+      "preco": "18.49",
+      "preco_antigo": "49.97",
+      "desconto": 63,
+      "hora": "10:45",
+      "preco_base": 18.49,
+      "status": "ok",
+      "nova": "10:22",
+      "conferido": true
+     },
+     {
+      "id": "shopee:18725087530",
+      "link": "https://s.shopee.com.br/80EnqagOfl",
+      "titulo": "Pistola De Cola Quente Bivolt 10w + 10, 20 ou 30 Bastões De Cola Revolver (110v e 220v) Profissional",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "18725087530",
+      "imagem": "https://cf.shopee.com.br/file/e66d544521b287be5b25ba87de5740c7",
+      "avaliacao": 4.9,
+      "vendidos": 6609,
+      "preco": "20.49",
+      "preco_antigo": "55.38",
+      "desconto": 63,
+      "hora": "11:15",
+      "preco_base": 20.49,
+      "status": "ok",
+      "nova": "10:22",
+      "conferido": true
+     },
+     {
+      "id": "shopee:20607193834",
+      "link": "https://s.shopee.com.br/2VtrIRKcx3",
+      "titulo": "CARREGADOR PORTÁTIL POWER BANK UNIVERSAL 10.000MAH E 5.000MAH",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "20607193834",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lh-mw070kyygao120",
+      "avaliacao": 4.6,
+      "vendidos": 5713,
+      "preco": "37.49",
+      "preco_antigo": "101.32",
+      "desconto": 63,
+      "hora": "11:45",
+      "preco_base": 37.49,
+      "status": "ok",
+      "nova": "10:22",
+      "conferido": true
      }
     ],
     "Beleza": [
@@ -4117,7 +4310,9 @@
       "desconto": 57,
       "hora": "08:00",
       "preco_base": 49.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 49.9,
+      "conferido": true
      },
      {
       "id": "shopee:21678240017",
@@ -4134,12 +4329,14 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820lp-mrvgs50iy8zr1f",
       "avaliacao": 4.9,
       "vendidos": 13562,
-      "preco": "28.99",
-      "preco_antigo": "64.42",
-      "desconto": 55,
+      "preco": "41.49",
+      "preco_antigo": "63.83",
+      "desconto": 35,
       "hora": "09:15",
       "preco_base": 28.99,
-      "status": "ok"
+      "status": "subiu",
+      "preco_agora": 41.49,
+      "conferido": true
      },
      {
       "id": "shopee:52118979048",
@@ -4161,7 +4358,9 @@
       "desconto": 51,
       "hora": "10:35",
       "preco_base": 38.97,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 38.97,
+      "conferido": true
      },
      {
       "id": "shopee:19897499204",
@@ -4183,7 +4382,9 @@
       "desconto": 47,
       "hora": "11:50",
       "preco_base": 31.98,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 31.98,
+      "conferido": true
      },
      {
       "id": "shopee:22394984904",
@@ -4205,7 +4406,9 @@
       "desconto": 47,
       "hora": "13:05",
       "preco_base": 159.0,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 159.0,
+      "conferido": true
      },
      {
       "id": "shopee:23099359999",
@@ -4227,7 +4430,9 @@
       "desconto": 46,
       "hora": "14:20",
       "preco_base": 37.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 37.9,
+      "conferido": true
      },
      {
       "id": "shopee:21399092679",
@@ -4249,7 +4454,9 @@
       "desconto": 46,
       "hora": "15:40",
       "preco_base": 53.98,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 53.98,
+      "conferido": true
      },
      {
       "id": "shopee:43533277347",
@@ -4271,7 +4478,9 @@
       "desconto": 44,
       "hora": "16:55",
       "preco_base": 15.53,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 15.53,
+      "conferido": true
      },
      {
       "id": "https://s.shopee.com.br/6fjM1r3Hr7",
@@ -4294,7 +4503,8 @@
       "conferido": true,
       "hora": "18:10",
       "preco_base": 13.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 13.99
      },
      {
       "id": "https://s.shopee.com.br/7VIT1O07AK",
@@ -4317,7 +4527,8 @@
       "conferido": true,
       "hora": "19:25",
       "preco_base": 13.65,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 13.65
      },
      {
       "id": "https://s.shopee.com.br/7Kz2p50kVJ",
@@ -4340,7 +4551,8 @@
       "conferido": true,
       "hora": "20:45",
       "preco_base": 37.55,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 37.55
      },
      {
       "id": "https://s.shopee.com.br/BVsHuS23F",
@@ -4363,12 +4575,85 @@
       "conferido": true,
       "hora": "22:00",
       "preco_base": 17.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 17.99
+     },
+     {
+      "id": "shopee:58205100450",
+      "link": "https://s.shopee.com.br/3qPHnKwxbq",
+      "titulo": "Creme Firmador com Colágeno e Q10 250ml - Firmeza, Hidratação e Rejuvenescimento",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Beleza",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58205100450",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lf-mw6111t38rgi27",
+      "avaliacao": 4.8,
+      "vendidos": 3784,
+      "preco": "39.90",
+      "preco_antigo": "99.75",
+      "desconto": 60,
+      "hora": "10:45",
+      "preco_base": 39.9,
+      "status": "ok",
+      "nova": "10:23",
+      "conferido": true
+     },
+     {
+      "id": "shopee:19399567924",
+      "link": "https://s.shopee.com.br/4VeyaY85uj",
+      "titulo": "Óleo vegetal capilar Protect Hair 60 ml para umectação hidratação nutrição e reconstrução do cabelo",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Beleza",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "19399567924",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8259c-mr2fd1jbsxkxd9",
+      "avaliacao": 4.9,
+      "vendidos": 3518,
+      "preco": "11.90",
+      "preco_antigo": "29.75",
+      "desconto": 60,
+      "hora": "11:15",
+      "preco_base": 11.9,
+      "status": "ok",
+      "nova": "10:23",
+      "conferido": true
+     },
+     {
+      "id": "shopee:23298825465",
+      "link": "https://s.shopee.com.br/6q2p0FrXS6",
+      "titulo": "Geleia Hidratante My Sweet Delight Barbour's Beauty 200g Fragrância Doce Desodorante Corporal",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Beleza",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23298825465",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820l9-mso8wwe2hypz27",
+      "avaliacao": 4.8,
+      "vendidos": 4293,
+      "preco": "39.90",
+      "preco_antigo": "71.25",
+      "desconto": 44,
+      "hora": "11:45",
+      "preco_base": 39.9,
+      "status": "ok",
+      "nova": "10:23",
+      "conferido": true
      }
     ]
    },
    "feita_em": "00:54",
-   "conferido_em": "00:54"
+   "conferido_em": "10:23"
   }
  },
  "item_ids": {
