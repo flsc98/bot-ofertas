@@ -305,7 +305,13 @@
   "https://s.shopee.com.br/gS8spQ82O": "2026-12-09",
   "https://s.shopee.com.br/1Lhpg3Naga": "2026-12-09",
   "https://s.shopee.com.br/1qe6GyLgfj": "2026-12-09",
-  "https://s.shopee.com.br/2BGwfaKPzp": "2026-12-09"
+  "https://s.shopee.com.br/2BGwfaKPzp": "2026-12-09",
+  "shopee:23694059651": "2026-12-09",
+  "shopee:23499358077": "2026-12-09",
+  "shopee:20999864618": "2026-12-09",
+  "shopee:23798128210": "2026-12-09",
+  "shopee:21797631048": "2026-12-09",
+  "shopee:23694425028": "2026-12-09"
  },
  "dias": {
   "2026-12-07": {
@@ -3865,7 +3871,9 @@
       "desconto": 67,
       "hora": "08:00",
       "preco_base": 8.49,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 8.49,
+      "conferido": true
      },
      {
       "id": "shopee:22294419161",
@@ -3887,7 +3895,9 @@
       "desconto": 63,
       "hora": "09:15",
       "preco_base": 13.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 13.99,
+      "conferido": true
      },
      {
       "id": "shopee:22493646589",
@@ -3909,7 +3919,9 @@
       "desconto": 53,
       "hora": "10:35",
       "preco_base": 10.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 10.9,
+      "conferido": true
      },
      {
       "id": "shopee:19797428050",
@@ -3931,7 +3943,9 @@
       "desconto": 48,
       "hora": "11:50",
       "preco_base": 12.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 12.99,
+      "conferido": true
      },
      {
       "id": "shopee:23212654851",
@@ -3953,7 +3967,9 @@
       "desconto": 45,
       "hora": "13:05",
       "preco_base": 159.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 159.9,
+      "conferido": true
      },
      {
       "id": "shopee:22398235645",
@@ -3975,7 +3991,9 @@
       "desconto": 43,
       "hora": "14:20",
       "preco_base": 79.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 79.9,
+      "conferido": true
      },
      {
       "id": "shopee:28095079804",
@@ -3997,7 +4015,9 @@
       "desconto": 41,
       "hora": "15:40",
       "preco_base": 23.49,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 23.49,
+      "conferido": true
      },
      {
       "id": "shopee:23599485435",
@@ -4019,7 +4039,9 @@
       "desconto": 40,
       "hora": "16:55",
       "preco_base": 11.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.99,
+      "conferido": true
      },
      {
       "id": "https://s.shopee.com.br/1gKg75sXLh",
@@ -4042,7 +4064,8 @@
       "conferido": true,
       "hora": "18:10",
       "preco_base": 48.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 48.9
      },
      {
       "id": "https://s.shopee.com.br/1W1FumtAgg",
@@ -4065,7 +4088,8 @@
       "conferido": true,
       "hora": "19:25",
       "preco_base": 44.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 44.99
      },
      {
       "id": "https://s.shopee.com.br/1LhpiTto1f",
@@ -4088,7 +4112,8 @@
       "conferido": true,
       "hora": "20:45",
       "preco_base": 69.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 69.99
      },
      {
       "id": "https://s.shopee.com.br/1W1Fun22UG",
@@ -4111,7 +4136,80 @@
       "conferido": true,
       "hora": "22:00",
       "preco_base": 9.69,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 9.69
+     },
+     {
+      "id": "shopee:23694059651",
+      "link": "https://s.shopee.com.br/40iiynvjCO",
+      "titulo": "Alicates para Unha Profissional Premium  Cutícula Manicure Ferramenta Pedicure Esmaltacao",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23694059651",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lu-mrwcwdksrsav62",
+      "avaliacao": 4.7,
+      "vendidos": 679,
+      "preco": "19.00",
+      "preco_antigo": "35.85",
+      "desconto": 47,
+      "hora": "19:40",
+      "preco_base": 19.0,
+      "status": "ok",
+      "nova": "19:19",
+      "conferido": true
+     },
+     {
+      "id": "shopee:23499358077",
+      "link": "https://s.shopee.com.br/3qPImUwMXD",
+      "titulo": "Amolador de Alicates Unhas Cutículas Manicure Afiador Manual",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23499358077",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825zr-mle9nwl86qkv19",
+      "avaliacao": 4.6,
+      "vendidos": 1110,
+      "preco": "10.90",
+      "preco_antigo": "19.82",
+      "desconto": 45,
+      "hora": "20:10",
+      "preco_base": 10.9,
+      "status": "ok",
+      "nova": "19:19",
+      "conferido": true
+     },
+     {
+      "id": "shopee:20999864618",
+      "link": "https://s.shopee.com.br/1Lhxnu5sbc",
+      "titulo": "Alicate para Cutículas em Aço Inoxidável  Removedor Profissional de Pele Seca para Unhas com Design Inclinado",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "20999864618",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-me136qsylvcw93",
+      "avaliacao": 4.6,
+      "vendidos": 1010,
+      "preco": "12.90",
+      "preco_antigo": "21.86",
+      "desconto": 41,
+      "hora": "20:40",
+      "preco_base": 12.9,
+      "status": "ok",
+      "nova": "19:19",
+      "conferido": true
      }
     ],
     "Achados": [
@@ -4135,7 +4233,9 @@
       "desconto": 63,
       "hora": "08:00",
       "preco_base": 21.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 21.99,
+      "conferido": true
      },
      {
       "id": "shopee:23494419761",
@@ -4157,7 +4257,9 @@
       "desconto": 62,
       "hora": "09:15",
       "preco_base": 37.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 37.99,
+      "conferido": true
      },
      {
       "id": "shopee:23493930815",
@@ -4179,7 +4281,9 @@
       "desconto": 62,
       "hora": "10:35",
       "preco_base": 68.5,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 68.5,
+      "conferido": true
      },
      {
       "id": "shopee:23096150316",
@@ -4201,7 +4305,9 @@
       "desconto": 62,
       "hora": "11:50",
       "preco_base": 9.89,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 9.89,
+      "conferido": true
      },
      {
       "id": "shopee:22892686035",
@@ -4223,7 +4329,9 @@
       "desconto": 62,
       "hora": "13:05",
       "preco_base": 11.49,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.49,
+      "conferido": true
      },
      {
       "id": "shopee:22593832914",
@@ -4245,7 +4353,9 @@
       "desconto": 62,
       "hora": "14:20",
       "preco_base": 21.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 21.99,
+      "conferido": true
      },
      {
       "id": "shopee:22092236916",
@@ -4267,7 +4377,9 @@
       "desconto": 62,
       "hora": "15:40",
       "preco_base": 9.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 9.9,
+      "conferido": true
      },
      {
       "id": "shopee:58252076983",
@@ -4289,7 +4401,9 @@
       "desconto": 62,
       "hora": "16:55",
       "preco_base": 37.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 37.99,
+      "conferido": true
      },
      {
       "id": "https://s.shopee.com.br/3LSu7An8n0",
@@ -4312,7 +4426,8 @@
       "conferido": true,
       "hora": "18:10",
       "preco_base": 11.88,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.88
      },
      {
       "id": "https://s.shopee.com.br/4B216hjy6F",
@@ -4335,7 +4450,8 @@
       "conferido": true,
       "hora": "19:25",
       "preco_base": 11.49,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.49
      },
      {
       "id": "https://s.shopee.com.br/60TfI4czNn",
@@ -4358,7 +4474,8 @@
       "conferido": true,
       "hora": "20:45",
       "preco_base": 42.97,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 42.97
      },
      {
       "id": "https://s.shopee.com.br/7pvJTRW0fE",
@@ -4381,7 +4498,80 @@
       "conferido": true,
       "hora": "22:00",
       "preco_base": 16.88,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 16.88
+     },
+     {
+      "id": "shopee:23798128210",
+      "link": "https://s.shopee.com.br/4LLaa5pjOU",
+      "titulo": "Torneira Inox  Prata/Preto Com Chuveiro Com Rotação De 360° Cozinha Luxo Parede Promoção",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23798128210",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825au-mt4uxbsl5jpid1",
+      "avaliacao": 4.9,
+      "vendidos": 7158,
+      "preco": "25.88",
+      "preco_antigo": "66.36",
+      "desconto": 61,
+      "hora": "19:45",
+      "preco_base": 25.88,
+      "status": "ok",
+      "nova": "19:22",
+      "conferido": true
+     },
+     {
+      "id": "shopee:21797631048",
+      "link": "https://s.shopee.com.br/9pgWurm0eL",
+      "titulo": "Sapateira 4 ou 5 Andares Multiuso Desmontável Organizadora Multiuso Sapatos Livros Brinquedos",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "21797631048",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m275pnv5hbnq94",
+      "avaliacao": 4.6,
+      "vendidos": 16110,
+      "preco": "19.98",
+      "preco_antigo": "49.95",
+      "desconto": 60,
+      "hora": "20:15",
+      "preco_base": 19.98,
+      "status": "ok",
+      "nova": "19:22",
+      "conferido": true
+     },
+     {
+      "id": "shopee:23694425028",
+      "link": "https://s.shopee.com.br/907PvKpBLE",
+      "titulo": "Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23694425028",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdvo-mcb1mf1khcohec",
+      "avaliacao": 4.9,
+      "vendidos": 10032,
+      "preco": "39.99",
+      "preco_antigo": "99.97",
+      "desconto": 60,
+      "hora": "20:45",
+      "preco_base": 39.99,
+      "status": "ok",
+      "nova": "19:22",
+      "conferido": true
      }
     ],
     "Beleza": [
@@ -4406,7 +4596,8 @@
       "conferido": true,
       "hora": "08:00",
       "preco_base": 38.97,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 38.97
      },
      {
       "id": "https://s.shopee.com.br/2gDDGVIVyS",
@@ -4429,7 +4620,8 @@
       "conferido": true,
       "hora": "09:15",
       "preco_base": 25.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 25.9
      },
      {
       "id": "https://s.shopee.com.br/3VmKG2FLHh",
@@ -4452,7 +4644,8 @@
       "conferido": true,
       "hora": "10:35",
       "preco_base": 17.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 17.9
      },
      {
       "id": "https://s.shopee.com.br/3qPAeeE4bn",
@@ -4475,7 +4668,8 @@
       "conferido": true,
       "hora": "11:50",
       "preco_base": 84.95,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 84.95
      },
      {
       "id": "https://s.shopee.com.br/40iaqxDRGq",
@@ -4498,7 +4692,8 @@
       "conferido": true,
       "hora": "13:05",
       "preco_base": 39.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 39.9
      },
      {
       "id": "https://s.shopee.com.br/4VerRsBXFz",
@@ -4521,7 +4716,8 @@
       "conferido": true,
       "hora": "14:20",
       "preco_base": 45.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 45.9
      },
      {
       "id": "https://s.shopee.com.br/50b82n9dF8",
@@ -4544,7 +4740,8 @@
       "conferido": true,
       "hora": "15:40",
       "preco_base": 38.0,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 38.0
      },
      {
       "id": "https://s.shopee.com.br/W8igWQlNL",
@@ -4567,7 +4764,8 @@
       "conferido": true,
       "hora": "16:55",
       "preco_base": 130.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 130.99
      },
      {
       "id": "https://s.shopee.com.br/gS8spQ82O",
@@ -4590,7 +4788,8 @@
       "conferido": true,
       "hora": "18:10",
       "preco_base": 105.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 105.99
      },
      {
       "id": "https://s.shopee.com.br/1Lhpg3Naga",
@@ -4613,7 +4812,8 @@
       "conferido": true,
       "hora": "19:25",
       "preco_base": 14.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 14.99
      },
      {
       "id": "https://s.shopee.com.br/1qe6GyLgfj",
@@ -4636,7 +4836,8 @@
       "conferido": true,
       "hora": "20:45",
       "preco_base": 39.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 39.9
      },
      {
       "id": "https://s.shopee.com.br/2BGwfaKPzp",
@@ -4653,18 +4854,19 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820m7-mv89jqy32rr7c4",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "16.98",
-      "preco_antigo": "24.61",
-      "desconto": 31,
+      "preco": "16.64",
+      "preco_antigo": "24.47",
+      "desconto": 32,
       "conferido": true,
       "hora": "22:00",
       "preco_base": 16.98,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 16.64
      }
     ]
    },
    "feita_em": "16:10",
-   "conferido_em": "16:10"
+   "conferido_em": "19:22"
   }
  },
  "item_ids": {
