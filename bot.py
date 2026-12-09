@@ -570,8 +570,8 @@ def atualizar_catalogo(config: dict, estado: dict, avisos: list) -> None:
     """Confere o preço de TODOS os produtos da planilha dos grupos em `catalogo_grupos`
     e grava docs/precos.json, que a aba "Todos" do painel usa."""
     nomes = list(config.get("catalogo_grupos", []))
-    if 6 <= agora().hour < 12:  # rodada das 9h: também os grupos grandes, uma vez por dia
-        nomes += list(config.get("catalogo_grupos_manha", []))
+    if 6 <= agora().hour < 23:  # rodadas do dia (9h, 13h, 18h): também os grupos grandes (fora da meia-noite)
+        nomes += list(config.get("catalogo_grupos_dia", config.get("catalogo_grupos_manha", [])))
     grupos = {sem_acento(g) for g in nomes}
     if not grupos or not shopee_configurada():
         return
@@ -604,7 +604,7 @@ def atualizar_catalogo(config: dict, estado: dict, avisos: list) -> None:
         else:
             cont["sem conferir"] += 1  # mantém a última conferência que deu certo
     arq.parent.mkdir(exist_ok=True)
-    todos = sorted(set(config.get("catalogo_grupos", [])) | set(config.get("catalogo_grupos_manha", [])))
+    todos = sorted(set(config.get("catalogo_grupos", [])) | set(config.get("catalogo_grupos_dia", config.get("catalogo_grupos_manha", []))))
     arq.write_text(json.dumps({"atualizado": quando, "grupos": todos,
                                "itens": guardado}, ensure_ascii=False), encoding="utf-8")
     print("  " + ", ".join(f"{k}: {v}" for k, v in cont.items()))

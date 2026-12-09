@@ -11,8 +11,12 @@
   "horario_fim": "22:00",
   "dias_sem_repetir": 2,
   "extras_por_conferencia": 3,
-  "catalogo_grupos": ["Nail"],
-  "catalogo_grupos_manha": ["Achados"],
+  "catalogo_grupos": [
+    "Nail"
+  ],
+  "catalogo_grupos_dia": [
+    "Achados"
+  ],
   "palavras_bloqueadas": [
     "airpods",
     "18kg",
@@ -86,27 +90,6 @@
         ],
         "avaliacao_minima": 4.6,
         "vendas_minimas": 500
-      }
-    },
-    {
-      "id": "Beleza",
-      "nome": "Beleza e Autocuidado",
-      "emoji": "💄",
-      "ofertas_por_dia": 12,
-      "da_api": 8,
-      "desconto_minimo": 20,
-      "frase_indica": "💖 *Eu uso e indico!*",
-      "shopee": {
-        "palavras_chave": [
-          "skincare",
-          "protetor solar facial",
-          "maquiagem",
-          "hidratação capilar",
-          "body splash",
-          "hidratante corporal"
-        ],
-        "avaliacao_minima": 4.6,
-        "vendas_minimas": 100
       }
     }
   ]
