@@ -12,6 +12,7 @@
   "dias_sem_repetir": 2,
   "extras_por_conferencia": 3,
   "catalogo_grupos": ["Nail"],
+  "catalogo_grupos_manha": ["Achados"],
   "palavras_bloqueadas": [
     "airpods",
     "18kg",
