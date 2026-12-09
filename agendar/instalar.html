@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instale o app · Studio Caroline Cardoso</title>
+<meta name="description" content="Agende seus horários, veja seus agendamentos e pacotes direto do celular.">
+<meta property="og:title" content="Baixe o app do Studio Caroline Cardoso">
+<meta property="og:description" content="Agende seus horários direto do celular. Toque para instalar.">
+<meta property="og:image" content="https://studiocarolinecardoso.com.br/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbe9e4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2e1219">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css?v=5.11">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="../icones/cliente-32.png">
+<link rel="apple-touch-icon" href="../icones/cliente-apple.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agendamento">
+<style>
+.ins{max-width:480px;margin:0 auto;padding:28px max(5vw,16px) 48px;text-align:center}
+.ins .ic{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgb(77 41 38/.18);margin:6px auto 14px;display:block}
+.ins h1{font-size:clamp(24px,6.5vw,32px)}
+.ins .lead{color:var(--mut);margin:6px 0 20px}
+.ins .grande{width:100%;min-height:56px;font-size:18px}
+.passos{text-align:left;margin:0;padding:0;list-style:none;counter-reset:p}
+.passos li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.passos li:first-child{border-top:0}
+.passos li::before{content:counter(p);flex:none;width:30px;height:30px;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center}
+.sym{display:inline-block;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:600}
+.ins .box{text-align:left}
+.ins .box h3{margin:0 0 6px;color:var(--plum)}
+</style>
+</head>
+<body>
+<main class="ins">
+  <img class="ic" src="../icones/cliente-192.png" alt="">
+  <h1>Agendamento Studio Caroline Cardoso</h1>
+  <p class="lead">Agende seus horários, veja seus agendamentos e seus pacotes direto do celular.</p>
+  <div id="area"></div>
+  <p class="note">Prefere não instalar? <a href="./">Agende pelo site</a>.</p>
+</main>
+<script>
+(() => {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js").catch(() => {});
+  const ua = navigator.userAgent;
+  const ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  const android = /android/i.test(ua);
+  const dentroDeApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|TikTok|musical_ly|Bytedance|LinkedInApp|Snapchat|Twitter|Pinterest/i.test(ua);
+  const safari = ios && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);
+  const samsung = /SamsungBrowser/i.test(ua);
+  const instalado = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const area = document.getElementById("area");
+  let pedido = null;
+
+  const manualAndroid = `<div class="box"><h3>Instalar pelo menu do navegador</h3><ol class="passos">
+    ${samsung
+      ? `<li><div>Toque no menu <span class="sym">☰</span> (embaixo, à direita).</div></li><li><div>Toque em <b>Adicionar página a</b> e depois em <b>Tela inicial</b>.</div></li>`
+      : `<li><div>Toque no menu <span class="sym">⋮</span> (em cima, à direita).</div></li><li><div>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</div></li>`}
+    <li><div>Confirme. O ícone aparece na tela inicial do celular.</div></li></ol>
+    <p class="note">Se a opção não aparecer, toque em <b>Abrir no Chrome</b> no menu e tente de novo.</p></div>`;
+
+  const passosIos = `<div class="box"><h3>Como instalar no iPhone</h3><ol class="passos">
+    <li><div>Toque no botão <b>Compartilhar</b> <span class="sym">□↑</span> ${safari ? "na barra de baixo do Safari" : "do navegador (no Chrome, fica em cima, ao lado do endereço)"}.</div></li>
+    <li><div>Role a lista e toque em <b>Adicionar à Tela de Início</b>.</div></li>
+    <li><div>Toque em <b>Adicionar</b>. O ícone aparece na tela inicial do iPhone.</div></li></ol></div>`;
+
+  function pronto() {
+    area.innerHTML = `<div class="box" style="text-align:center"><h3>Pronto! 💅🏻</h3><p>O app está na tela inicial do seu celular. Procure o ícone <b>Agendamento</b>.</p></div>
+      <a class="btn p grande" href="./" style="display:grid;place-items:center;text-decoration:none">Agendar agora</a>`;
+  }
+
+  function mostrar(abrirManual) {
+    if (instalado) return pronto();
+    if (dentroDeApp) {
+      const aqui = location.href.replace(/^https?:\/\//, "");
+      area.innerHTML = `<div class="box"><h3>Abra no navegador</h3><p>Este link abriu dentro de outro aplicativo (como o Instagram), e por aqui não dá para instalar.</p>
+        ${android
+          ? `<a class="btn p grande" style="display:grid;place-items:center;text-decoration:none;margin-top:10px" href="intent://${aqui}#Intent;scheme=https;package=com.android.chrome;end">Abrir no Chrome</a>
+             <p class="note">Se não abrir, toque em <span class="sym">⋮</span> e em <b>Abrir no navegador</b>.</p>`
+          : `<ol class="passos" style="margin-top:8px"><li><div>Toque em <span class="sym">•••</span> (no canto da tela).</div></li><li><div>Toque em <b>Abrir no navegador</b> ou <b>Abrir no Safari</b>.</div></li><li><div>Lá, siga os passos para instalar.</div></li></ol>`}
+        </div>`;
+      return;
+    }
+    if (ios) { area.innerHTML = passosIos; return; }
+    area.innerHTML = `<button type="button" class="btn p grande" id="inst">📲 Instalar o app</button>
+      <div id="manual" style="margin-top:16px">${abrirManual ? manualAndroid : ""}</div>`;
+    document.getElementById("inst").onclick = async () => {
+      if (!pedido) { document.getElementById("manual").innerHTML = manualAndroid; return; }
+      pedido.prompt();
+      const { outcome } = await pedido.userChoice.catch(() => ({}));
+      pedido = null;
+      if (outcome === "accepted") pronto(); else document.getElementById("manual").innerHTML = manualAndroid;
+    };
+  }
+
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); pedido = e; mostrar(false); });
+  addEventListener("appinstalled", pronto);
+  mostrar(false);
+})();
+</script>
+</body>
+</html>

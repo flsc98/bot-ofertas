@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu agendamento</title>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbe9e4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2e1219">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css?v=5.11">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="../icones/cliente-32.png">
+<link rel="apple-touch-icon" href="../icones/cliente-apple.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agendamento">
+<script src="../tema.js?v=1"></script>
+<script src="../app.js?v=2" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+.topo{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.conta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:6px 0 14px}
+.conta .btn{min-height:38px;padding:0 12px;font-size:14px}
+h2.sec{margin:22px 0 10px;font-size:20px}
+.at{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.at.conf{background:var(--accs);border-color:transparent}
+.at .q{font-weight:700;color:var(--plum);font-size:17px}
+.at .row{margin-top:10px}
+.at .btn{min-height:42px;font-size:15px}
+.hist{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.hist:last-child{border-bottom:0}
+.hist .d{font-weight:700;color:var(--plum);white-space:nowrap}
+.hist .btn{min-height:38px;padding:0 12px;font-size:14px}
+.ret{background:var(--okbg);border-color:transparent}
+.ret b{color:var(--ok)}
+.ori{white-space:pre-wrap;font-size:15px}
+.google{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.google svg{width:20px;height:20px;flex:none}
+.aviso48{border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+.aviso48.ok{background:var(--okbg);color:var(--ok)}.aviso48.no{background:var(--warnbg);color:var(--warn)}
+.banner{background:var(--plum);color:var(--bg);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.banner .btn{background:var(--bg);color:var(--plum);border-color:transparent}
+a.btn{text-align:center}
+.convite{border:2px solid var(--accs)}
+.lista{margin:6px 0 4px;padding-left:20px;font-size:15px}.lista li{margin:4px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--plum);min-height:44px;display:flex;align-items:center}
+details summary{list-style:none;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s;flex:none;margin-left:4px}
+details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.pagar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.pagar .qr{margin:8px auto}
+.cartoes{margin:4px 0 0;padding:0;list-style:none;font-size:14px}.cartoes li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}.cartoes li:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><h1>Carregando…</h1><p class="st">Carregando…</p></div>
+<script>setTimeout(() => { const p = document.querySelector("#app .st"); if (p && /Carregando/.test(p.textContent)) p.innerHTML = 'Não carregou. Toque aqui para <a href="?' + location.search.slice(1) + '&v=' + Date.now() + '">tentar de novo</a>.'; }, 10000);</script>
+<script type="module">
+import { doc, getDoc, setDoc, onSnapshot, serverTimestamp, collection, query, where, getDocs, writeBatch, documentId } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { db, auth, configurado, CFG_PADRAO, normalizaCfg, esc, hoje, parse, DS, DL, dm, reais, foneWa, toM, ms, linkAgenda, chave, linkIcs, negrito, pixCopiaCola, opcoesCartao, exib, iniciosLivres, blocosDe, somaDias, idHorario, fromM } from "../comum.js?v=5.27";
+
+/*
+ * cliente.html?ag=código  → um agendamento (link da mensagem de confirmação), sem login
+ * cliente.html?pac=código → link do pacote para entrar na área
+ * cliente.html            → Minha área (só com login Google)
+ * A conta Google é ligada à área mostrando um desses códigos (as regras conferem).
+ */
+const app = document.getElementById("app");
+const ls = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch (e) { return d; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const valido = c => typeof c === "string" && /^[a-z0-9]{6,30}$/.test(c);
+const qs = new URLSearchParams(location.search), qAg = valido(qs.get("ag")) ? qs.get("ag") : null, qPac = valido(qs.get("pac")) ? qs.get("pac") : null;
+// códigos guardados neste aparelho (servem para ligar a conta Google depois)
+const provas = ls.get("minhas-provas", { ag: [], pac: [] });
+const guarda = (t, c) => { if (c && !provas[t].includes(c)) { provas[t] = [c, ...provas[t]].slice(0, 10); ls.set("minhas-provas", provas); } };
+guarda("ag", qAg); guarda("pac", qPac); ls.get("meus-pacotes", []).forEach(c => valido(c) && guarda("pac", c));
+
+let cfg = { ...CFG_PADRAO }, agd = qAg ? undefined : null, conta = null, cod = null, area = undefined, pacotes = {};
+let ui = { mudar: null, pix: null, todos: false, erro: "", entrando: false, verArea: !qAg, pronto: false };
+let pararArea = null, pararPac = [];
+
+/* ---------- dados ---------- */
+if (configurado && qAg) onSnapshot(doc(db, "agend", qAg), s => { agd = s.exists() ? s.data() : null; render(); }, e => { console.error(e); agd = null; render(); });
+
+function ouvirArea() {
+  if (pararArea) pararArea(); pararArea = null; pararPac.forEach(f => f()); pararPac = [];
+  if (!conta || !cod) { area = null; return render(); }
+  area = undefined; render();
+  pararArea = onSnapshot(doc(db, "areas", cod), s => {
+    area = s.exists() ? s.data() : null;
+    if (area) {
+      ls.set("minha-area-dados", { nome: area.nome, fone: area.fone }); // a página de agendamento já preenche nome e WhatsApp
+      pararPac.forEach(f => f()); pararPac = [];
+      (area.pacotes || []).forEach(c => pararPac.push(onSnapshot(doc(db, "pacotes", c), p => { if (p.exists()) pacotes[c] = { cod: c, ...p.data() }; else delete pacotes[c]; render(); }, () => {})));
+    }
+    render();
+  }, e => { console.warn(e); area = null; render(); });
+}
+/** Acha a área da conta Google; se ainda não tem, liga usando um link de agendamento ou de pacote. */
+async function acharArea() {
+  const ref = doc(db, "contas", conta.uid);
+  let salvo = null;
+  try { const c = await getDoc(ref); salvo = c.exists() ? c.data().cod : null; } catch (e) { console.warn(e); }
+  const tentar = async (tipo, c) => {
+    try {
+      const d = await getDoc(doc(db, tipo === "ag" ? "agend" : "pacotes", c)), a = d.exists() ? d.data().area : null;
+      if (!a) return null;
+      if (a !== salvo) await setDoc(ref, { cod: a, [tipo]: c, criado: serverTimestamp() });
+      return a;
+    } catch (e) { console.warn("não ligou", tipo, e); return null; }
+  };
+  // o link aberto agora vale mais (ex.: aparelho de outra pessoa da família)
+  if (qAg) { const a = await tentar("ag", qAg); if (a) return a; }
+  if (qPac) { const a = await tentar("pac", qPac); if (a) return a; }
+  if (salvo) return salvo;
+  for (const c of provas.ag) { const a = await tentar("ag", c); if (a) return a; }
+  for (const c of provas.pac) { const a = await tentar("pac", c); if (a) return a; }
+  return null;
+}
+
+/* ---------- pedaços de tela ---------- */
+const G_ICON = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
+const btnGoogle = (txt = "Entrar com Google") => `<button class="btn w google" data-act="entrar" ${ui.entrando ? "disabled" : ""}>${G_ICON}${ui.entrando ? "Entrando…" : txt}</button>`;
+const wa = txt => cfg.whatsapp ? `https://api.whatsapp.com/send?phone=${foneWa(cfg.whatsapp)}&text=${encodeURIComponent(txt)}` : "";
+/** Procedimentos para mostrar ("Mão tradicional"); os nomes gravados não mudam. */
+const servsTxt = a => (a.servs || []).map(n => exib(cfg, n)).join(" + ");
+const agendarLink = servs => "index.html" + (servs && servs.length ? "?servs=" + encodeURIComponent(servs.join("|")) : "");
+const quando = a => `${DL[parse(a.dia).getDay()]}, ${dm(a.dia)}`;
+const horasAte = a => { const [y, m, d] = a.dia.split("-").map(Number), t = toM(a.hora); return (new Date(y, m - 1, d, Math.floor(t / 60), t % 60) - Date.now()) / 36e5; };
+const primeiro = n => String(n || "").trim().split(" ")[0];
+/** O que a cliente encontra na Minha área (texto do convite para o login). */
+const BENEFICIOS = `<ul class="lista">
+  <li>seus <b>próximos horários</b>, para salvar na agenda, escolher outro horário (com mais de 48 h) ou pedir cancelamento</li>
+  <li>o <b>histórico</b> dos seus atendimentos</li>
+  <li>os <b>valores de retorno</b> disponíveis para você</li>
+  <li>o <b>saldo e a validade</b> do seu pacote</li>
+  <li>o botão para <b>agendar de novo</b> os mesmos procedimentos</li>
+  <li>seus <b>dados de cadastro</b></li></ul>`;
+const convite = (titulo, txtBtn) => `<div class="box convite"><h3>${titulo}</h3>
+  <p>Para acessar a Minha área, é preciso <b>entrar com a sua conta Google</b>. É rápido, não precisa criar senha, e você só faz isso uma vez em cada aparelho. Lá você encontra:</p>${BENEFICIOS}
+  <div class="row">${btnGoogle(txtBtn)}</div>${ui.erro ? `<p class="err">${esc(ui.erro)}</p>` : ""}</div>`;
+
+/* ---------- pedido de troca de horário (só com mais de 48 h; a Carol aprova) ---------- */
+let trocas = {}, ouvTr = {}, cards = {}, dd = {}, oc = {};
+function ouvirTroca(ag) { if (!ag || ouvTr[ag] || !configurado) return; ouvTr[ag] = onSnapshot(doc(db, "trocas", ag), s => { trocas[ag] = s.exists() ? s.data() : null; render(); }, () => { trocas[ag] = null; }); }
+async function carregarAgenda() {
+  const ini = hoje(), fim = somaDias(ini, (cfg.diasVisiveis || 15) - 1);
+  const [ds, os] = await Promise.all([getDocs(query(collection(db, "dias"), where(documentId(), ">=", ini), where(documentId(), "<=", fim))),
+    getDocs(query(collection(db, "ocupados"), where("dia", ">=", ini), where("dia", "<=", fim)))]);
+  dd = {}; ds.forEach(d => dd[d.id] = d.data()); oc = {}; os.forEach(d => { const o = d.data(); (oc[o.dia] = oc[o.dia] || {})[o.hora] = o; });
+}
+const trInicios = k => { const t = ui.tr; return iniciosLivres(cfg, k, dd[k], oc[k], t.dur, new Date(), cfg.encaixe || "estrito", 0).filter(h => !(k === t.a.dia && h === t.a.hora)); };
+function vTroca() {
+  const t = ui.tr;
+  if (t.carregando) return `<div class="box"><p class="st">Carregando horários livres…</p></div>`;
+  const ks = Array.from({ length: cfg.diasVisiveis || 15 }, (_, j) => somaDias(hoje(), j)).filter(k => trInicios(k).length);
+  if (!t.dia || !ks.includes(t.dia)) { t.dia = ks[0] || null; t.hora = null; }
+  return `<div class="box"><h3>Escolha o novo horário</h3><p class="st" style="margin-top:0">O pedido vai para a Carol confirmar. Até ela responder, seu horário atual continua valendo e o novo fica guardado para você.</p>
+  ${ks.length ? `<div class="days">${ks.map(k => { const d = parse(k); return `<button class="day" data-trdia="${k}" aria-current="${k === t.dia}"><small>${k === hoje() ? "Hoje" : DS[d.getDay()]}</small><b>${d.getDate()}</b><i>${trInicios(k).length} hor.</i></button>`; }).join("")}</div>
+  <p style="margin:6px 0"><b>${DL[parse(t.dia).getDay()]}, ${dm(t.dia)}</b></p>
+  <div class="grid">${trInicios(t.dia).map(h => `<button class="hb" data-trhora="${h}" aria-pressed="${t.hora === h}">${h}</button>`).join("")}</div>
+  ${t.hora ? `<p class="note">Novo horário: das ${t.hora} até no máximo ${fromM(toM(t.hora) + t.dur)}.</p>` : ""}` : `<p class="st">Não há horário livre com esse tempo nos próximos dias. Fale com o studio no WhatsApp.</p>`}
+  ${t.erro ? `<p class="err">${esc(t.erro)}</p>` : ""}
+  <div class="row"><button class="btn w" data-act="trfechar">Voltar</button><button class="btn p w" data-act="trenviar" ${t.hora && !t.enviando ? "" : "disabled"}>${t.enviando ? "Enviando…" : "Pedir troca"}</button></div></div>`;
+}
+async function enviarTroca() {
+  const t = ui.tr; if (!t || !t.hora) return;
+  t.enviando = true; t.erro = ""; render();
+  try {
+    // relê o dia: outra cliente pode ter marcado
+    const os = await getDocs(query(collection(db, "ocupados"), where("dia", "==", t.dia))); oc[t.dia] = {}; os.forEach(d => { const o = d.data(); oc[t.dia][o.hora] = o; });
+    if (!trInicios(t.dia).includes(t.hora)) throw { msg: "Esse horário acabou de ser ocupado. Escolha outro, por favor." };
+    const b = writeBatch(db);
+    b.set(doc(db, "trocas", t.ag), { ag: t.ag, dia: t.dia, hora: t.hora, dur: t.dur, de: `${t.a.dia} ${t.a.hora}`, nome: String(t.nome || "").slice(0, 70), criado: serverTimestamp(), status: "pendente" });
+    blocosDe(t.hora, t.dur).forEach(h => b.set(doc(db, "ocupados", idHorario(t.dia, h)), { dia: t.dia, hora: h, ini: t.hora, st: "troca", tr: t.ag, criado: serverTimestamp() }));
+    await b.commit();
+    ui.tr = null; ui.mudar = null;
+  } catch (e) {
+    console.error(e); t.enviando = false; t.hora = e.msg ? null : t.hora;
+    t.erro = e.msg || (e.code === "permission-denied" ? "Não foi possível pedir a troca por aqui (faltam menos de 48 horas, ou o horário foi ocupado). Fale com o studio no WhatsApp." : "Não foi possível enviar. Tente de novo.");
+  }
+  render();
+}
+/** Situação do pedido de troca deste agendamento (aparece no cartão). */
+function vTrocaStatus(a, ag, nome) {
+  const t = ag ? trocas[ag] : null; if (!t || t.de !== `${a.dia} ${a.hora}`) return "";
+  const novo = `${DL[parse(t.dia).getDay()].toLowerCase()}, ${dm(t.dia)} às ${t.hora}`;
+  if (t.status === "pendente") return `<div class="aviso48 ok">🔁 Você pediu para trocar para <b>${novo}</b>. Aguardando a confirmação da Carol; até lá vale o horário acima.</div>
+    ${cfg.whatsapp ? `<div class="row"><a class="btn w" target="_blank" rel="noopener" href="${esc(wa(`Oi! Aqui é ${nome}. Pedi pelo site para trocar meu horário de ${quando(a).toLowerCase()} às ${a.hora} para ${novo}. 💅🏻`))}">💬 Avisar a Carol no WhatsApp</a></div>` : ""}`;
+  if (t.status === "recusada") return `<div class="aviso48 no">O pedido de troca para ${novo} não foi aprovado. Seu horário continua o de cima.</div>`;
+  return "";
+}
+
+/** Cartão de um atendimento futuro (com salvar na agenda e cancelar/trocar). */
+function cartao(a, i, nome) {
+  const agc = a.ag || (agd && a === agd ? qAg : null), trPend = agc && trocas[agc]?.status === "pendente" && trocas[agc]?.de === `${a.dia} ${a.hora}`;
+  cards[i] = { a, ag: agc, nome }; ouvirTroca(agc);
+  const hrs = horasAte(a), aberto = ui.mudar === i, passou = a.dia < hoje() || !!a.feito; // feito: o studio marcou como concluído
+  const txt = `Oi! Aqui é ${nome}. Tenho horário ${quando(a).toLowerCase()} às ${a.hora} (${servsTxt(a)}).`;
+  const st = a.status === "confirmado" ? (passou ? "Atendimento realizado" : "Confirmado ✓") : a.status === "pendente" ? "Aguardando confirmação do studio" : a.status === "faltou" ? "Falta" : "Cancelado";
+  const ativo = !passou && (a.status === "confirmado" || a.status === "pendente");
+  return `<div class="at ${a.status === "confirmado" && !passou ? "conf" : ""}"><div class="q">${quando(a)} · ${esc(a.hora)}–${esc(a.fim)}</div>
+  <div>${esc(servsTxt(a))}</div>
+  <div class="st">${st}${a.pacote ? " · pelo pacote" : ""}${a.status === "confirmado" && !a.pacote ? ` · total ${reais(a.total)}${a.pagoDia ? ` · <b style="color:var(--ok)">pago ✓</b>` : a.sinal ? ` · a pagar no dia <b>${reais(a.falta)}</b>` : ""}` : ""}</div>
+  ${vPagar(a, i)}
+  ${vTrocaStatus(a, agc, nome)}
+  ${ativo ? (() => { const ev = { titulo: "Unhas — " + cfg.nome, dia: a.dia, ini: a.hora, fim: a.fim, detalhes: servsTxt(a), local: cfg.endereco, alarme: 120 };
+    return `<div class="row"><a class="btn w" target="_blank" rel="noopener" href="${esc(linkAgenda(ev))}">📅 Google Agenda</a><a class="btn w" href="${esc(linkIcs(ev))}" download="horario-unhas-${a.dia}.ics">📅 Outra agenda</a></div>
+    <div class="row" style="margin-top:6px"><button class="btn w" data-mudar="${i}" aria-expanded="${aberto}">Cancelar ou trocar</button></div>`; })() : ""}
+  ${ativo && aberto ? `<div class="aviso48 ${hrs >= 48 ? "ok" : "no"}">${hrs >= 48 ? "Faltam mais de 48 horas: dá para cancelar, trocar o horário ou o procedimento sem perder o valor pago para reservar." : "Faltam menos de 48 horas. Pelas regras do studio, em cancelamento ou não comparecimento o valor pago para reservar não é devolvido. Mesmo assim, avise o studio."}</div>
+    ${hrs >= 48 && agc && a.status === "confirmado" && !trPend ? (ui.tr?.i === i ? vTroca() : `<div class="row"><button class="btn p w" data-trocar="${i}">📅 Escolher outro horário</button></div>`) : ""}
+    ${cfg.whatsapp ? `<div class="row">${hrs >= 48 && agc && a.status === "confirmado" ? "" : `<a class="btn w" target="_blank" rel="noopener" href="${esc(wa(txt + " Gostaria de trocar o horário."))}">Trocar horário</a>`}<a class="btn w" target="_blank" rel="noopener" href="${esc(wa(txt + " Gostaria de trocar o procedimento para: "))}">Trocar procedimento</a></div>
+    <div class="row"><a class="btn d w" target="_blank" rel="noopener" href="${esc(wa(txt + " Preciso cancelar."))}">Cancelar horário</a></div>` : `<p class="st">Fale com o studio para pedir a mudança.</p>`}` : ""}</div>`;
+}
+
+/** Pagamento no dia do atendimento: Pix (QR + copia e cola) e valores no cartão (taxa repassada). */
+function vPagar(a, i) {
+  // no dia do atendimento, ou antes, para quem quer pagar o valor todo antecipado
+  if (a.status !== "confirmado" || a.pacote || a.pagoDia || a.deve || !(a.falta > 0) || a.dia < hoje()) return "";
+  const antes = a.dia > hoje();
+  const aberto = ui.pix === i, ops = opcoesCartao(cfg, a.falta);
+  const code = cfg.pixChave ? pixCopiaCola({ chave: cfg.pixChave, nome: cfg.pixNome || cfg.nome, cidade: cfg.pixCidade, valor: a.falta, txid: "AT" + a.dia.replace(/-/g, "") + a.hora.replace(":", "") }) : "";
+  return `<div class="row"><button class="btn ${antes ? "" : "p "}w" data-pix="${i}" aria-expanded="${aberto}">💠 ${antes ? `Pagar o valor todo agora (${reais(a.falta)})` : `Pagar ${reais(a.falta)} com Pix`}</button></div>
+  ${antes && !aberto ? `<p class="st" style="margin:4px 0 0">Opcional: se preferir, já pague o restante do atendimento. Se precisar cancelar, vale a regra das 48 h (o sinal pode ficar retido; o resto é devolvido).</p>` : ""}
+  ${aberto ? `<div class="pagar">${code ? `<div class="qr" data-qr="${esc(code)}"></div><label>Pix copia e cola</label><div class="pix" id="pixc${i}">${esc(code)}</div>
+    <div class="row"><button class="btn w" data-copiar="${i}">Copiar código Pix</button></div><p class="note" style="margin-bottom:0">No app do banco: Pix → Pix copia e cola → cole o código. ${antes ? "Depois envie o comprovante no WhatsApp do studio." : "Depois mostre o comprovante para o studio."}</p>`
+    : `<p>Peça a chave Pix ao studio.</p>`}
+    ${ops.length ? `<details style="margin-top:6px"><summary>Prefere pagar no cartão?</summary><p class="st" style="margin-top:0">No cartão, a taxa da máquina é somada ao valor. Valores aproximados (o valor exato aparece na hora do pagamento):</p><ul class="cartoes">${ops.map(o => `<li><span>${esc(o.nome)}${o.parcelas > 1 ? ` <span class="st">(${o.parcelas}x de ${reais(o.parcela)})</span>` : ""}</span><b>${reais(o.total)}</b></li>`).join("")}</ul></details>` : ""}</div>` : ""}`;
+}
+/** Valor em aberto (a pagar / pagamento parcial registrado pelo studio), com Pix do total. */
+function vDivida(lista, i) {
+  const tot = Math.round((lista || []).reduce((t, x) => t + (+x.deve || 0), 0) * 100) / 100; if (!(tot > 0)) return "";
+  const aberto = ui.pix === i, code = cfg.pixChave ? pixCopiaCola({ chave: cfg.pixChave, nome: cfg.pixNome || cfg.nome, cidade: cfg.pixCidade, valor: tot, txid: "ABERTO" + hoje().replace(/-/g, "") }) : "";
+  return `<div class="box" style="background:var(--warnbg);border-color:transparent"><b>💸 Valor em aberto: ${reais(tot)}</b>
+  ${lista.map(x => `<div class="svc"><span>${dm(x.dia)} · ${esc(x.serv)}${+x.pago ? ` <span class="st">(já pagou ${reais(x.pago)})</span>` : ""}</span><b>${reais(x.deve)}</b></div>`).join("")}
+  <div class="row"><button class="btn p w" data-pix="${i}" aria-expanded="${aberto}">💠 Pagar ${reais(tot)} com Pix</button></div>
+  ${aberto ? (code ? `<div class="pagar"><div class="qr" data-qr="${esc(code)}"></div><label>Pix copia e cola</label><div class="pix" id="pixc${i}">${esc(code)}</div>
+    <div class="row"><button class="btn w" data-copiar="${i}">Copiar código Pix</button></div><p class="note" style="margin-bottom:0">No app do banco: Pix → Pix copia e cola → cole o código. Depois envie o comprovante no WhatsApp do studio.</p></div>` : `<p>Peça a chave Pix ao studio.</p>`) : ""}</div>`;
+}
+
+/* ---------- telas ---------- */
+function render() {
+  if (!configurado) { app.innerHTML = `<h1>Quase pronto</h1><p>Falta a configuração do Firebase.</p>`; return; }
+  if (!ui.verArea) vAgendamento(); else vArea();
+  // QR Code do Pix (quando o pagamento está aberto)
+  document.querySelectorAll("[data-qr]").forEach(q => { if (!q.children.length && window.QRCode) new QRCode(q, { text: q.dataset.qr, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M }); });
+}
+const LOGO = `<picture><source srcset="../img/logo-branco.png" media="(prefers-color-scheme: dark)"><img class="logo centro" src="../img/logo.png" alt="Studio Caroline Cardoso" width="900" height="266"></picture>`;
+function topo(titulo) { return `${LOGO}<div class="topo"><div><h1>${titulo}</h1></div><a class="btn mini" href="index.html" style="margin-top:8px">Agendar</a></div>`; }
+
+/** Página do link da mensagem: só este agendamento. */
+function vAgendamento() {
+  if (agd === undefined) { app.innerHTML = topo("Seu agendamento") + `<p class="st">Carregando…</p>`; return; }
+  if (!agd) { app.innerHTML = topo("Seu agendamento") + `<div class="box"><h3>Agendamento não encontrado</h3><p>Confira se o link foi copiado inteiro, ou fale com o studio.</p></div>
+    ${cfg.whatsapp ? `<div class="row"><a class="btn w" href="https://api.whatsapp.com/send?phone=${foneWa(cfg.whatsapp)}" target="_blank" rel="noopener">Falar com o studio</a></div>` : ""}`; return; }
+  let h = topo(`Oi, ${esc(agd.nome)}!`) + vDivida(agd.deve ? [{ dia: agd.dia, serv: (agd.servs || []).join(" + "), deve: agd.deve, pago: agd.pagoParc }] : [], 900) + cartao(agd, 0, agd.nome);
+  if (cfg.endereco) h += `<p class="st">📍 ${esc(cfg.endereco)}</p><div class="row" style="margin-top:0"><a class="btn w" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cfg.endereco)}" target="_blank" rel="noopener">📍 Como chegar</a></div>`;
+  if (cfg.orientacoes && agd.dia >= hoje()) h += `<div class="box"><details><summary>Orientações para o seu atendimento</summary><div class="ori">${negrito(cfg.orientacoes)}</div></details></div>`;
+  // Minha área
+  h += conta && cod ? `<div class="box convite"><h3>Minha área</h3><p class="st" style="margin-top:0">Conectada: ${esc(conta.email || "conta Google")}</p><div class="row"><button class="btn p w" data-act="area">Ir para minha área</button></div></div>`
+    : convite("Ir para minha área", "Entrar com Google");
+  app.innerHTML = h;
+}
+
+/** Minha área (com login). */
+function vArea() {
+  const voltar = qAg ? `<div class="row" style="margin-top:0"><button class="btn mini" data-act="voltar">‹ Voltar ao agendamento</button></div>` : "";
+  if (!ui.pronto || (conta && area === undefined)) { app.innerHTML = voltar + topo("Minha área") + `<p class="st">Carregando…</p>`; return; }
+  if (!conta) { app.innerHTML = voltar + topo("Minha área") + convite("Entre na sua área", "Entrar com Google") + `<p class="note">Ainda não é cliente? <a href="index.html">Agende seu primeiro horário</a>.</p>`; return; }
+  if (!area) { app.innerHTML = voltar + topo("Minha área") + `<div class="box"><h3>Ainda não encontramos sua área</h3><p>Você está conectada como <b>${esc(conta.email || "")}</b>, mas esta conta ainda não está ligada a uma área.</p>
+      <p class="st">Abra o link de agendamento que o studio enviou no WhatsApp e toque em <b>“Ir para minha área”</b>. Se você agendar pelo site estando conectada, a área aparece aqui sozinha depois que o studio confirmar.</p></div>
+      <div class="row"><a class="btn p w" href="index.html">Agendar um horário</a></div>
+      ${cfg.whatsapp ? `<div class="row"><a class="btn w" href="${esc(wa("Oi! Pode me enviar o link do meu agendamento para eu entrar na minha área?"))}" target="_blank" rel="noopener">Pedir o link ao studio</a></div>` : ""}
+      <div class="row"><button class="btn w" data-act="sair">Sair da conta Google</button></div>`; return; }
+  const ats = area.ats || [], agora = hoje();
+  const prox = ats.filter(a => a.dia >= agora && (a.status === "confirmado" || a.status === "pendente"));
+  const pas = ats.filter(a => a.dia < agora && (a.status === "confirmado" || a.status === "faltou")).reverse();
+  const rets = (area.retornos || []).filter(r => r.ate >= agora);
+  const pend = ls.get("minha-reserva", null);
+  let h = voltar + topo(`Olá, ${esc(primeiro(area.nome))}!`);
+  h += `<div class="conta">Conectada: ${esc(conta.email || "conta Google")} <button class="btn" data-act="sair">Sair</button></div>`;
+  h += vDivida(area.dividas, 901);
+  if (pend && pend.dia >= agora && !prox.some(a => a.dia === pend.dia && a.hora === pend.hora)) h += `<div class="box" style="background:var(--warnbg);border-color:transparent"><b>Você tem um pedido em andamento</b><br>${esc((pend.servs || []).join(" + "))} · ${quando(pend)} às ${esc(pend.hora)}<div class="row"><a class="btn w" href="index.html">Ver pedido e pagamento</a></div></div>`;
+
+  h += `<h2 class="sec">Próximos horários</h2>`;
+  h += prox.length ? prox.map((a, i) => cartao(a, i, area.nome)).join("") : `<div class="empty">Nenhum horário marcado.<div class="row" style="justify-content:center"><a class="btn p" href="index.html">Agendar horário</a></div></div>`;
+
+  if (rets.length) h += `<h2 class="sec">Valor de retorno</h2>` + rets.map(r => `<div class="box ret"><b>${esc(exib(cfg, r.nome))}</b>: ${reais(r.preco)} <span class="st">(normal ${reais(r.normal)})</span><br><span class="st">Para atendimentos até ${DS[parse(r.ate).getDay()].toLowerCase()}, ${dm(r.ate)}.</span>
+    <div class="row"><a class="btn ok w" href="${esc(agendarLink([r.nome]))}">Agendar com valor de retorno</a></div></div>`).join("");
+
+  const pk = Object.values(pacotes).filter(p => p.status === "ativo" || p.status === "aguardando");
+  if (pk.length) h += `<h2 class="sec">Meus pacotes</h2>` + pk.map(p => {
+    if (p.status === "aguardando") return `<div class="box"><b>${esc(p.tipo)}</b><br><span class="st">${p.pago ? "Pagamento informado, aguardando aprovação do studio." : "Aguardando pagamento."}</span></div>`;
+    const ativo = ms(p.validade) > Date.now(), saldo = Object.entries(p.saldo || {}).map(([k, v]) => `${exib(cfg, k)}: ${v}`).join(" · "), resta = Object.values(p.saldo || {}).reduce((a, b) => a + b, 0);
+    return `<div class="banner"><b>${esc(p.tipo)}</b><br>${ativo ? `Saldo: ${esc(saldo)}<br>Válido até ${dm(chave(new Date(ms(p.validade))))}` : "Pacote vencido"}
+      ${ativo && resta ? `<div class="row"><a class="btn w" href="index.html?pacote=${esc(p.cod)}">Agendar com o pacote</a></div>` : ""}</div>`;
+  }).join("");
+
+  if (pas.length) {
+    const lst = ui.todos ? pas : pas.slice(0, 6), n = pas.filter(a => a.status === "confirmado").length;
+    h += `<h2 class="sec">Histórico <span class="st">· ${n} atendimento${n === 1 ? "" : "s"}</span></h2><div class="box">` + lst.map(a => `<div class="hist"><span class="d">${dm(a.dia)}/${a.dia.slice(2, 4)}</span>
+      <span>${esc(servsTxt(a))}<br><span class="st">${a.status === "faltou" ? "Falta" : a.pacote ? "Pacote" : reais(a.total)}</span></span>
+      <a class="btn" href="${esc(agendarLink(a.servs))}">De novo</a></div>`).join("") + `</div>`
+      + (pas.length > lst.length ? `<div class="row"><button class="btn w" data-act="todos">Ver todos (${pas.length})</button></div>` : "");
+  }
+
+  h += `<h2 class="sec">Meus dados</h2><div class="box"><div class="svc"><span>Nome</span><b>${esc(area.nome)}</b></div><div class="svc"><span>WhatsApp</span><b>${esc(area.fone || "—")}</b></div>${area.desde ? `<div class="svc"><span>Cliente desde</span><b>${dm(area.desde)}/${area.desde.slice(0, 4)}</b></div>` : ""}
+    <p class="note" style="margin-bottom:0">Algo errado? ${cfg.whatsapp ? `<a href="${esc(wa(`Oi! Aqui é ${area.nome}. Quero atualizar meus dados:`))}" target="_blank" rel="noopener">Avise o studio</a>.` : "Avise o studio."}</p></div>`;
+  if (cfg.orientacoes) h += `<div class="box"><details><summary>Orientações do studio</summary><div class="ori">${negrito(cfg.orientacoes)}</div></details></div>`;
+  if (cfg.endereco) h += `<p class="st">📍 ${esc(cfg.endereco)}</p>`;
+  h += `<div class="row"><a class="btn p w" href="index.html">Agendar novo horário</a></div>${cfg.whatsapp ? `<div class="row"><a class="btn w" href="https://api.whatsapp.com/send?phone=${foneWa(cfg.whatsapp)}" target="_blank" rel="noopener">WhatsApp do studio</a></div>` : ""}`;
+  h += `<p class="note">Dica: adicione esta página à tela inicial do celular para abrir sua área com um toque.</p>`;
+  app.innerHTML = h;
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener("click", async ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.pix !== undefined) { ui.pix = ui.pix === +d.pix ? null : +d.pix; return render(); }
+  if (d.copiar !== undefined) { const el = document.getElementById("pixc" + d.copiar); if (!el) return;
+    try { await navigator.clipboard.writeText(el.textContent); b.textContent = "Copiado! Cole no app do banco"; }
+    catch (e) { const rg = document.createRange(); rg.selectNodeContents(el); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); b.textContent = "Código selecionado: toque em Copiar"; }
+    return; }
+  if (d.mudar !== undefined) { ui.mudar = ui.mudar === +d.mudar ? null : +d.mudar; ui.tr = null; return render(); }
+  if (d.trocar !== undefined) { const c = cards[+d.trocar]; if (!c?.ag) return;
+    ui.tr = { i: +d.trocar, ag: c.ag, a: c.a, nome: c.nome, dur: Math.max(30, toM(c.a.fim) - toM(c.a.hora)), carregando: true }; render();
+    return carregarAgenda().then(() => { if (ui.tr) ui.tr.carregando = false; render(); }).catch(e => { console.error(e); if (ui.tr) { ui.tr.carregando = false; ui.tr.erro = "Não foi possível carregar os horários livres."; } render(); }); }
+  if (d.trdia) { if (ui.tr) { ui.tr.dia = d.trdia; ui.tr.hora = null; } return render(); }
+  if (d.trhora) { if (ui.tr) ui.tr.hora = d.trhora; return render(); }
+  if (d.act === "trfechar") { ui.tr = null; return render(); }
+  if (d.act === "trenviar") return enviarTroca();
+  if (d.act === "todos") { ui.todos = true; return render(); }
+  if (d.act === "area") { ui.verArea = true; ui.mudar = null; render(); return scrollTo(0, 0); }
+  if (d.act === "voltar") { ui.verArea = false; ui.mudar = null; render(); return scrollTo(0, 0); }
+  if (d.act === "entrar") {
+    ui.entrando = true; ui.erro = ""; ui.irArea = true; render();
+    const prov = new GoogleAuthProvider(); prov.setCustomParameters({ prompt: "select_account" });
+    try { await signInWithPopup(auth, prov); }
+    catch (e) {
+      console.warn(e); ui.irArea = false;
+      if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") { try { sessionStorage.setItem("ir-area", "1"); return await signInWithRedirect(auth, prov); } catch (e2) { console.warn(e2); } }
+      if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") ui.erro = ({
+        "auth/operation-not-allowed": "O login com Google ainda não foi ativado no studio.",
+        "auth/admin-restricted-operation": "O cadastro de novas contas está desligado no studio.",
+        "auth/unauthorized-domain": "Este endereço do site ainda não foi autorizado para login com Google.",
+        "auth/network-request-failed": "Sem conexão com a internet. Confira e tente de novo.",
+        "auth/web-storage-unsupported": "Este navegador está bloqueando o login. Abra no Safari ou no Chrome."
+      })[e.code] || "Não foi possível entrar com o Google agora. Tente de novo.";
+      if (ui.erro) ui.erro += " (código: " + (e.code || e.message) + ")";
+    }
+    ui.entrando = false; render();
+  }
+  if (d.act === "sair") { await signOut(auth).catch(() => {}); }
+});
+
+/* ---------- início ---------- */
+if (configurado) {
+  getDoc(doc(db, "config", "studio")).then(c => { cfg = normalizaCfg(c.exists() ? c.data() : {}); render(); }).catch(e => console.warn(e));
+  if (sessionStorage.getItem("ir-area")) { sessionStorage.removeItem("ir-area"); ui.irArea = true; }
+  onAuthStateChanged(auth, async u => {
+    // só conta Google é "cliente" (a Carol entra com e-mail e senha no app dela)
+    conta = u && (u.providerData || []).some(p => p.providerId === "google.com") ? u : null;
+    cod = conta ? await acharArea() : null;
+    ui.pronto = true;
+    if (conta && ui.irArea) { ui.verArea = true; ui.irArea = false; }
+    ouvirArea();
+  });
+}
+render();
+</script>
+
+</body>
+</html>

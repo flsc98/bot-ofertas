@@ -1,0 +1,39 @@
+{
+  "id": "./",
+  "name": "Gerenciamento Studio Caroline Cardoso",
+  "short_name": "Gerenciamento",
+  "description": "Agenda, pedidos e clientes do Studio Caroline Cardoso",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#3c222a",
+  "theme_color": "#5b252b",
+  "icons": [
+    {
+      "src": "../icones/admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icones/admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icones/admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "../icones/admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
