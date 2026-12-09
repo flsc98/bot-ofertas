@@ -120,6 +120,22 @@ async function acharArea() {
 }
 
 /* ---------- pedaços de tela ---------- */
+/** Horários marcados com o pacote (gravados pelo app da Carol em pacotes/{cod}.ats). */
+function vHorariosPac(p) {
+  const l = p?.ats || [], h = hoje();
+  const itens = Object.entries(p?.itens || {}).map(([k, v]) => `${exib(cfg, k)}: ${v}`).join(" · ");
+  const linha = a => { const fut = a.dia >= h && !a.feito && a.status !== "faltou";
+    const st = a.status === "pendente" ? "⏳ aguardando confirmação" : a.status === "faltou" ? "🚫 não compareceu" : fut ? "📅 agendado" : "✓ realizado";
+    return `<div class="svc" style="align-items:flex-start;gap:8px"><span><b>${DL[parse(a.dia).getDay()]}, ${dm(a.dia)} às ${esc(a.hora)}</b><br><small>${esc((a.servs || []).map(n => exib(cfg, n)).join(" + "))}</small></span>
+      <span style="text-align:right;flex:none"><small>${st}</small>${fut && a.ag ? `<br><a class="btn mini" href="cliente.html?ag=${esc(a.ag)}">Ver / trocar</a>` : ""}</span></div>`; };
+  const prox = l.filter(a => a.dia >= h && !a.feito && a.status !== "faltou"), pas = l.filter(a => !prox.includes(a)).reverse();
+  return `<div style="margin-top:10px;text-align:left">${itens ? `<small>No pacote: ${esc(itens)}</small>` : ""}
+    <div style="margin-top:8px"><b>Seus horários com este pacote</b></div>
+    ${prox.length ? prox.map(linha).join("") : `<p class="st" style="margin:4px 0">Nenhum horário agendado.</p>`}
+    ${pas.length ? `<details style="margin-top:6px"><summary><b>Histórico (${pas.length})</b></summary>${pas.map(linha).join("")}</details>` : ""}
+    ${prox.some(a => a.ag) ? `<p class="st" style="margin:6px 0 0">Para trocar um horário, toque em "Ver / trocar" (com mais de 48 h de antecedência).</p>` : ""}</div>`;
+}
+
 const G_ICON = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
 const btnGoogle = (txt = "Entrar com Google") => `<button class="btn w google" data-act="entrar" ${ui.entrando ? "disabled" : ""}>${G_ICON}${ui.entrando ? "Entrando…" : txt}</button>`;
 const wa = txt => cfg.whatsapp ? `https://api.whatsapp.com/send?phone=${foneWa(cfg.whatsapp)}&text=${encodeURIComponent(txt)}` : "";
@@ -294,6 +310,7 @@ function vArea() {
     if (p.status === "aguardando") return `<div class="box"><b>${esc(p.tipo)}</b><br><span class="st">${p.pago ? "Pagamento informado, aguardando aprovação do studio." : "Aguardando pagamento."}</span></div>`;
     const ativo = ms(p.validade) > Date.now(), saldo = Object.entries(p.saldo || {}).map(([k, v]) => `${exib(cfg, k)}: ${v}`).join(" · "), resta = Object.values(p.saldo || {}).reduce((a, b) => a + b, 0);
     return `<div class="banner"><b>${esc(p.tipo)}</b><br>${ativo ? `Saldo: ${esc(saldo)}<br>Válido até ${dm(chave(new Date(ms(p.validade))))}` : "Pacote vencido"}
+      ${vHorariosPac(p)}
       ${ativo && resta ? `<div class="row"><a class="btn w" href="index.html?pacote=${esc(p.cod)}">Agendar com o pacote</a></div>` : ""}</div>`;
   }).join("");
 

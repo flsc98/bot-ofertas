@@ -289,7 +289,7 @@ function vCatalogo() {
   if (feita) h += `<div class="box"><h3>Você tem um agendamento</h3><p>${PF().map(quando).join("<br>")}</p><div class="row"><button class="btn p w" data-act="verpix">Ver meu agendamento</button></div></div>`;
   if (ui.pac) {
     const p = pacotes[ui.pac];
-    h += `<div class="banner"><b>Agendando com o ${esc(p?.tipo || "pacote")}</b><br>Saldo: ${esc(saldoTxt(p || {}))}<div class="row"><button class="btn w" data-act="sairpac">Sair do modo pacote</button></div></div>
+    h += `<div class="banner"><b>Agendando com o ${esc(p?.tipo || "pacote")}</b><br>Saldo: ${esc(saldoTxt(p || {}))}${vHorariosPac(p)}<div class="row"><button class="btn w" data-act="sairpac">Sair do modo pacote</button></div></div>
     <h2>Escolha os itens do pacote</h2><p class="st">Se quiser, toque em "Escolher adicional" no procedimento (adicionais são pagos no dia).</p>`;
     const pc = itensPac();
     cfg.servicos.filter(s => (p?.saldo?.[s.nome] || 0) > 0).forEach(s => { h += cartaoItem(s, (p.saldo[s.nome] || 0) - (pc[s.nome] || 0)); });
