@@ -305,7 +305,16 @@
   "https://s.shopee.com.br/2gDDGVIVyS": "2026-12-09",
   "https://s.shopee.com.br/3VmKG2FLHh": "2026-12-09",
   "https://s.shopee.com.br/3qPAeeE4bn": "2026-12-09",
-  "https://s.shopee.com.br/40iaqxDRGq": "2026-12-09"
+  "https://s.shopee.com.br/40iaqxDRGq": "2026-12-09",
+  "shopee:58210360721": "2026-12-09",
+  "shopee:28095079804": "2026-12-09",
+  "shopee:20999864618": "2026-12-09",
+  "shopee:23798128210": "2026-12-09",
+  "shopee:58255159172": "2026-12-09",
+  "shopee:22394412338": "2026-12-09",
+  "shopee:58214278583": "2026-12-09",
+  "shopee:22994656425": "2026-12-09",
+  "shopee:58217590010": "2026-12-09"
  },
  "dias": {
   "2026-12-07": {
@@ -3865,7 +3874,9 @@
       "desconto": 63,
       "hora": "08:00",
       "preco_base": 13.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 13.99,
+      "conferido": true
      },
      {
       "id": "shopee:17870589536",
@@ -3887,7 +3898,9 @@
       "desconto": 59,
       "hora": "09:15",
       "preco_base": 40.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 40.9,
+      "conferido": true
      },
      {
       "id": "shopee:22493646589",
@@ -3909,7 +3922,9 @@
       "desconto": 53,
       "hora": "10:35",
       "preco_base": 10.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 10.9,
+      "conferido": true
      },
      {
       "id": "shopee:19797428050",
@@ -3931,7 +3946,9 @@
       "desconto": 48,
       "hora": "11:50",
       "preco_base": 12.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 12.99,
+      "conferido": true
      },
      {
       "id": "shopee:23694059651",
@@ -3953,7 +3970,9 @@
       "desconto": 47,
       "hora": "13:05",
       "preco_base": 19.0,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 19.0,
+      "conferido": true
      },
      {
       "id": "shopee:23499358077",
@@ -3975,7 +3994,9 @@
       "desconto": 45,
       "hora": "14:20",
       "preco_base": 10.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 10.9,
+      "conferido": true
      },
      {
       "id": "shopee:23212654851",
@@ -3997,7 +4018,9 @@
       "desconto": 45,
       "hora": "15:40",
       "preco_base": 159.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 159.9,
+      "conferido": true
      },
      {
       "id": "shopee:22398235645",
@@ -4019,7 +4042,9 @@
       "desconto": 43,
       "hora": "16:55",
       "preco_base": 79.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 79.9,
+      "conferido": true
      },
      {
       "id": "https://s.shopee.com.br/1gKg75sXLh",
@@ -4042,7 +4067,8 @@
       "conferido": true,
       "hora": "18:10",
       "preco_base": 48.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 48.9
      },
      {
       "id": "https://s.shopee.com.br/1LhpiTto1f",
@@ -4065,7 +4091,8 @@
       "conferido": true,
       "hora": "19:25",
       "preco_base": 57.79,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 57.79
      },
      {
       "id": "https://s.shopee.com.br/1W1Fun22UG",
@@ -4088,7 +4115,8 @@
       "conferido": true,
       "hora": "20:45",
       "preco_base": 9.69,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 9.69
      },
      {
       "id": "https://s.shopee.com.br/1LhpiU2fpF",
@@ -4111,7 +4139,80 @@
       "conferido": true,
       "hora": "22:00",
       "preco_base": 7.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 7.99
+     },
+     {
+      "id": "shopee:58210360721",
+      "link": "https://s.shopee.com.br/1BOYE79pFr",
+      "titulo": "Kit Esmaltes Em Gel De Unhas Uso Profissional Color Gel Polish Unha Acrigel Porcelana Manicure Unha",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58210360721",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8259x-mqgd9o1c9x4x7d",
+      "avaliacao": 4.7,
+      "vendidos": 527,
+      "preco": "8.49",
+      "preco_antigo": "29.28",
+      "desconto": 71,
+      "hora": "11:00",
+      "preco_base": 8.49,
+      "status": "ok",
+      "nova": "10:36",
+      "conferido": true
+     },
+     {
+      "id": "shopee:28095079804",
+      "link": "https://s.shopee.com.br/9KkFx5SHAo",
+      "titulo": "Kit Unha Gel Construtor Unhas Profissional – 100 Tips + Lixa + Mini Cabine UV/LED – Nail Completo",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "28095079804",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lp-muis2pfpyl1dba",
+      "avaliacao": 4.7,
+      "vendidos": 1003,
+      "preco": "23.49",
+      "preco_antigo": "39.81",
+      "desconto": 41,
+      "hora": "11:30",
+      "preco_base": 23.49,
+      "status": "ok",
+      "nova": "10:36",
+      "conferido": true
+     },
+     {
+      "id": "shopee:20999864618",
+      "link": "https://s.shopee.com.br/1Lhxnu5sbc",
+      "titulo": "Alicate para Cutículas em Aço Inoxidável  Removedor Profissional de Pele Seca para Unhas com Design Inclinado",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "20999864618",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-me136qsylvcw93",
+      "avaliacao": 4.6,
+      "vendidos": 995,
+      "preco": "12.90",
+      "preco_antigo": "21.86",
+      "desconto": 41,
+      "hora": "12:00",
+      "preco_base": 12.9,
+      "status": "ok",
+      "nova": "10:36",
+      "conferido": true
      }
     ],
     "Achados": [
@@ -4135,7 +4236,9 @@
       "desconto": 63,
       "hora": "08:00",
       "preco_base": 21.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 21.99,
+      "conferido": true
      },
      {
       "id": "shopee:23494419761",
@@ -4157,7 +4260,9 @@
       "desconto": 62,
       "hora": "09:15",
       "preco_base": 37.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 37.99,
+      "conferido": true
      },
      {
       "id": "shopee:23493930815",
@@ -4179,7 +4284,9 @@
       "desconto": 62,
       "hora": "10:35",
       "preco_base": 68.5,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 68.5,
+      "conferido": true
      },
      {
       "id": "shopee:23096150316",
@@ -4201,7 +4308,9 @@
       "desconto": 62,
       "hora": "11:50",
       "preco_base": 9.89,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 9.89,
+      "conferido": true
      },
      {
       "id": "shopee:22892686035",
@@ -4223,7 +4332,9 @@
       "desconto": 62,
       "hora": "13:05",
       "preco_base": 11.49,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.49,
+      "conferido": true
      },
      {
       "id": "shopee:22593832914",
@@ -4245,7 +4356,9 @@
       "desconto": 62,
       "hora": "14:20",
       "preco_base": 21.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 21.99,
+      "conferido": true
      },
      {
       "id": "shopee:22092236916",
@@ -4267,7 +4380,9 @@
       "desconto": 62,
       "hora": "15:40",
       "preco_base": 9.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 9.9,
+      "conferido": true
      },
      {
       "id": "shopee:58252076983",
@@ -4289,7 +4404,9 @@
       "desconto": 62,
       "hora": "16:55",
       "preco_base": 37.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 37.99,
+      "conferido": true
      },
      {
       "id": "https://s.shopee.com.br/3LSu7An8n0",
@@ -4312,7 +4429,8 @@
       "conferido": true,
       "hora": "18:10",
       "preco_base": 11.88,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.88
      },
      {
       "id": "https://s.shopee.com.br/4B216hjy6F",
@@ -4335,7 +4453,8 @@
       "conferido": true,
       "hora": "19:25",
       "preco_base": 11.49,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.49
      },
      {
       "id": "https://s.shopee.com.br/7pvJTRW0fE",
@@ -4358,7 +4477,8 @@
       "conferido": true,
       "hora": "20:45",
       "preco_base": 16.88,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 16.88
      },
      {
       "id": "https://s.shopee.com.br/6VPvszb5Mq",
@@ -4381,7 +4501,80 @@
       "conferido": true,
       "hora": "22:00",
       "preco_base": 56.49,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 56.49
+     },
+     {
+      "id": "shopee:23798128210",
+      "link": "https://s.shopee.com.br/9KkBR2bJxt",
+      "titulo": "Torneira Inox  Prata/Preto Com Chuveiro Com Rotação De 360° Cozinha Luxo Parede Promoção",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23798128210",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825au-mt4uxbsl5jpid1",
+      "avaliacao": 4.9,
+      "vendidos": 7200,
+      "preco": "25.88",
+      "preco_antigo": "66.36",
+      "desconto": 61,
+      "hora": "11:00",
+      "preco_base": 25.88,
+      "status": "ok",
+      "nova": "10:39",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58255159172",
+      "link": "https://s.shopee.com.br/LpMiS2Tdx",
+      "titulo": "Fones de ouvido sem fio Bluetooth compactos Xiaomi Redmi Airdots com Estojo Recarregável",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58255159172",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820la-mltkawis4qo439",
+      "avaliacao": 4.8,
+      "vendidos": 5063,
+      "preco": "21.47",
+      "preco_antigo": "55.05",
+      "desconto": 61,
+      "hora": "11:30",
+      "preco_base": 21.47,
+      "status": "ok",
+      "nova": "10:39",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22394412338",
+      "link": "https://s.shopee.com.br/1qeAVG3sBC",
+      "titulo": "Fita Dupla Face Extra Forte Transparente NanoGel Silicone Mágica Adesiva Cola na Parede Móvel Porta",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22394412338",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-824j2-mej1dpheg6pubc",
+      "avaliacao": 4.8,
+      "vendidos": 18919,
+      "preco": "10.00",
+      "preco_antigo": "25.00",
+      "desconto": 60,
+      "hora": "12:00",
+      "preco_base": 10.0,
+      "status": "ok",
+      "nova": "10:39",
+      "conferido": true
      }
     ],
     "Beleza": [
@@ -4405,7 +4598,9 @@
       "desconto": 56,
       "hora": "08:00",
       "preco_base": 44.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 44.9,
+      "conferido": true
      },
      {
       "id": "shopee:58270091060",
@@ -4427,7 +4622,9 @@
       "desconto": 50,
       "hora": "09:15",
       "preco_base": 39.97,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 39.97,
+      "conferido": true
      },
      {
       "id": "shopee:55050251437",
@@ -4449,7 +4646,9 @@
       "desconto": 39,
       "hora": "10:35",
       "preco_base": 84.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 84.9,
+      "conferido": true
      },
      {
       "id": "shopee:58269629179",
@@ -4471,7 +4670,9 @@
       "desconto": 39,
       "hora": "11:50",
       "preco_base": 29.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 29.9,
+      "conferido": true
      },
      {
       "id": "shopee:25293647491",
@@ -4493,7 +4694,9 @@
       "desconto": 38,
       "hora": "13:05",
       "preco_base": 136.5,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 136.5,
+      "conferido": true
      },
      {
       "id": "shopee:9350390417",
@@ -4515,7 +4718,9 @@
       "desconto": 38,
       "hora": "14:20",
       "preco_base": 22.88,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 22.88,
+      "conferido": true
      },
      {
       "id": "shopee:22794333667",
@@ -4537,7 +4742,9 @@
       "desconto": 37,
       "hora": "15:40",
       "preco_base": 49.41,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 49.41,
+      "conferido": true
      },
      {
       "id": "shopee:58260720450",
@@ -4559,7 +4766,9 @@
       "desconto": 36,
       "hora": "16:55",
       "preco_base": 31.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 31.99,
+      "conferido": true
      },
      {
       "id": "https://s.shopee.com.br/2gDDGVIVyS",
@@ -4582,7 +4791,8 @@
       "conferido": true,
       "hora": "18:10",
       "preco_base": 25.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 25.9
      },
      {
       "id": "https://s.shopee.com.br/3VmKG2FLHh",
@@ -4605,7 +4815,8 @@
       "conferido": true,
       "hora": "19:25",
       "preco_base": 17.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 17.9
      },
      {
       "id": "https://s.shopee.com.br/3qPAeeE4bn",
@@ -4628,7 +4839,8 @@
       "conferido": true,
       "hora": "20:45",
       "preco_base": 84.95,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 84.95
      },
      {
       "id": "https://s.shopee.com.br/40iaqxDRGq",
@@ -4651,12 +4863,85 @@
       "conferido": true,
       "hora": "22:00",
       "preco_base": 39.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 39.9
+     },
+     {
+      "id": "shopee:58214278583",
+      "link": "https://s.shopee.com.br/1BOYEQwvyZ",
+      "titulo": "Kit Body splash  Hidratante corporal e Esfoliante corpo Premium Presente para mulher",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Beleza",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58214278583",
+      "imagem": "https://cf.shopee.com.br/file/br-11134211-820lw-mvmnmlbcopoiaf",
+      "avaliacao": 4.9,
+      "vendidos": 1757,
+      "preco": "39.89",
+      "preco_antigo": "79.78",
+      "desconto": 50,
+      "hora": "11:00",
+      "preco_base": 39.89,
+      "status": "ok",
+      "nova": "10:40",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22994656425",
+      "link": "https://s.shopee.com.br/3B9b06DAcb",
+      "titulo": "Máscara de Hidratação Capilar Óleo de Coco 500g – Hidratação e Brilho - Bell Corpus",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Beleza",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22994656425",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lq-mtgpsfl6gnb432",
+      "avaliacao": 4.9,
+      "vendidos": 1982,
+      "preco": "12.80",
+      "preco_antigo": "20.00",
+      "desconto": 36,
+      "hora": "11:30",
+      "preco_base": 12.8,
+      "status": "ok",
+      "nova": "10:40",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58217590010",
+      "link": "https://s.shopee.com.br/6q2tMpzDBS",
+      "titulo": "Cronograma Capilar 3 em 1 Gata Garota 500g Hidratação Nutrição Reconstrução e Efeito Teia",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Beleza",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58217590010",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825b4-msq1843ireh115",
+      "avaliacao": 4.8,
+      "vendidos": 815,
+      "preco": "31.90",
+      "preco_antigo": "49.84",
+      "desconto": 36,
+      "hora": "12:00",
+      "preco_base": 31.9,
+      "status": "ok",
+      "nova": "10:40",
+      "conferido": true
      }
     ]
    },
    "feita_em": "01:16",
-   "conferido_em": "01:16"
+   "conferido_em": "10:40"
   }
  },
  "item_ids": {
