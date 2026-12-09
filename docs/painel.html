@@ -83,7 +83,7 @@
     </div>
     <div class="linha">
       <label>Cupom<input id="m_cupom" placeholder="Ex.: UNHA10"></label>
-      <label>Grupo<select id="m_grupo"><option>Nail</option><option>Beleza</option><option>Achados</option></select></label>
+      <label>Grupo<select id="m_grupo"><option>Nail</option><option>Achados</option></select></label>
     </div>
     <label class="check"><input id="m_indica" type="checkbox"> 💖 Esse usamos aqui no studio</label>
     <pre id="m_msg"></pre>
@@ -100,6 +100,7 @@
 const PLANILHA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQZ19YbcBHt-8YrS3CHdi0QuYCia6-hjJyN-qaARDFTPNxsaOrB8l_XCMrrBrHyDktCXTrH_GCA2fsq/pub?gid=778268460&single=true&output=csv";
 const EMOJI = { "Nail": "💅", "Achados": "🔥", "Beleza": "💄" };
 const FRASE_INDICA = { "Nail": "💖 *Esse usamos aqui no studio!*", "Beleza": "💖 *Eu uso e indico!*" };
+const GRUPOS_OCULTOS = ["Beleza"]; // nichos desativados: não aparecem no painel
 const RODAPE = "_⚠️ Preço e estoque podem mudar a qualquer momento._";
 
 let produtos = [];
@@ -211,7 +212,7 @@ Promise.all([
     const cab = linhas.shift().map(c => c.trim().toLowerCase());
     produtos = linhas
       .map(l => Object.fromEntries(cab.map((c, i) => [c, (l[i] || "").trim()])))
-      .filter(p => p.link && p.titulo);
+      .filter(p => p.link && p.titulo && !GRUPOS_OCULTOS.includes(p.grupo));
     for (const p of produtos) {
       const e = (PRECOS.itens || {})[p.link];
       if (!e) continue;
