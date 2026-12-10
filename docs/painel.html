@@ -73,9 +73,9 @@
 <section id="montar" class="aba">
 <main>
   <div class="form">
-    <p class="dica">Achou uma promoção agora? Cole o link de afiliado e preencha o resto. A mensagem aparece pronta embaixo.</p>
-    <label>🛒 Mercado Livre: cole aqui o texto inteiro que você compartilhou
-      <textarea id="m_texto_ml" rows="4" placeholder="Cole o que o Mercado Livre gerou ao compartilhar (nome, preço e link meli.la). Os campos abaixo se preenchem sozinhos."></textarea></label>
+    <p class="dica">Achou uma promoção? Cole o link (ou a mensagem inteira de outro grupo) aqui embaixo: nome, preço, foto e o SEU link aparecem sozinhos.</p>
+    <label>⚡ Cole o link ou a mensagem inteira (Shopee ou Mercado Livre)
+      <textarea id="m_texto_ml" rows="4" placeholder="Ex.: https://s.shopee.com.br/... ou a mensagem copiada de outro grupo de ofertas"></textarea></label>
     <div id="m_ml_info" class="dica"></div>
     <label>Link de afiliado *<input id="m_link" type="url" placeholder="https://s.shopee.com.br/..."></label>
     <div id="m_achado"></div>
@@ -109,6 +109,8 @@ const EMOJI = { "Nail": "💅", "Achados": "🔥", "Beleza": "💄" };
 const FRASE_INDICA = { "Nail": "💖 *Esse usamos aqui no studio!*", "Beleza": "💖 *Eu uso e indico!*" };
 const GRUPOS_OCULTOS = ["Beleza"]; // nichos desativados: não aparecem no painel
 const LINK_CUPONS = "https://s.shopee.com.br/20xVye5LLg"; // cupons do dia (o mesmo link_cupons do config.json)
+// Conversor instantâneo (Google Apps Script): cole aqui a URL do App da Web (termina em /exec)
+const CONVERSOR = "https://script.google.com/macros/s/AKfycbypphrZW5j4YJ_553dVHPosyHXHALiItn8d2TspHyrLee7_HBeBc9XlGGfxf1L2lCMAXA/exec";
 const RODAPE = "_⚠️ Preço e estoque podem mudar a qualquer momento._";
 
 let produtos = [];
@@ -340,7 +342,8 @@ function procurarLink() {
   const id = idDoLink(link);
   const p = produtos.find(x => x.link === link) || (id && produtos.find(x => x.item_id === id));
   if (!p) {
-    caixa.textContent = "Produto novo (não está na planilha): preencha nome e preço à mão.";
+    if (CONVERSOR) converterAgora(link, caixa);
+    else caixa.textContent = "Produto novo (não está na planilha): preencha nome e preço à mão.";
     return;
   }
   const por = (c, v) => { const el = document.getElementById("m_" + c); if (v) el.value = v; };
@@ -404,7 +407,65 @@ function lerTextoML() {
                                   : "✅ Preenchido pelo texto do Mercado Livre. Confira nome e preço.";
   atualizarMontar();
 }
-document.getElementById("m_texto_ml").addEventListener("input", lerTextoML);
+// Conversor instantâneo: manda o link/texto para o Google Apps Script e preenche tudo
+function senhaConversor(pedirDeNovo) {
+  let s = "";
+  try { s = localStorage.getItem("senha_conversor") || ""; } catch (e) {}
+  if (!s || pedirDeNovo) {
+    s = prompt(pedirDeNovo ? "Senha errada. Digite a senha do conversor:" : "Senha do conversor:") || "";
+    try { localStorage.setItem("senha_conversor", s); } catch (e) {}
+  }
+  return s;
+}
+let pedidoConv = 0;
+async function converterAgora(texto, caixa, deNovo) {
+  if (!CONVERSOR) return false;
+  const meu = ++pedidoConv;
+  caixa.textContent = "⏳ Buscando nome, preço e foto...";
+  try {
+    const url = CONVERSOR + "?senha=" + encodeURIComponent(senhaConversor(deNovo)) +
+      "&texto=" + encodeURIComponent(texto.slice(0, 1800));
+    const r = await (await fetch(url)).json();
+    if (meu !== pedidoConv) return true;  // chegou um pedido mais novo
+    if (!r.ok && r.erro === "senha" && !deNovo) return converterAgora(texto, caixa, true);
+    if (!r.ok) { caixa.textContent = "⚠️ " + (r.erro === "senha" ? "Senha errada." : r.erro); return false; }
+    preencherConvertido(r, caixa);
+    return true;
+  } catch (e) {
+    if (meu === pedidoConv) caixa.textContent = "⚠️ O conversor não respondeu. Tente de novo.";
+    return false;
+  }
+}
+function preencherConvertido(r, caixa) {
+  const por = (c, v) => { document.getElementById("m_" + c).value = v || ""; };
+  por("link", r.link); por("titulo", r.titulo); por("preco", r.preco); por("preco_antigo", r.preco_antigo); por("cupom", "");
+  document.getElementById("m_indica").checked = false;
+  if (r.origem === "ml") document.getElementById("m_grupo").value = "Achados";
+  const com = Number(r.comissao) || 0;
+  const partes = [r.origem === "ml" ? "🛒 Mercado Livre" : "✅ Shopee: link trocado pelo SEU link de afiliado"];
+  if (r.vendas) partes.push(r.vendas + " vendidos");
+  if (com) partes.push("comissão " + (com < 1 ? Math.round(com * 1000) / 10 : com) + "%");
+  caixa.innerHTML = "";
+  caixa.append(partes.join(" · "));
+  if (r.aviso) { const a = document.createElement("div"); a.textContent = "⚠️ " + r.aviso; caixa.appendChild(a); }
+  if (r.imagem) {
+    const img = document.createElement("img"); img.src = r.imagem;
+    img.style.cssText = "width:96px;height:96px;object-fit:cover;border-radius:8px;display:block;margin-top:6px";
+    caixa.appendChild(img);
+  }
+  atualizarMontar();
+}
+let esperaTexto;
+document.getElementById("m_texto_ml").addEventListener("input", () => {
+  clearTimeout(esperaTexto);
+  esperaTexto = setTimeout(async () => {
+    const texto = document.getElementById("m_texto_ml").value;
+    const info = document.getElementById("m_ml_info");
+    if (!texto.trim()) { info.textContent = ""; return; }
+    const ok = /https?:\/\//.test(texto) && await converterAgora(texto, info);
+    if (!ok && (!CONVERSOR || /meli\.la|mercadoli[vb]re|mercadolibre/i.test(texto))) lerTextoML();  // plano B: lê o texto
+  }, 600);
+});
 document.getElementById("m_limpar").addEventListener("click", () => {
   document.getElementById("m_texto_ml").value = ""; document.getElementById("m_ml_info").textContent = "";
 });
