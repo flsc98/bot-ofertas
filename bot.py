@@ -120,6 +120,7 @@ def carregar_estado() -> dict:
     if not isinstance(estado.get("postados"), dict) or "dias" not in estado:
         estado = {"postados": {}, "dias": {}}  # formato antigo: começa do zero
     estado.setdefault("item_ids", {})
+    estado.setdefault("ml", {})
     return estado
 
 
@@ -169,12 +170,16 @@ def ler_ofertas(config: dict) -> list:
         return []
     saida = []
     for l in ler_csv(baixar_texto(url)):
-        if not l.get("link") or not l.get("titulo") or eh_exemplo(l["titulo"], l["link"]):
+        ml = eh_ml(l.get("link"))
+        if not l.get("link") or (not l.get("titulo") and not ml) or eh_exemplo(l.get("titulo", ""), l["link"]):
             continue
-        saida.append(oferta(l["link"], l["titulo"], l.get("preco", ""), l.get("preco_antigo", ""),
-                            l.get("cupom", ""), l.get("observacao", ""), l.get("loja", ""), l.get("grupo", ""),
-                            destaque=l.get("destaque", ""), indica=l.get("indica", ""),
-                            item_id=l.get("item_id", "")))
+        o = oferta(l["link"], l.get("titulo", ""), l.get("preco", ""), l.get("preco_antigo", ""),
+                   l.get("cupom", ""), l.get("observacao", ""), l.get("loja", ""), l.get("grupo", ""),
+                   destaque=l.get("destaque", ""), indica=l.get("indica", ""),
+                   item_id=l.get("item_id", ""))
+        if ml and not completar_ml(o):
+            continue  # não deu para ler a página e a planilha não tem título/preço
+        saida.append(o)
     return saida
 
 
@@ -351,8 +356,152 @@ def descobrir_item_id(o: dict, cache: dict) -> str:
     return item
 
 
+# ---------------------------------------------------------------- Mercado Livre
+# Links do Mercado Livre entram pela aba Ofertas da planilha. Basta colar o link (meli.la/... ou o
+# link do produto) e o grupo: o bot abre a página e lê título, preço, preço antigo e foto.
+# Não há API de afiliados do ML: a conferência de preço também é feita abrindo a página.
+
+ML_REGEX = re.compile(r"(meli\.la|mercadoli[vb]re\.com|mercadolibre\.com)", re.I)
+UA_NAVEGADOR = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+_ML = {"rodada": {}, "guardado": {}, "falhas": []}  # guardado = estado["ml"] (fica entre execuções)
+
+
+def eh_ml(o_ou_link) -> bool:
+    link = o_ou_link.get("link", "") if isinstance(o_ou_link, dict) else str(o_ou_link or "")
+    return bool(ML_REGEX.search(link))
+
+
+def _ml_valor(texto):
+    try:
+        return float(str(texto).replace(",", "."))
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def ler_pagina_ml(pagina: str, url_final: str) -> dict:
+    """Tira título, preço, preço antigo, foto, código MLB e disponibilidade do HTML."""
+    info = {"titulo": "", "preco": 0.0, "preco_antigo": 0.0, "imagem": "", "mlb": "", "esgotado": False}
+    for bloco in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', pagina, re.S | re.I):
+        try:
+            dados = json.loads(bloco)
+        except json.JSONDecodeError:
+            continue
+        for d in (dados if isinstance(dados, list) else [dados]):
+            if not isinstance(d, dict) or "Product" not in str(d.get("@type")):
+                continue
+            info["titulo"] = info["titulo"] or html.unescape(str(d.get("name") or "")).strip()
+            img = d.get("image")
+            info["imagem"] = info["imagem"] or (img[0] if isinstance(img, list) and img else img or "")
+            ofertas = d.get("offers") or {}
+            ofertas = ofertas[0] if isinstance(ofertas, list) and ofertas else ofertas
+            if isinstance(ofertas, dict):
+                info["preco"] = info["preco"] or _ml_valor(ofertas.get("price") or ofertas.get("lowPrice"))
+                if "OutOfStock" in str(ofertas.get("availability")):
+                    info["esgotado"] = True
+            info["mlb"] = info["mlb"] or str(d.get("sku") or d.get("productID") or "")
+
+    def meta(nome):
+        m = re.search(r'<meta[^>]+(?:property|name|itemprop)="%s"[^>]+content="([^"]*)"' % nome, pagina, re.I)
+        return html.unescape(m.group(1)).strip() if m else ""
+
+    og = re.sub(r"\s*\|\s*Mercado Livre.*$", "", meta("og:title"))
+    # link meli.la abre o "Perfil Social" do afiliado: og:title = "Nome do produto - R$ 74,90"
+    m = re.match(r"^(.*?)\s+-\s+R\$\s*([\d.]+(?:,\d{1,2})?)\s*$", og)
+    if m:
+        og = m.group(1)
+        info["preco"] = info["preco"] or numero(m.group(2))
+    info["titulo"] = info["titulo"] or og
+    info["imagem"] = info["imagem"] or meta("og:image")
+    info["preco"] = info["preco"] or _ml_valor(meta("price"))
+    social = "/social/" in url_final
+    # na página social os "Antes:" são de OUTROS produtos (sugestões): não usar
+    m = None if social else re.search(r'aria-label="Antes:\s*([\d.]+)\s*rea(?:is|les)(?:\s*co[mn]\s*(\d+)\s*centavos)?',
+                                      pagina, re.I)
+    if m:
+        info["preco_antigo"] = float(m.group(1).replace(".", "")) + int(m.group(2) or 0) / 100
+    elif not social:
+        m = re.search(r'"original_price"\s*:\s*([\d.]+)', pagina)
+        info["preco_antigo"] = _ml_valor(m.group(1)) if m else 0.0
+    if not re.match(r"MLB", info["mlb"], re.I):
+        m = re.search(r"(MLB)-?(\d{6,})", url_final + " " + pagina[:200000], re.I)
+        info["mlb"] = f"MLB{m.group(2)}" if m else ""
+    info["mlb"] = info["mlb"].upper().replace("-", "")
+    if re.search(r"(Anúncio pausado|Este anúncio foi finalizado|Publicación pausada|Publicación finalizada)",
+                 pagina, re.I):
+        info["esgotado"] = True
+    return info
+
+
+def info_ml(link: str) -> dict:
+    """Abre o link do ML (uma vez por execução). Devolve o dict de ler_pagina_ml ou {} se não conseguiu."""
+    if link in _ML["rodada"]:
+        return _ML["rodada"][link]
+    info = {}
+    try:
+        req = urllib.request.Request(link, headers={"User-Agent": UA_NAVEGADOR,
+                                                    "Accept-Language": "pt-BR,pt;q=0.9"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            final = r.geturl()
+            pagina = r.read().decode("utf-8", "replace")
+        info = ler_pagina_ml(pagina, final)
+        if not info["titulo"] or info["preco"] <= 0:
+            print(f"  ! ML: página sem dados do produto ({final[:90]})")
+            info = {}
+    except Exception as erro:
+        print(f"  ! ML: não consegui abrir {link[:60]}: {erro}")
+    if info:
+        print(f"  ML ok: {info['titulo'][:50]} — {reais(info['preco'])}"
+              f"{' (esgotado)' if info['esgotado'] else ''}")
+        _ML["guardado"][link] = {k: info[k] for k in ("titulo", "imagem", "mlb")}
+    else:
+        _ML["falhas"].append(link)
+    _ML["rodada"][link] = info
+    time.sleep(1)
+    return info
+
+
+def completar_ml(o: dict) -> bool:
+    """Link do ML na planilha: preenche o que faltar (título, preço, foto). False = não dá para usar."""
+    if not o.get("loja"):
+        o["loja"] = "Mercado Livre"
+    guardado = _ML["guardado"].get(o["link"], {})
+    if o["titulo"] and o.get("preco") and guardado:
+        o["imagem"] = o.get("imagem") or guardado.get("imagem", "")
+        o["item_id"] = guardado.get("mlb", "")
+        return True
+    info = info_ml(o["link"])
+    if info:
+        o["titulo"] = o["titulo"] or info["titulo"]
+        o["imagem"] = info["imagem"]
+        o["item_id"] = info["mlb"]
+        if info["esgotado"]:
+            o["esgotado_ml"] = True
+        definir_preco(o, f"{info['preco']:.2f}", f"{info['preco_antigo']:.2f}" if info["preco_antigo"] else "")
+        o["conferido"] = True
+        return True
+    o["titulo"] = o["titulo"] or guardado.get("titulo", "")
+    o["imagem"] = o.get("imagem") or guardado.get("imagem", "")
+    o["item_id"] = guardado.get("mlb", "")
+    return bool(o["titulo"] and o.get("preco"))
+
+
+def preco_atual_ml(o: dict):
+    info = info_ml(o["link"])
+    if not info:
+        return "erro", None
+    if info["esgotado"]:
+        return "sumiu", None
+    hist = avaliar_preco(info["mlb"], info["preco"])
+    registrar_preco(info["mlb"], info["preco"])
+    return "ok", {"preco": info["preco"], "taxa": None, "imagem": info["imagem"], "hist": hist,
+                  "preco_antigo": f"{info['preco_antigo']:.2f}" if info["preco_antigo"] else ""}
+
+
 def preco_atual(o: dict, cache: dict):
     """('ok', {preco, taxa}) | ('sumiu', None) | ('erro', None) | ('sem_id', None)"""
+    if eh_ml(o):
+        return preco_atual_ml(o)
     item = descobrir_item_id(o, cache)
     if not item:
         return "sem_id", None
@@ -379,7 +528,7 @@ def aplicar_preco(o: dict, info: dict) -> None:
     novo = info["preco"]
     if novo <= 0:
         return
-    antigo = preco_antigo_da_taxa(novo, info.get("taxa"))
+    antigo = preco_antigo_da_taxa(novo, info.get("taxa")) or info.get("preco_antigo", "")
     if not antigo and numero(o.get("preco_antigo")) > novo:
         antigo = o["preco_antigo"]
     definir_preco(o, f"{novo:.2f}", antigo)
@@ -408,8 +557,14 @@ def _hist_meses() -> dict:
     return _HIST["meses"]
 
 
+def chave_hist(item) -> str:
+    """Shopee: só dígitos. Mercado Livre: 'MLB' + dígitos (não mistura com os ids da Shopee)."""
+    t = str(item or "").strip().upper()
+    return ("MLB" + so_digitos(t)) if t.startswith("MLB") else so_digitos(t)
+
+
 def registrar_preco(item, preco) -> None:
-    item, preco = so_digitos(item), numero(preco)
+    item, preco = chave_hist(item), numero(preco)
     if not item or preco <= 0:
         return
     hoje = agora().date()
@@ -425,7 +580,7 @@ def avaliar_preco(item, preco) -> dict:
     """Compara o preço de agora com os últimos 90 dias (sem contar hoje).
     nivel: otimo (menor preço do período) | bom (≥10% abaixo do normal) | normal | caro (≥5% acima)
     falso=True: com 14+ dias de histórico o preço não está abaixo do normal → o "De R$" da loja não vale."""
-    item, preco = so_digitos(item), numero(preco)
+    item, preco = chave_hist(item), numero(preco)
     if not item or preco <= 0:
         return {}
     hoje = agora().date()
@@ -538,7 +693,7 @@ def ordenar(candidatas: list, postados: dict, dia: datetime.date, folga: int, so
         ultimo = postados.get(o["id"]) or ""
         if ultimo >= hoje_iso:
             ultimo = ""  # marca de uma seleção antiga deste mesmo dia
-        prioridade = 0 if o["origem"] == "banco" else (1 if indica_sim(o) else 2)
+        prioridade = 0 if o["origem"] == "banco" else (1 if indica_sim(o) or eh_ml(o) else 2)
         item = (prioridade, ultimo, pos, o)
         (recentes if ultimo and ultimo >= limite else livres).append(item)
     livres.sort(key=lambda t: (t[0], t[1], t[2]))
@@ -769,6 +924,37 @@ def acrescentar_novas(g: dict, registro: dict, estado: dict, dia, folga: int, qt
     return len(novas)
 
 
+def acrescentar_ml_avulsos(registro: dict, estado: dict, dia, config: dict, grupo_de) -> int:
+    """Conferências do dia: links do Mercado Livre colados na planilha que ainda não foram
+    postados entram na página como oferta nova (sem esperar a seleção da meia-noite)."""
+    try:
+        itens = [o for o in ler_ofertas(config) if eh_ml(o)]
+    except Exception as erro:
+        print(f"  ! não consegui ler a planilha para os links do ML: {erro}")
+        return 0
+    postados = estado["postados"]
+    no_dia = {o["id"] for lista in registro["selecao"].values() for o in lista}
+    limite = int(config.get("ml_avulsos_por_conferencia", 5))
+    novas = {}
+    for o in itens:
+        if o["id"] in postados or o["id"] in no_dia or o.get("esgotado_ml"):
+            continue
+        g = grupo_de(o["grupo"])
+        if len(novas.get(g["id"], [])) >= limite:
+            continue
+        novas.setdefault(g["id"], []).append(o)
+        no_dia.add(o["id"])
+    rodada, total = agora().strftime("%H:%M"), 0
+    for gid, lista in novas.items():
+        for o, hora in zip(lista, horarios_extras(config, len(lista))):
+            o.update({"hora": hora, "preco_base": numero(o["preco"]), "status": "ok", "nova": rodada})
+            postados[o["id"]] = dia.isoformat()
+        registro["selecao"].setdefault(gid, []).extend(lista)
+        total += len(lista)
+        print(f"  {gid}: +{len(lista)} do Mercado Livre")
+    return total
+
+
 def br(valor) -> str:
     v = numero(valor, None)
     return f"{v:.2f}".replace(".", ",") if v else ""
@@ -843,6 +1029,9 @@ def montar_mensagem(o: dict, grupo: dict, config: dict) -> str:
         _⚠️ rodapé_
     O link do produto vem ANTES do link de resgate porque o WhatsApp
     mostra a foto do primeiro link da mensagem."""
+    formato = grupo.get("formato", config.get("formato", ""))
+    if formato == "cupons" and config.get("link_cupons") and not eh_ml(o):
+        return mensagem_cupons_e_link(o, grupo, config)
     topo = f"{grupo.get('emoji', '🔥')} *{o['titulo']}*"
     if o.get("status") == "baixou":
         topo = "🔥 *BAIXOU AINDA MAIS!*\n" + topo
@@ -873,6 +1062,42 @@ def montar_mensagem(o: dict, grupo: dict, config: dict) -> str:
     rodape = grupo.get("rodape", config.get("rodape", ""))
     if rodape:
         linhas += ["", f"_{rodape}_"]
+    return "\n".join(linhas)
+
+
+def mensagem_cupons_e_link(o: dict, grupo: dict, config: dict) -> str:
+    """Modelo "cupons" (formato: "cupons" no grupo do config.json):
+        *Título*
+
+        💰 *R$ 320,00*
+        🛒 Link produto:
+        link de afiliado do produto
+
+        🎟️ Resgate todos os cupons desta página:
+        link dos cupons do dia"""
+    topo = f"*{o['titulo']}*"
+    if o.get("status") == "baixou":
+        topo = "🔥 *BAIXOU AINDA MAIS!*\n" + topo
+    elif o["origem"] == "banco":
+        topo = "🚨 *BAIXOU O PREÇO!*\n" + topo
+    linhas = [topo, ""]
+    if o.get("preco"):
+        if o.get("preco_antigo"):
+            linhas.append(f"💰 De ~{reais(o['preco_antigo'])}~ por *{reais(o['preco'])}*")
+        else:
+            linhas.append(f"💰 *{reais(o['preco'])}*")
+    selo = (o.get("hist") or {}).get("selo")
+    if selo:
+        linhas.append(selo)
+    if o.get("cupom"):
+        linhas.append(f"🏷️ Cupom: *{o['cupom']}*")
+    if indica_sim(o):
+        indica = o["indica"].strip()
+        padrao = grupo.get("frase_indica", "💖 *Usamos e indicamos!*")
+        linhas.append(padrao if sem_acento(indica) in ("sim", "s", "x") else f"💖 {indica}")
+    # link do produto primeiro: o WhatsApp mostra a foto do primeiro link
+    linhas += ["🛒 Link produto:", o["link"],
+               "", "🎟️ Resgate todos os cupons desta página:", config["link_cupons"]]
     return "\n".join(linhas)
 
 
@@ -934,8 +1159,10 @@ def avisos_do_item(o: dict) -> list:
         saida.append(("cinza", f"💤 Acima do preço normal ({reais(h['normal'])})"))
     elif h.get("nivel") == "normal":
         saida.append(("cinza", f"📊 Preço normal (menor em {h['periodo']} dias: {reais(h['minimo'])})"))
+    if eh_ml(o):
+        saida.insert(0, ("cinza", "🛒 Mercado Livre"))
     if not o.get("conferido") and o.get("origem") != "api":
-        saida.append(("cinza", "preço não conferido na Shopee"))
+        saida.append(("cinza", "preço não conferido no Mercado Livre" if eh_ml(o) else "preço não conferido na Shopee"))
     return saida
 
 
@@ -1093,12 +1320,19 @@ def main() -> None:
     padrao = grupos[0]["id"]
     por_nome = {sem_acento(g["id"]): g for g in grupos}
     estado = carregar_estado()
+    _ML["guardado"] = estado["ml"]
     dia = agora().date()
     folga = int(config.get("dias_sem_repetir", 2))
     api = shopee_configurada()
     avisos = []
     registro = estado["dias"].get(dia.isoformat())
     modo = os.environ.get("MODO", "conferencia")
+    if (modo == "selecao" and registro and "selecao" in registro
+            and os.environ.get("GITHUB_EVENT_NAME") == "schedule"):
+        # a execução da meia-noite atrasou e o dia já foi selecionado
+        # (ex.: Run workflow manual antes dela): não refaz, só confere
+        modo = "conferencia"
+        print("Seleção de hoje já existe: a execução agendada só vai conferir.")
     if modo == "selecao" or not registro or "selecao" not in registro:
         modo = "selecao"
     print(f"Ofertas de {dia.strftime('%d/%m/%Y')} — modo: {modo}")
@@ -1159,6 +1393,8 @@ def main() -> None:
                                       int(g.get("extras_por_conferencia", config.get("extras_por_conferencia", 3))),
                                       config)
             registro["conferido_em"] = agora().strftime("%H:%M")
+        print("Links novos do Mercado Livre...")
+        acrescentar_ml_avulsos(registro, estado, dia, config, grupo_de)
 
     # limpeza: guarda só os últimos dias de seleção e 90 dias de histórico
     for d in sorted(estado["dias"])[:-3]:
@@ -1175,6 +1411,9 @@ def main() -> None:
         secoes.append({"grupo": g, "msg_cupons": msg_cupons, "pedidas": pedidas.get(g["id"], 12), "itens": itens})
 
     atualizar_catalogo(config, estado, avisos)
+    if _ML["falhas"]:
+        avisos.append(f"Não consegui abrir {len(set(_ML['falhas']))} link(s) do Mercado Livre. Se for link novo, "
+                      "preencha título e preço na planilha; se continuar, me avise.")
     ARQ_PAGINA.parent.mkdir(exist_ok=True)
     ARQ_PAGINA.write_text(gerar_pagina(dia, secoes, avisos, config, registro), encoding="utf-8")
     salvar_estado(estado)

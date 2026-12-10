@@ -112,7 +112,8 @@
       "horarios_caros": [
         "12:00",
         "20:00"
-      ]
+      ],
+      "formato": "cupons"
     }
   ]
 }
