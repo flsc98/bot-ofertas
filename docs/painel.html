@@ -20,7 +20,7 @@
   header { position: sticky; top: 0; background: #fff; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.1); z-index: 1; }
   h1 { font-size: 18px; margin: 0 0 8px; }
   .filtros { display: flex; gap: 8px; }
-  input, select { font-size: 16px; padding: 8px; border: 1px solid #ccc; border-radius: 8px; }
+  input, select, #m_texto_ml { font-size: 16px; padding: 8px; border: 1px solid #ccc; border-radius: 8px; font-family: inherit; }
   input { flex: 1; min-width: 0; }
   #status { font-size: 13px; color: #666; margin-top: 6px; }
   main { padding: 12px; max-width: 700px; margin: 0 auto; }
@@ -74,6 +74,9 @@
 <main>
   <div class="form">
     <p class="dica">Achou uma promoção agora? Cole o link de afiliado e preencha o resto. A mensagem aparece pronta embaixo.</p>
+    <label>🛒 Mercado Livre: cole aqui o texto inteiro que você compartilhou
+      <textarea id="m_texto_ml" rows="4" placeholder="Cole o que o Mercado Livre gerou ao compartilhar (nome, preço e link meli.la). Os campos abaixo se preenchem sozinhos."></textarea></label>
+    <div id="m_ml_info" class="dica"></div>
     <label>Link de afiliado *<input id="m_link" type="url" placeholder="https://s.shopee.com.br/..."></label>
     <div id="m_achado"></div>
     <label>Nome do produto *<input id="m_titulo" placeholder="Ex.: Cabine LED UV 48W"></label>
@@ -139,6 +142,7 @@ function montarMensagem(p) {
   }
   if (p.cupom) partes.push(`🎟️ Cupom: *${p.cupom}*`);
   if (p.indica) partes.push(FRASE_INDICA[p.grupo] || "💖 *Eu uso e indico!*");
+  if (/meli\.la|mercadoli[vb]re|mercadolibre/i.test(p.link || "")) partes.push("📦 Vendido no Mercado Livre");
   partes.push("", `🛒 ${p.link}`, "", RODAPE);
   return partes.join("\n");
 }
@@ -343,6 +347,45 @@ document.getElementById("m_limpar").onclick = () => {
   atualizarMontar();
 };
 atualizarMontar();
+
+// Texto compartilhado do Mercado Livre -> link, nome, preço e preço antigo
+function valorBR(t) { return parseFloat(t.replace(/\./g, "").replace(",", ".")) || 0; }
+function formatoBR(v) { return v.toFixed(2).replace(".", ","); }
+function lerTextoML() {
+  const texto = document.getElementById("m_texto_ml").value;
+  const info = document.getElementById("m_ml_info");
+  if (!texto.trim()) { info.textContent = ""; return; }
+  const links = texto.match(/https?:\/\/\S+/g) || [];
+  const link = links.find(l => /meli\.la|mercadoli[vb]re|mercadolibre/i.test(l)) || links[0] || "";
+  // preços: "R$ 1.234,56", "R$ 99" ou "R$ 99,90"
+  const precos = [...texto.matchAll(/R\$\s*([\d.]+(?:,\d{1,2})?)/gi)].map(m => valorBR(m[1])).filter(v => v > 0);
+  let preco = 0, antigo = 0;
+  if (precos.length === 1) preco = precos[0];
+  if (precos.length >= 2) { preco = Math.min(...precos); antigo = Math.max(...precos); }
+  // nome: a linha mais longa que não é link, preço nem frase pronta
+  const lixo = /(mercado ?livre|mercado ?libre|confira|olha (s[oó] )?(o que|isso|esse)|encontrei|achei|compartilh|veja|frete|% ?off|desconto|^de |^por |cupom|parcel|sem juros)/i;
+  const linhas = texto.replace(/https?:\/\/\S+/g, "\n").replace(/R\$\s*[\d.,]+/gi, "\n").split(/\n|\s[-–|]\s/)
+    .map(l => l.replace(/^[^:]*(mercado ?livre|mercado ?libre|encontrei|achei|confira|olha|veja)[^:]*:\s*/i, ""))
+    .map(l => l.replace(/^[\s:•*_~"'“”-]+|[\s:•*_~"'“”-]+$/g, "")).filter(l => l.length > 6 && !lixo.test(l));
+  let nome = linhas.sort((a, b) => b.length - a.length)[0] || "";
+  if (!nome) {  // tudo numa linha só: tira as frases prontas e fica com o resto
+    nome = texto.replace(/https?:\/\/\S+/g, "").replace(/R\$\s*[\d.,]+/gi, "")
+      .replace(/(olha|confira|veja|encontrei|achei)[^:]*:?/i, "").replace(/no mercado ?livre/i, "").replace(/\b(de|por)\b/gi, " ").replace(/\s+/g, " ").trim();
+  }
+  const por = (c, v) => { if (v) document.getElementById("m_" + c).value = v; };
+  por("link", link); por("titulo", nome);
+  if (preco) por("preco", formatoBR(preco));
+  document.getElementById("m_preco_antigo").value = antigo > preco ? formatoBR(antigo) : "";
+  document.getElementById("m_grupo").value = "Achados";
+  const falta = [!link && "link", !nome && "nome", !preco && "preço"].filter(Boolean);
+  info.textContent = falta.length ? "⚠️ Não achei no texto: " + falta.join(", ") + ". Complete abaixo."
+                                  : "✅ Preenchido pelo texto do Mercado Livre. Confira nome e preço.";
+  atualizarMontar();
+}
+document.getElementById("m_texto_ml").addEventListener("input", lerTextoML);
+document.getElementById("m_limpar").addEventListener("click", () => {
+  document.getElementById("m_texto_ml").value = ""; document.getElementById("m_ml_info").textContent = "";
+});
 
 function abrirAba(nome) {
   if (nome !== "todos" && nome !== "montar") nome = "hoje";
