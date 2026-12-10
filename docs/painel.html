@@ -88,6 +88,8 @@
       <label>Cupom<input id="m_cupom" placeholder="Ex.: UNHA10"></label>
       <label>Grupo<select id="m_grupo"><option>Nail</option><option>Achados</option></select></label>
     </div>
+    <label>🎟️ Página de cupons na mensagem<select id="m_pagina_cupons"></select></label>
+    <label id="m_outro_cupons" style="display:none">Link da página de cupons<input id="m_link_cupons" type="url" placeholder="https://s.shopee.com.br/..."></label>
     <label>Modelo da mensagem<select id="m_formato">
       <option value="cupons">Cupons do dia + link do produto</option>
       <option value="completo">Completo (com % OFF e aviso)</option>
@@ -109,6 +111,12 @@ const EMOJI = { "Nail": "💅", "Achados": "🔥", "Beleza": "💄" };
 const FRASE_INDICA = { "Nail": "💖 *Esse usamos aqui no studio!*", "Beleza": "💖 *Eu uso e indico!*" };
 const GRUPOS_OCULTOS = ["Beleza"]; // nichos desativados: não aparecem no painel
 const LINK_CUPONS = "https://s.shopee.com.br/20xVye5LLg"; // cupons do dia (o mesmo link_cupons do config.json)
+// Páginas de cupons que podem ir na mensagem (link vazio = "ainda não tem")
+const PAGINAS_CUPONS = [
+  { id: "dia", nome: "Cupons do dia", link: LINK_CUPONS },
+  { id: "super", nome: "Super Ofertas", link: "https://s.shopee.com.br/9V3i766Wn3" },
+  { id: "1212", nome: "Cupons 12.12", link: "" },
+];
 // Conversor instantâneo (Google Apps Script): cole aqui a URL do App da Web (termina em /exec)
 const CONVERSOR = "https://script.google.com/macros/s/AKfycbypphrZW5j4YJ_553dVHPosyHXHALiItn8d2TspHyrLee7_HBeBc9XlGGfxf1L2lCMAXA/exec";
 const RODAPE = "_⚠️ Preço e estoque podem mudar a qualquer momento._";
@@ -143,7 +151,7 @@ function mensagemCuponsELink(p) {
   partes.push(antigo > atual && atual > 0 ? `💰 De ~R$ ${p.preco_antigo}~ por *R$ ${p.preco}*` : `💰 *R$ ${p.preco}*`);
   if (p.cupom) partes.push(`🏷️ Cupom: *${p.cupom}*`);
   if (p.indica) partes.push(FRASE_INDICA[p.grupo] || "💖 *Eu uso e indico!*");
-  partes.push("🛒 Link produto:", p.link, "", "🎟️ Resgate todos os cupons desta página:", LINK_CUPONS);
+  partes.push("🛒 Link produto:", p.link, "", "🎟️ Resgate todos os cupons desta página:", p.link_cupons || LINK_CUPONS);
   return partes.join("\n");
 }
 
@@ -160,6 +168,7 @@ function montarMensagem(p) {
     partes.push(`Por *R$ ${p.preco}*`);
   }
   if (p.cupom) partes.push(`🎟️ Cupom: *${p.cupom}*`);
+  if (p.link_cupons && !ml) partes.push(`🎟️ Resgate os cupons desta página: ${p.link_cupons}`);
   if (p.indica) partes.push(FRASE_INDICA[p.grupo] || "💖 *Eu uso e indico!*");
   if (/meli\.la|mercadoli[vb]re|mercadolibre/i.test(p.link || "")) partes.push("📦 Vendido no Mercado Livre");
   partes.push("", `🛒 ${p.link}`, "", RODAPE);
@@ -305,7 +314,22 @@ quadro.onload = () => {
   } catch (e) {}
 };
 // Aba Montar
-const campos = ["link", "titulo", "preco", "preco_antigo", "cupom", "grupo", "indica", "formato"];
+const campos = ["link", "titulo", "preco", "preco_antigo", "cupom", "grupo", "indica", "formato", "link_cupons"];
+const selCupons = document.getElementById("m_pagina_cupons");
+for (const pg of PAGINAS_CUPONS) {
+  const op = new Option(pg.nome + (pg.link ? "" : " (ainda não tem)"), pg.id);
+  op.disabled = !pg.link; selCupons.add(op);
+}
+selCupons.add(new Option("Outro link (colar)", "outro"));
+function linkCuponsEscolhido() {  // "" = cupons do dia
+  if (selCupons.value === "outro") return document.getElementById("m_link_cupons").value.trim();
+  const pg = PAGINAS_CUPONS.find(x => x.id === selCupons.value);
+  return pg && pg.id !== "dia" ? pg.link : "";
+}
+selCupons.onchange = () => {
+  document.getElementById("m_outro_cupons").style.display = selCupons.value === "outro" ? "" : "none";
+  atualizarMontar();
+};
 try { const f = localStorage.getItem("formato_montar"); if (f) document.getElementById("m_formato").value = f; } catch (e) {}
 document.getElementById("m_formato").addEventListener("change", e => { try { localStorage.setItem("formato_montar", e.target.value); } catch (er) {} });
 function atualizarMontar() {
@@ -314,6 +338,7 @@ function atualizarMontar() {
     const el = document.getElementById("m_" + c);
     p[c] = el.type === "checkbox" ? (el.checked ? "sim" : "") : el.value.trim();
   }
+  p.link_cupons = linkCuponsEscolhido();
   const pronto = p.link && p.titulo && p.preco;
   const msg = pronto ? montarMensagem(p) : "";
   document.getElementById("m_msg").textContent = pronto ? msg : "Preencha link, nome e preço para ver a mensagem.";
@@ -366,6 +391,7 @@ document.getElementById("m_limpar").onclick = () => {
     if (el.type === "checkbox") el.checked = false; else if (el.tagName !== "SELECT") el.value = "";
   }
   document.getElementById("m_achado").innerHTML = "";
+  selCupons.value = "dia"; document.getElementById("m_outro_cupons").style.display = "none";
   atualizarMontar();
 };
 atualizarMontar();
@@ -429,16 +455,32 @@ async function converterAgora(texto, caixa, deNovo) {
     if (meu !== pedidoConv) return true;  // chegou um pedido mais novo
     if (!r.ok && r.erro === "senha" && !deNovo) return converterAgora(texto, caixa, true);
     if (!r.ok) { caixa.textContent = "⚠️ " + (r.erro === "senha" ? "Senha errada." : r.erro); return false; }
-    preencherConvertido(r, caixa);
+    preencherConvertido(r, caixa, texto);
     return true;
   } catch (e) {
     if (meu === pedidoConv) caixa.textContent = "⚠️ O conversor não respondeu. Tente de novo.";
     return false;
   }
 }
-function preencherConvertido(r, caixa) {
+// Códigos de cupom escritos na mensagem de outro grupo (ex.: "Cupom: ACHEI10") valem para todos: mantém
+function cupomDoTexto(t) {
+  const sem = String(t || "").replace(/https?:\/\/\S+/g, " ");
+  const re = /(?:cupo[mn]s?|c[oó]digos?)(?:\s+de\s+desconto)?\s*[:：\-]?\s*[*_~"“']*([A-Z0-9][A-Z0-9_-]{3,19})\b/gi;
+  const nao = /^(DESTA|DESSA|DESTE|DIA|AQUI|ABAIXO|PAGINA|PÁGINA|LOJA|SHOPEE|RESGATE|TODOS|LINK|OFF)$/i;
+  const achados = [];
+  for (const m of sem.matchAll(re)) {
+    const c = m[1];
+    if (/[A-Z]/.test(c) && c === c.toUpperCase() && !nao.test(c) && !achados.includes(c)) achados.push(c);
+  }
+  return achados.slice(0, 3).join(" ou ");
+}
+function preencherConvertido(r, caixa, texto) {
   const por = (c, v) => { document.getElementById("m_" + c).value = v || ""; };
-  por("link", r.link); por("titulo", r.titulo); por("preco", r.preco); por("preco_antigo", r.preco_antigo); por("cupom", "");
+  por("link", r.link); por("titulo", r.titulo); por("preco", r.preco); por("preco_antigo", r.preco_antigo);
+  por("cupom", cupomDoTexto(texto));
+  if (r.link_cupons) {  // página de cupons do outro grupo, já com o SEU link
+    por("link_cupons", r.link_cupons); selCupons.value = "outro"; selCupons.onchange();
+  }
   document.getElementById("m_indica").checked = false;
   if (r.origem === "ml") document.getElementById("m_grupo").value = "Achados";
   const com = Number(r.comissao) || 0;
