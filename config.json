@@ -66,7 +66,7 @@
     },
     {
       "id": "Achados",
-      "nome": "Achados do Dia",
+      "nome": "Melhores Ofertas",
       "emoji": "🔥",
       "ofertas_por_dia": 12,
       "da_api": 8,
@@ -90,7 +90,29 @@
         ],
         "avaliacao_minima": 4.6,
         "vendas_minimas": 500
-      }
+      },
+      "mix": [
+        {
+          "nome": "isca",
+          "ate": 30,
+          "qtd": 9
+        },
+        {
+          "nome": "medio",
+          "ate": 150,
+          "qtd": 2
+        },
+        {
+          "nome": "caro",
+          "qtd": 1,
+          "qtd_inicio_mes": 2,
+          "so_preco_bom": true
+        }
+      ],
+      "horarios_caros": [
+        "12:00",
+        "20:00"
+      ]
     }
   ]
 }
