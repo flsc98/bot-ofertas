@@ -355,7 +355,13 @@
   "shopee:58213559409": "2026-12-10",
   "shopee:40331456554": "2026-12-10",
   "shopee:22092998564": "2026-12-10",
-  "shopee:58269531963": "2026-12-10"
+  "shopee:58269531963": "2026-12-10",
+  "shopee:58254734257": "2026-12-10",
+  "shopee:46815274709": "2026-12-10",
+  "shopee:23099668411": "2026-12-10",
+  "shopee:18997733881": "2026-12-10",
+  "shopee:22494456015": "2026-12-10",
+  "shopee:19597985361": "2026-12-10"
  },
  "dias": {
   "2026-12-08": {
@@ -3781,7 +3787,8 @@
       "preco_base": 104.0,
       "status": "ok",
       "nova": "14:38",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 104.0
      },
      {
       "id": "shopee:23898540847",
@@ -3810,7 +3817,8 @@
       "preco_base": 10.79,
       "status": "ok",
       "nova": "14:38",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 10.79
      },
      {
       "id": "shopee:58213559409",
@@ -3839,6 +3847,94 @@
       "preco_base": 159.9,
       "status": "ok",
       "nova": "14:38",
+      "conferido": true,
+      "preco_agora": 159.9
+     },
+     {
+      "id": "shopee:58254734257",
+      "link": "https://s.shopee.com.br/2BH71eLWhn",
+      "titulo": "2x Cabine de LED UV Sun S5 Digital 57 Leds 268w Unha Gel Acrigel Secagem Rápida",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58254734257",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztc-mkck7vlzf9c3f8",
+      "avaliacao": 4.9,
+      "vendidos": 553,
+      "preco": "159.88",
+      "preco_antigo": "249.81",
+      "desconto": 36,
+      "hist": {
+       "dias": 1,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "19:45",
+      "preco_base": 159.88,
+      "status": "ok",
+      "nova": "19:25",
+      "conferido": true
+     },
+     {
+      "id": "shopee:46815274709",
+      "link": "https://s.shopee.com.br/AUwEL0YHf2",
+      "titulo": "Base em Gel Blindada Real Love 15ml Led UV",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "46815274709",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820ln-mtww56aw16o29c",
+      "avaliacao": 4.7,
+      "vendidos": 6132,
+      "preco": "13.99",
+      "preco_antigo": "21.52",
+      "desconto": 35,
+      "hist": {
+       "dias": 1,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "20:15",
+      "preco_base": 13.99,
+      "status": "ok",
+      "nova": "19:25",
+      "conferido": true
+     },
+     {
+      "id": "shopee:23099668411",
+      "link": "https://s.shopee.com.br/qlipEiH41",
+      "titulo": "Kit Alongamento Unhas Profissional 100 Unhas Postiças + Cola Tekbond 793 + Alicate + Lixa",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23099668411",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lh-ms6f8o0rrf2e37",
+      "avaliacao": 4.8,
+      "vendidos": 1769,
+      "preco": "25.99",
+      "preco_antigo": "39.98",
+      "desconto": 35,
+      "hist": {
+       "dias": 1,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "20:45",
+      "preco_base": 25.99,
+      "status": "ok",
+      "nova": "19:25",
       "conferido": true
      }
     ],
@@ -4008,9 +4104,9 @@
       "imagem": "https://cf.shopee.com.br/file/sg-11134201-824j2-mej1dpheg6pubc",
       "avaliacao": 4.8,
       "vendidos": 19386,
-      "preco": "10.00",
-      "preco_antigo": "25.00",
-      "desconto": 60,
+      "preco": "12.89",
+      "preco_antigo": "30.69",
+      "desconto": 58,
       "hist": {
        "dias": 1,
        "nivel": "",
@@ -4019,8 +4115,8 @@
       "faixa": "isca",
       "hora": "14:20",
       "preco_base": 10.0,
-      "status": "ok",
-      "preco_agora": 10.0,
+      "status": "subiu",
+      "preco_agora": 12.89,
       "conferido": true
      },
      {
@@ -4324,7 +4420,8 @@
       "preco_base": 20.37,
       "status": "ok",
       "nova": "14:40",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 20.37
      },
      {
       "id": "shopee:22092998564",
@@ -4354,7 +4451,8 @@
       "preco_base": 29.9,
       "status": "ok",
       "nova": "14:40",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 29.9
      },
      {
       "id": "shopee:58269531963",
@@ -4384,6 +4482,97 @@
       "preco_base": 29.9,
       "status": "ok",
       "nova": "14:40",
+      "conferido": true,
+      "preco_agora": 29.9
+     },
+     {
+      "id": "shopee:18997733881",
+      "link": "https://s.shopee.com.br/907RAKAHgF",
+      "titulo": "1/2/3 Fita Selante De Pvc À Prova D 'Água Para Cozinha / Banheiro / Banheira Loong",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "18997733881",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdw7-lxwpelq33qi1a3",
+      "avaliacao": 4.7,
+      "vendidos": 11077,
+      "preco": "10.01",
+      "preco_antigo": "15.89",
+      "desconto": 37,
+      "hist": {
+       "dias": 1,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "19:50",
+      "preco_base": 10.01,
+      "status": "ok",
+      "nova": "19:27",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22494456015",
+      "link": "https://s.shopee.com.br/7pvTA8dEES",
+      "titulo": "Fone de ouvido Bluetooth Sem Fio Headphone Bluetooth Recarregável P9 Air Top Casual Esportivo",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22494456015",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-824gf-mf8cvs3kgwela4",
+      "avaliacao": 4.7,
+      "vendidos": 10751,
+      "preco": "22.37",
+      "preco_antigo": "46.60",
+      "desconto": 52,
+      "hist": {
+       "dias": 1,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "20:20",
+      "preco_base": 22.37,
+      "status": "ok",
+      "nova": "19:27",
+      "conferido": true
+     },
+     {
+      "id": "shopee:19597985361",
+      "link": "https://s.shopee.com.br/5AuhzGM6bS",
+      "titulo": "Kit Máquina Para Tosar Pet + Tesoura + Pente + Lixa Máquina Profissional Para Cachorro & Gato",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "19597985361",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7reqh-m2cj3pfzfjxf38",
+      "avaliacao": 4.8,
+      "vendidos": 10233,
+      "preco": "27.23",
+      "preco_antigo": "47.77",
+      "desconto": 43,
+      "hist": {
+       "dias": 1,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "20:50",
+      "preco_base": 27.23,
+      "status": "ok",
+      "nova": "19:27",
       "conferido": true
      }
     ],
@@ -4519,9 +4708,9 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820lx-mqbygibr40sg7a",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "62.86",
-      "preco_antigo": "92.44",
-      "desconto": 32,
+      "preco": "92.90",
+      "preco_antigo": "",
+      "desconto": 0,
       "hist": {
        "dias": 0,
        "nivel": "",
@@ -4530,8 +4719,8 @@
       "conferido": true,
       "hora": "13:05",
       "preco_base": 62.86,
-      "status": "ok",
-      "preco_agora": 62.86
+      "status": "subiu",
+      "preco_agora": 92.9
      },
      {
       "id": "https://s.shopee.com.br/4B213GCnuq",
@@ -4548,8 +4737,8 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820lg-mv7qrwedl8n5f6",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "34.90",
-      "preco_antigo": "49.86",
+      "preco": "39.90",
+      "preco_antigo": "57.00",
       "desconto": 30,
       "hist": {
        "dias": 0,
@@ -4559,8 +4748,8 @@
       "conferido": true,
       "hora": "14:20",
       "preco_base": 34.9,
-      "status": "ok",
-      "preco_agora": 34.9
+      "status": "subiu",
+      "preco_agora": 39.9
      },
      {
       "id": "https://s.shopee.com.br/40iaqxDRFp",
@@ -4577,9 +4766,9 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820lp-mrvgs50iy8zr1f",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "28.99",
-      "preco_antigo": "64.42",
-      "desconto": 55,
+      "preco": "39.90",
+      "preco_antigo": "57.00",
+      "desconto": 30,
       "hist": {
        "dias": 0,
        "nivel": "",
@@ -4588,8 +4777,8 @@
       "conferido": true,
       "hora": "15:40",
       "preco_base": 28.99,
-      "status": "ok",
-      "preco_agora": 28.99
+      "status": "subiu",
+      "preco_agora": 39.9
      },
      {
       "id": "https://s.shopee.com.br/4VerRsBXEw",
@@ -4739,7 +4928,7 @@
     ]
    },
    "feita_em": "01:35",
-   "conferido_em": "14:40"
+   "conferido_em": "19:27"
   }
  },
  "item_ids": {
@@ -4872,5 +5061,6 @@
   "https://s.shopee.com.br/9pgNq7eZYk": "50056506575",
   "https://s.shopee.com.br/9fMxdofCtj": "58263000112",
   "https://s.shopee.com.br/8pnqeHiNaa": "58255762907"
- }
+ },
+ "ml": {}
 }
