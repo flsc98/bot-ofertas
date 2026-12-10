@@ -164,6 +164,9 @@ def indica_sim(o: dict) -> bool:
     return sem_acento(o.get("indica")) not in NAO
 
 
+_AUTO = {}  # links da Shopee completados pela API nesta execução
+
+
 def ler_ofertas(config: dict) -> list:
     url = url_aba(config, "ofertas")
     if not url:
@@ -179,6 +182,12 @@ def ler_ofertas(config: dict) -> list:
                    item_id=l.get("item_id", ""))
         if ml and not completar_ml(o):
             continue  # não deu para ler a página e a planilha não tem título/preço
+        if not ml and not o["titulo"]:
+            if l["link"] not in _AUTO:
+                _AUTO[l["link"]] = dict(o) if completar_shopee(o) else None
+            if not _AUTO[l["link"]]:
+                continue
+            o = dict(_AUTO[l["link"]])
         saida.append(o)
     return saida
 
@@ -364,7 +373,7 @@ def descobrir_item_id(o: dict, cache: dict) -> str:
 ML_REGEX = re.compile(r"(meli\.la|mercadoli[vb]re\.com|mercadolibre\.com)", re.I)
 UA_NAVEGADOR = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                 "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
-_ML = {"rodada": {}, "guardado": {}, "falhas": []}  # guardado = estado["ml"] (fica entre execuções)
+_ML = {"rodada": {}, "guardado": {}, "falhas": [], "ids": {}}  # guardado = estado["ml"] (fica entre execuções)
 
 
 def eh_ml(o_ou_link) -> bool:
@@ -484,6 +493,39 @@ def completar_ml(o: dict) -> bool:
     o["imagem"] = o.get("imagem") or guardado.get("imagem", "")
     o["item_id"] = guardado.get("mlb", "")
     return bool(o["titulo"] and o.get("preco"))
+
+
+def completar_shopee(o: dict) -> bool:
+    """Link da Shopee colado na planilha SEM título: busca nome, preço, foto e o SEU link de
+    afiliado na API (serve também para link de outro afiliado: a mensagem sai com o seu)."""
+    if not shopee_configurada():
+        return False
+    item = descobrir_item_id(o, _ML["ids"])
+    if not item:
+        print(f"  ! Shopee: não achei o produto do link {o['link'][:60]}")
+        return False
+    query = "{ productOfferV2(itemId: %s, page: 1, limit: 1) { nodes { %s } } }" % (int(item), CAMPOS)
+    try:
+        nos = [n for n in (shopee_consulta(query)["productOfferV2"]["nodes"] or []) if str(n.get("itemId")) == item]
+    except Exception as erro:
+        print(f"  ! Shopee: falha ao completar {item}: {erro}")
+        return False
+    if not nos:
+        print(f"  ! Shopee: produto {item} fora do ar ou sem comissão")
+        return False
+    n = nos[0]
+    preco = numero(n.get("priceMin"))
+    o["titulo"] = (n.get("productName") or "").strip()
+    o["imagem"] = n.get("imageUrl", "")
+    o["loja"] = o.get("loja") or "Shopee"
+    if n.get("offerLink"):
+        o["link"] = n["offerLink"]  # o "id" continua sendo o link da planilha
+    definir_preco(o, f"{preco:.2f}", preco_antigo_da_taxa(preco, n.get("priceDiscountRate")))
+    usar_historico(o, avaliar_preco(item, preco))
+    registrar_preco(item, preco)
+    o["conferido"], o["auto"] = True, True
+    print(f"  Shopee ok: {o['titulo'][:50]} — {reais(preco)}")
+    return True
 
 
 def preco_atual_ml(o: dict):
@@ -693,7 +735,7 @@ def ordenar(candidatas: list, postados: dict, dia: datetime.date, folga: int, so
         ultimo = postados.get(o["id"]) or ""
         if ultimo >= hoje_iso:
             ultimo = ""  # marca de uma seleção antiga deste mesmo dia
-        prioridade = 0 if o["origem"] == "banco" else (1 if indica_sim(o) or eh_ml(o) else 2)
+        prioridade = 0 if o["origem"] == "banco" else (1 if indica_sim(o) or eh_ml(o) or o.get("auto") else 2)
         item = (prioridade, ultimo, pos, o)
         (recentes if ultimo and ultimo >= limite else livres).append(item)
     livres.sort(key=lambda t: (t[0], t[1], t[2]))
@@ -928,7 +970,7 @@ def acrescentar_ml_avulsos(registro: dict, estado: dict, dia, config: dict, grup
     """Conferências do dia: links do Mercado Livre colados na planilha que ainda não foram
     postados entram na página como oferta nova (sem esperar a seleção da meia-noite)."""
     try:
-        itens = [o for o in ler_ofertas(config) if eh_ml(o)]
+        itens = [o for o in ler_ofertas(config) if eh_ml(o) or o.get("auto")]
     except Exception as erro:
         print(f"  ! não consegui ler a planilha para os links do ML: {erro}")
         return 0
@@ -951,7 +993,7 @@ def acrescentar_ml_avulsos(registro: dict, estado: dict, dia, config: dict, grup
             postados[o["id"]] = dia.isoformat()
         registro["selecao"].setdefault(gid, []).extend(lista)
         total += len(lista)
-        print(f"  {gid}: +{len(lista)} do Mercado Livre")
+        print(f"  {gid}: +{len(lista)} colados na planilha (só link)")
     return total
 
 
@@ -1321,6 +1363,7 @@ def main() -> None:
     por_nome = {sem_acento(g["id"]): g for g in grupos}
     estado = carregar_estado()
     _ML["guardado"] = estado["ml"]
+    _ML["ids"] = estado["item_ids"]
     dia = agora().date()
     folga = int(config.get("dias_sem_repetir", 2))
     api = shopee_configurada()
@@ -1393,7 +1436,7 @@ def main() -> None:
                                       int(g.get("extras_por_conferencia", config.get("extras_por_conferencia", 3))),
                                       config)
             registro["conferido_em"] = agora().strftime("%H:%M")
-        print("Links novos do Mercado Livre...")
+        print("Links novos colados na planilha (Mercado Livre e Shopee só com link)...")
         acrescentar_ml_avulsos(registro, estado, dia, config, grupo_de)
 
     # limpeza: guarda só os últimos dias de seleção e 90 dias de histórico
