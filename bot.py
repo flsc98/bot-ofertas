@@ -585,45 +585,126 @@ def lista_bloqueadas(config: dict, g: dict) -> list:
     return list(config.get("palavras_bloqueadas", [])) + list(g.get("palavras_bloqueadas", []))
 
 
+# ---- mix de faixas de preço (iscas para ganhar cliques + poucos caros para comissão)
+NOMES_FAIXA = {"isca": "🎣 Isca (para ganhar o clique)", "medio": "⚖️ Preço médio", "caro": "💰 Comissão (produto caro)"}
+
+
+def faixa_de(o: dict, mix: list):
+    p = numero(o.get("preco"))
+    for f in mix:
+        if "ate" not in f or p <= numero(f["ate"]):
+            return f
+    return None
+
+
+def cotas_do_mix(g: dict, dia, n: int):
+    """Quantas ofertas de cada faixa hoje (dias 1 a 10 usam qtd_inicio_mes), ajustado para somar n."""
+    mix = g.get("mix")
+    if not mix:
+        return None, None
+    q = {f["nome"]: int(f.get("qtd_inicio_mes", f.get("qtd", 0)) if dia.day <= 10 else f.get("qtd", 0))
+         for f in mix}
+    soma = sum(q.values()) or 1
+    if soma != n:
+        q = {k: int(round(v * n / soma)) for k, v in q.items()}
+        q[mix[0]["nome"]] += n - sum(q.values())
+    return mix, q
+
+
+def preco_bom_ok(o: dict, f: dict) -> bool:
+    if not f.get("so_preco_bom"):
+        return True
+    h = o.get("hist") or {}
+    if h.get("dias", 0) >= 7:
+        return h.get("nivel") in ("otimo", "bom")
+    return o.get("desconto", 0) >= 20  # sem histórico ainda: exige desconto de pelo menos 20%
+
+
 def selecionar_grupo(g: dict, planilha: list, da_api_lista: list, estado: dict, dia, n: int,
                      folga: int, api: bool, config: dict) -> list:
     postados, cache = estado["postados"], estado["item_ids"]
     escolhidas = []
     bloqueadas = lista_bloqueadas(config, g)
     limite_api = int(g.get("da_api", 8))
+    mix, cotas = cotas_do_mix(g, dia, n)
+    usadas = {}
+
+    def cabe(o, forcar=False) -> bool:
+        if not mix:
+            return True
+        f = faixa_de(o, mix)
+        if not f or not preco_bom_ok(o, f):
+            return False
+        if forcar:
+            return "ate" in f  # completando: só iscas e médios
+        return usadas.get(f["nome"], 0) < cotas.get(f["nome"], 0)
+
+    def escolher(o) -> None:
+        if mix:
+            f = faixa_de(o, mix)
+            o["faixa"] = f["nome"]
+            usadas[f["nome"]] = usadas.get(f["nome"], 0) + 1
+        escolhidas.append(o)
+
+    if mix:  # iscas: os mais vendidos primeiro
+        nota = {"otimo": 2, "bom": 1}
+        da_api_lista = sorted(da_api_lista, key=lambda o: (nota.get((o.get("hist") or {}).get("nivel"), 0),
+                                                           o.get("vendidos") or 0), reverse=True)
     for o in ordenar(da_api_lista, postados, dia, folga, so_livres=True):
         if len(escolhidas) >= min(n, limite_api):
             break
-        if aceitavel(o, escolhidas, bloqueadas):
-            escolhidas.append(o)
+        if aceitavel(o, escolhidas, bloqueadas) and cabe(o):
+            escolher(o)
     da_api = len(escolhidas)
-    trocadas = conferidas = caras = 0
-    for o in ordenar(planilha, postados, dia, folga):
-        if len(escolhidas) >= n:
-            break
-        if not aceitavel(o, escolhidas, bloqueadas):
-            continue
-        if api and conferidas < n * 3:  # confere o preço de hoje antes de escolher
-            conferidas += 1
-            resultado, info = preco_atual(o, cache)
-            if resultado == "sumiu":
-                trocadas += 1
-                print(f"  - fora do ar hoje, trocado: {o['titulo'][:60]}")
+    cont = {"trocadas": 0, "conferidas": 0, "caras": 0}
+
+    def passe(forcar: bool) -> None:
+        ids = {id(x) for x in escolhidas}
+        for o in ordenar(planilha, postados, dia, folga):
+            if len(escolhidas) >= n:
+                break
+            if id(o) in ids or not aceitavel(o, escolhidas, bloqueadas) or not cabe(o, forcar):
                 continue
-            if resultado == "ok":
-                if (info.get("hist") or {}).get("nivel") == "caro":
-                    caras += 1
-                    print(f"  - acima do preço normal, pulado: {o['titulo'][:60]}")
+            if api and cont["conferidas"] < n * 3:  # confere o preço de hoje antes de escolher
+                cont["conferidas"] += 1
+                resultado, info = preco_atual(o, cache)
+                if resultado == "sumiu":
+                    cont["trocadas"] += 1
+                    print(f"  - fora do ar hoje, trocado: {o['titulo'][:60]}")
                     continue
-                aplicar_preco(o, info)
-                o["conferido"] = True
-        escolhidas.append(o)
-    for o, hora in zip(escolhidas, horarios(config, len(escolhidas))):
+                if resultado == "ok":
+                    if (info.get("hist") or {}).get("nivel") == "caro":
+                        cont["caras"] += 1
+                        print(f"  - acima do preço normal, pulado: {o['titulo'][:60]}")
+                        continue
+                    aplicar_preco(o, info)
+                    o["conferido"] = True
+                    if not cabe(o, forcar):  # o preço de hoje mudou a faixa
+                        continue
+            escolher(o)
+
+    passe(False)
+    if mix and len(escolhidas) < n:
+        passe(True)
+    slots = horarios(config, len(escolhidas))
+    if mix:  # caros perto de 12h e 20h; o resto na ordem
+        alvo = [minutos(h) for h in g.get("horarios_caros", ["12:00", "20:00"])]
+        livres, pos = list(range(len(slots))), {}
+        for i, o in enumerate([o for o in escolhidas if o.get("faixa") == mix[-1]["nome"]]):
+            j = min(livres, key=lambda k: abs(minutos(slots[k]) - alvo[i % len(alvo)]))
+            livres.remove(j)
+            pos[id(o)] = j
+        for o, j in zip([o for o in escolhidas if id(o) not in pos], livres):
+            pos[id(o)] = j
+        escolhidas.sort(key=lambda o: pos[id(o)])
+    for o, hora in zip(escolhidas, slots):
         o["hora"] = hora
         o["preco_base"] = numero(o["preco"])
         o["status"] = "ok"
         postados[o["id"]] = dia.isoformat()
-    print(f"  {g['nome']}: {len(escolhidas)} de {n} ({da_api} da API; {trocadas} trocadas por estarem fora do ar; {caras} puladas por estarem caras)")
+    resumo = (" — " + ", ".join(f"{k} {usadas.get(k, 0)}/{v}" for k, v in cotas.items())) if mix else ""
+    print(f"  {g['nome']}: {len(escolhidas)} de {n} ({da_api} da API; {cont['trocadas']} trocadas por estarem "
+          f"fora do ar; {cont['caras']} puladas por estarem caras){resumo}")
     return escolhidas
 
 
@@ -666,10 +747,17 @@ def acrescentar_novas(g: dict, registro: dict, estado: dict, dia, folga: int, qt
     ids = {o["id"] for o in do_dia}
     bloqueadas = lista_bloqueadas(config, g)
     novas = []
-    for o in ordenar(ofertas_da_shopee(g), estado["postados"], dia, folga, so_livres=True):
+    mix = g.get("mix")
+    lista = ofertas_da_shopee(g)
+    if mix:  # as novas do dia são sempre iscas (baratas e muito vendidas)
+        lista = sorted([o for o in lista if faixa_de(o, mix) is mix[0]],
+                       key=lambda o: o.get("vendidos") or 0, reverse=True)
+    for o in ordenar(lista, estado["postados"], dia, folga, so_livres=True):
         if len(novas) >= qtd:
             break
         if o["id"] not in ids and aceitavel(o, do_dia + novas, bloqueadas):
+            if mix:
+                o["faixa"] = mix[0]["nome"]
             novas.append(o)
     rodada = agora().strftime("%H:%M")
     for o, hora in zip(novas, horarios_extras(config, len(novas))):
@@ -837,6 +925,8 @@ def avisos_do_item(o: dict) -> list:
         saida.append(("novo", f"🆕 Oferta nova (entrou às {o['nova']})"))
     if "conferir" in sem_acento(o.get("observacao")):
         saida.append(("ruim", "⚠️ conferir o link antes de postar"))
+    if o.get("faixa"):
+        saida.append(("cinza", NOMES_FAIXA.get(o["faixa"], o["faixa"])))
     h = o.get("hist") or {}
     if h.get("selo"):
         saida.append(("bom", f"{h['selo']} (normal: {reais(h['normal'])})"))
