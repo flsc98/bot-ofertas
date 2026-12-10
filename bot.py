@@ -282,17 +282,23 @@ def ofertas_da_shopee(grupo: dict) -> list:
             if avaliacao < regras.get("avaliacao_minima", 0) or vendidos < regras.get("vendas_minimas", 0):
                 continue
             preco = numero(n.get("priceMin"))
+            hist = avaliar_preco(item, preco)
+            registrar_preco(item, preco)
             o = oferta(n.get("offerLink", ""), (n.get("productName") or "").strip(), f"{preco:.2f}",
                        preco_antigo_da_taxa(preco, n.get("priceDiscountRate")),
                        loja="Shopee", grupo=grupo["id"], origem="api", item_id=item)
-            if o["desconto"] < grupo.get("desconto_minimo", 0):
+            usar_historico(o, hist)
+            preco_bom = hist.get("nivel") in ("otimo", "bom")
+            if hist.get("nivel") == "caro" or (o["desconto"] < grupo.get("desconto_minimo", 0) and not preco_bom):
                 continue
             o.update({"id": f"shopee:{item}", "imagem": n.get("imageUrl", ""),
                       "avaliacao": avaliacao, "vendidos": vendidos})
             saida.append(o)
             aproveitados += 1
         print(f"  API '{palavra}': {len(nos)} encontrados, {aproveitados} aproveitados")
-    saida.sort(key=lambda o: (o["desconto"], o["vendidos"] or 0), reverse=True)
+    nota = {"otimo": 2, "bom": 1}
+    saida.sort(key=lambda o: (nota.get((o.get("hist") or {}).get("nivel"), 0), o["desconto"], o["vendidos"] or 0),
+               reverse=True)
     return saida
 
 
@@ -359,8 +365,11 @@ def preco_atual(o: dict, cache: dict):
     nos = [n for n in nos if str(n.get("itemId")) == item]
     if not nos:
         return "sumiu", None
-    return "ok", {"preco": numero(nos[0].get("priceMin")), "taxa": nos[0].get("priceDiscountRate"),
-                  "imagem": nos[0].get("imageUrl") or ""}
+    preco = numero(nos[0].get("priceMin"))
+    hist = avaliar_preco(item, preco)
+    registrar_preco(item, preco)
+    return "ok", {"preco": preco, "taxa": nos[0].get("priceDiscountRate"),
+                  "imagem": nos[0].get("imageUrl") or "", "hist": hist}
 
 
 def aplicar_preco(o: dict, info: dict) -> None:
@@ -374,6 +383,111 @@ def aplicar_preco(o: dict, info: dict) -> None:
     if not antigo and numero(o.get("preco_antigo")) > novo:
         antigo = o["preco_antigo"]
     definir_preco(o, f"{novo:.2f}", antigo)
+    usar_historico(o, info.get("hist"))
+
+
+# ---------------------------------------------------------------- histórico de preços
+# docs/historico/AAAA-MM.json = {"mes": "AAAA-MM", "itens": {"<itemId>": {"DD": centavos}}}
+# Um arquivo por mês; só o mês atual é regravado. Guarda 12 meses. Vale o menor preço do dia.
+
+HIST_DIR = ARQ_PAGINA.parent / "historico"
+HIST_MESES_GUARDAR = 12
+HIST_JANELA_DIAS = 90
+_HIST = {"meses": None, "mudou": set()}
+
+
+def _hist_meses() -> dict:
+    if _HIST["meses"] is None:
+        _HIST["meses"] = {}
+        if HIST_DIR.exists():
+            for arq in sorted(HIST_DIR.glob("*.json")):
+                try:
+                    _HIST["meses"][arq.stem] = json.loads(arq.read_text(encoding="utf-8")).get("itens", {})
+                except (OSError, json.JSONDecodeError):
+                    pass
+    return _HIST["meses"]
+
+
+def registrar_preco(item, preco) -> None:
+    item, preco = so_digitos(item), numero(preco)
+    if not item or preco <= 0:
+        return
+    hoje = agora().date()
+    mes, dd = hoje.strftime("%Y-%m"), hoje.strftime("%d")
+    centavos = int(round(preco * 100))
+    dias = _hist_meses().setdefault(mes, {}).setdefault(item, {})
+    if dd not in dias or centavos < dias[dd]:
+        dias[dd] = centavos
+        _HIST["mudou"].add(mes)
+
+
+def avaliar_preco(item, preco) -> dict:
+    """Compara o preço de agora com os últimos 90 dias (sem contar hoje).
+    nivel: otimo (menor preço do período) | bom (≥10% abaixo do normal) | normal | caro (≥5% acima)
+    falso=True: com 14+ dias de histórico o preço não está abaixo do normal → o "De R$" da loja não vale."""
+    item, preco = so_digitos(item), numero(preco)
+    if not item or preco <= 0:
+        return {}
+    hoje = agora().date()
+    inicio = hoje - datetime.timedelta(days=HIST_JANELA_DIAS)
+    serie = []
+    for mes, itens in _hist_meses().items():
+        for dd, centavos in (itens.get(item) or {}).items():
+            try:
+                d = datetime.date(int(mes[:4]), int(mes[5:7]), int(dd))
+            except ValueError:
+                continue
+            if inicio <= d < hoje:
+                serie.append((d, centavos / 100))
+    n = len(serie)
+    if n < 7:
+        return {"dias": n, "nivel": "", "selo": ""}
+    valores = sorted(v for _, v in serie)
+    meio = n // 2
+    mediana = valores[meio] if n % 2 else (valores[meio - 1] + valores[meio]) / 2
+    minimo = valores[0]
+    span = min(HIST_JANELA_DIAS, (hoje - min(d for d, _ in serie)).days)
+    nivel, selo = "normal", ""
+    if preco <= minimo + 0.01 and preco < mediana * 0.97:
+        nivel, selo = "otimo", f"🏆 Menor preço em {span} dias"
+    elif preco <= mediana * 0.90:
+        nivel, selo = "bom", f"📉 {round((1 - preco / mediana) * 100)}% abaixo do preço normal"
+    elif preco >= mediana * 1.05:
+        nivel = "caro"
+    return {"dias": n, "periodo": span, "minimo": round(minimo, 2), "normal": round(mediana, 2),
+            "nivel": nivel, "selo": selo, "falso": n >= 14 and nivel in ("normal", "caro")}
+
+
+def salvar_historico() -> None:
+    meses = _hist_meses()
+    HIST_DIR.mkdir(parents=True, exist_ok=True)
+    for mes in sorted(_HIST["mudou"]):
+        (HIST_DIR / f"{mes}.json").write_text(
+            json.dumps({"mes": mes, "itens": meses.get(mes, {})}, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8")
+    hoje = agora().date()
+    a, m = hoje.year, hoje.month - (HIST_MESES_GUARDAR - 1)
+    while m <= 0:
+        a, m = a - 1, m + 12
+    corte = f"{a:04d}-{m:02d}"
+    for arq in HIST_DIR.glob("*.json"):
+        if arq.stem < corte:
+            try:
+                arq.unlink()
+            except OSError:
+                pass
+    if _HIST["mudou"]:
+        total = sum(len(v) for v in meses.values())
+        print(f"Histórico de preços salvo ({', '.join(sorted(_HIST['mudou']))}; {total} registros produto/mês)")
+
+
+def usar_historico(o: dict, hist: dict) -> None:
+    """Guarda a avaliação na oferta e tira o "De R$" quando o histórico mostra que o desconto não é real."""
+    if not hist:
+        return
+    o["hist"] = hist
+    if hist.get("falso") and o.get("preco_antigo"):
+        definir_preco(o, o["preco"], "")
 
 
 # ---------------------------------------------------------------- seleção
@@ -483,13 +597,13 @@ def selecionar_grupo(g: dict, planilha: list, da_api_lista: list, estado: dict, 
         if aceitavel(o, escolhidas, bloqueadas):
             escolhidas.append(o)
     da_api = len(escolhidas)
-    trocadas = conferidas = 0
+    trocadas = conferidas = caras = 0
     for o in ordenar(planilha, postados, dia, folga):
         if len(escolhidas) >= n:
             break
         if not aceitavel(o, escolhidas, bloqueadas):
             continue
-        if api and conferidas < n * 2:  # confere o preço de hoje antes de escolher
+        if api and conferidas < n * 3:  # confere o preço de hoje antes de escolher
             conferidas += 1
             resultado, info = preco_atual(o, cache)
             if resultado == "sumiu":
@@ -497,6 +611,10 @@ def selecionar_grupo(g: dict, planilha: list, da_api_lista: list, estado: dict, 
                 print(f"  - fora do ar hoje, trocado: {o['titulo'][:60]}")
                 continue
             if resultado == "ok":
+                if (info.get("hist") or {}).get("nivel") == "caro":
+                    caras += 1
+                    print(f"  - acima do preço normal, pulado: {o['titulo'][:60]}")
+                    continue
                 aplicar_preco(o, info)
                 o["conferido"] = True
         escolhidas.append(o)
@@ -505,7 +623,7 @@ def selecionar_grupo(g: dict, planilha: list, da_api_lista: list, estado: dict, 
         o["preco_base"] = numero(o["preco"])
         o["status"] = "ok"
         postados[o["id"]] = dia.isoformat()
-    print(f"  {g['nome']}: {len(escolhidas)} de {n} ({da_api} da API; {trocadas} trocadas por estarem fora do ar)")
+    print(f"  {g['nome']}: {len(escolhidas)} de {n} ({da_api} da API; {trocadas} trocadas por estarem fora do ar; {caras} puladas por estarem caras)")
     return escolhidas
 
 
@@ -534,6 +652,8 @@ def conferir_dia(registro: dict, estado: dict) -> dict:
                     o["status"] = "ok"
                 if abs(novo - numero(o.get("preco"))) >= 0.01:
                     aplicar_preco(o, info)
+                else:
+                    usar_historico(o, info.get("hist"))
                 o["conferido"] = True
             cont[o["status"]] += 1
     return cont
@@ -648,6 +768,9 @@ def montar_mensagem(o: dict, grupo: dict, config: dict) -> str:
             linhas.append(f"💰 Por *{reais(o['preco'])}*")
     if o.get("desconto"):
         linhas.append(f"📉 {o['desconto']}% OFF")
+    selo = (o.get("hist") or {}).get("selo")
+    if selo:
+        linhas.append(selo)
     if o.get("destaque"):
         linhas.append(f"✨ {o['destaque']}")
     if indica_sim(o):
@@ -714,6 +837,13 @@ def avisos_do_item(o: dict) -> list:
         saida.append(("novo", f"🆕 Oferta nova (entrou às {o['nova']})"))
     if "conferir" in sem_acento(o.get("observacao")):
         saida.append(("ruim", "⚠️ conferir o link antes de postar"))
+    h = o.get("hist") or {}
+    if h.get("selo"):
+        saida.append(("bom", f"{h['selo']} (normal: {reais(h['normal'])})"))
+    elif h.get("nivel") == "caro":
+        saida.append(("cinza", f"💤 Acima do preço normal ({reais(h['normal'])})"))
+    elif h.get("nivel") == "normal":
+        saida.append(("cinza", f"📊 Preço normal (menor em {h['periodo']} dias: {reais(h['minimo'])})"))
     if not o.get("conferido") and o.get("origem") != "api":
         saida.append(("cinza", "preço não conferido na Shopee"))
     return saida
@@ -958,6 +1088,7 @@ def main() -> None:
     ARQ_PAGINA.parent.mkdir(exist_ok=True)
     ARQ_PAGINA.write_text(gerar_pagina(dia, secoes, avisos, config, registro), encoding="utf-8")
     salvar_estado(estado)
+    salvar_historico()
     for a in avisos:
         print("AVISO:", a)
     print(f"Página gerada em {ARQ_PAGINA}")
