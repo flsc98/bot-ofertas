@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Painel de ofertas</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#222222">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ofertas">
 <style>
   html, body { height: 100%; }
   body { font-family: system-ui, sans-serif; margin: 0; background: #f4f4f6; color: #222; display: flex; flex-direction: column; }
@@ -522,6 +528,19 @@ function abrirAba(nome) {
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => abrirAba(b.dataset.aba));
 abrirAba(location.hash.slice(1));
 
+// App (PWA): funciona instalado e recebe o "Compartilhar" do Android
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+(function receberCompartilhado() {
+  const q = new URLSearchParams(location.search);
+  const recebido = [q.get("title"), q.get("text"), q.get("url")].filter(Boolean).join("\n").trim();
+  if (!recebido) return;
+  history.replaceState(null, "", location.pathname + "#montar");
+  abrirAba("montar");
+  document.getElementById("m_limpar").click();
+  const caixa = document.getElementById("m_texto_ml");
+  caixa.value = recebido;
+  caixa.dispatchEvent(new Event("input"));
+})();
 document.getElementById("busca").oninput = mostrar;
 document.getElementById("grupo").onchange = mostrar;
 </script>
