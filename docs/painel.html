@@ -88,6 +88,10 @@
       <label>Cupom<input id="m_cupom" placeholder="Ex.: UNHA10"></label>
       <label>Grupo<select id="m_grupo"><option>Nail</option><option>Achados</option></select></label>
     </div>
+    <label>Modelo da mensagem<select id="m_formato">
+      <option value="cupons">Cupons do dia + link do produto</option>
+      <option value="completo">Completo (com % OFF e aviso)</option>
+    </select></label>
     <label class="check"><input id="m_indica" type="checkbox"> 💖 Esse usamos aqui no studio</label>
     <pre id="m_msg"></pre>
     <div class="botoes">
@@ -104,6 +108,7 @@ const PLANILHA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQZ19YbcBHt-8Y
 const EMOJI = { "Nail": "💅", "Achados": "🔥", "Beleza": "💄" };
 const FRASE_INDICA = { "Nail": "💖 *Esse usamos aqui no studio!*", "Beleza": "💖 *Eu uso e indico!*" };
 const GRUPOS_OCULTOS = ["Beleza"]; // nichos desativados: não aparecem no painel
+const LINK_CUPONS = "https://s.shopee.com.br/20xVye5LLg"; // cupons do dia (o mesmo link_cupons do config.json)
 const RODAPE = "_⚠️ Preço e estoque podem mudar a qualquer momento._";
 
 let produtos = [];
@@ -130,7 +135,19 @@ function numero(v) {
   return parseFloat(String(v).replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".")) || 0;
 }
 
+function mensagemCuponsELink(p) {
+  const partes = [`*${p.titulo}*`, ""];
+  const atual = numero(p.preco), antigo = numero(p.preco_antigo);
+  partes.push(antigo > atual && atual > 0 ? `💰 De ~R$ ${p.preco_antigo}~ por *R$ ${p.preco}*` : `💰 *R$ ${p.preco}*`);
+  if (p.cupom) partes.push(`🏷️ Cupom: *${p.cupom}*`);
+  if (p.indica) partes.push(FRASE_INDICA[p.grupo] || "💖 *Eu uso e indico!*");
+  partes.push("🛒 Link produto:", p.link, "", "🎟️ Resgate todos os cupons desta página:", LINK_CUPONS);
+  return partes.join("\n");
+}
+
 function montarMensagem(p) {
+  const ml = /meli\.la|mercadoli[vb]re|mercadolibre/i.test(p.link || "");
+  if (p.formato === "cupons" && !ml) return mensagemCuponsELink(p);
   const emoji = EMOJI[p.grupo] || "🛍️";
   const partes = [`${emoji} *${p.titulo}*`, ""];
   const atual = numero(p.preco), antigo = numero(p.preco_antigo);
@@ -286,7 +303,9 @@ quadro.onload = () => {
   } catch (e) {}
 };
 // Aba Montar
-const campos = ["link", "titulo", "preco", "preco_antigo", "cupom", "grupo", "indica"];
+const campos = ["link", "titulo", "preco", "preco_antigo", "cupom", "grupo", "indica", "formato"];
+try { const f = localStorage.getItem("formato_montar"); if (f) document.getElementById("m_formato").value = f; } catch (e) {}
+document.getElementById("m_formato").addEventListener("change", e => { try { localStorage.setItem("formato_montar", e.target.value); } catch (er) {} });
 function atualizarMontar() {
   const p = {};
   for (const c of campos) {
@@ -367,7 +386,9 @@ function lerTextoML() {
   const linhas = texto.replace(/https?:\/\/\S+/g, "\n").replace(/R\$\s*[\d.,]+/gi, "\n").split(/\n|\s[-–|]\s/)
     .map(l => l.replace(/^[^:]*(mercado ?livre|mercado ?libre|encontrei|achei|confira|olha|veja)[^:]*:\s*/i, ""))
     .map(l => l.replace(/^[\s:•*_~"'“”-]+|[\s:•*_~"'“”-]+$/g, "")).filter(l => l.length > 6 && !lixo.test(l));
-  let nome = linhas.sort((a, b) => b.length - a.length)[0] || "";
+  // formato do botão Compartilhar do app: "Olha o que eu encontrei! NOME no Mercado Livre. Entra aqui: link"
+  const doApp = texto.match(/encontrei!?\s*(.+?)\s+no mercado ?livre/i);
+  let nome = doApp ? doApp[1].trim() : (linhas.sort((a, b) => b.length - a.length)[0] || "");
   if (!nome) {  // tudo numa linha só: tira as frases prontas e fica com o resto
     nome = texto.replace(/https?:\/\/\S+/g, "").replace(/R\$\s*[\d.,]+/gi, "")
       .replace(/(olha|confira|veja|encontrei|achei)[^:]*:?/i, "").replace(/no mercado ?livre/i, "").replace(/\b(de|por)\b/gi, " ").replace(/\s+/g, " ").trim();
@@ -378,7 +399,8 @@ function lerTextoML() {
   document.getElementById("m_preco_antigo").value = antigo > preco ? formatoBR(antigo) : "";
   document.getElementById("m_grupo").value = "Achados";
   const falta = [!link && "link", !nome && "nome", !preco && "preço"].filter(Boolean);
-  info.textContent = falta.length ? "⚠️ Não achei no texto: " + falta.join(", ") + ". Complete abaixo."
+  info.textContent = falta.length ? "⚠️ Não achei no texto: " + falta.join(", ") + ". Complete abaixo" +
+    (link && !preco ? " (abra o link para ver o preço)." : ".")
                                   : "✅ Preenchido pelo texto do Mercado Livre. Confira nome e preço.";
   atualizarMontar();
 }
