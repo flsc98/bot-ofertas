@@ -391,7 +391,13 @@
   "shopee:23096601354": "2026-12-11",
   "shopee:58268649472": "2026-12-11",
   "shopee:23592798319": "2026-12-11",
-  "shopee:58213432141": "2026-12-11"
+  "shopee:58213432141": "2026-12-11",
+  "shopee:58218329261": "2026-12-11",
+  "shopee:55565840092": "2026-12-11",
+  "shopee:58260616598": "2026-12-11",
+  "shopee:21897748157": "2026-12-11",
+  "shopee:44162911290": "2026-12-11",
+  "shopee:10869646245": "2026-12-11"
  },
  "dias": {
   "2026-12-09": {
@@ -3796,7 +3802,8 @@
       "preco_base": 10.0,
       "status": "ok",
       "nova": "10:36",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 10.0
      },
      {
       "id": "shopee:44060398886",
@@ -3825,7 +3832,8 @@
       "preco_base": 75.74,
       "status": "ok",
       "nova": "10:36",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 75.74
      },
      {
       "id": "shopee:23096601354",
@@ -3854,6 +3862,94 @@
       "preco_base": 13.87,
       "status": "ok",
       "nova": "10:36",
+      "conferido": true,
+      "preco_agora": 13.87
+     },
+     {
+      "id": "shopee:58218329261",
+      "link": "https://s.shopee.com.br/60ToyjpPnb",
+      "titulo": "Top Coat // Primer // Base // Magic Remover Lirio/Bella Rosa Preparadores Alongamento Unha gel",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58218329261",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m9-mt8nnjh0h4apcd",
+      "avaliacao": 4.9,
+      "vendidos": 683,
+      "preco": "11.99",
+      "preco_antigo": "17.13",
+      "desconto": 30,
+      "hist": {
+       "dias": 2,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "14:55",
+      "preco_base": 11.99,
+      "status": "ok",
+      "nova": "14:33",
+      "conferido": true
+     },
+     {
+      "id": "shopee:55565840092",
+      "link": "https://s.shopee.com.br/6L6fNKX1IU",
+      "titulo": "Kit Manicure Premium Alicate de Cutícula + Palito + Espátula Mista Aço Inox com Silicone Rosa",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "55565840092",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258t-mrrpcw9a9r7k81",
+      "avaliacao": 4.6,
+      "vendidos": 445,
+      "preco": "23.90",
+      "preco_antigo": "33.66",
+      "desconto": 29,
+      "hist": {
+       "dias": 2,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "15:25",
+      "preco_base": 23.9,
+      "status": "ok",
+      "nova": "14:33",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58260616598",
+      "link": "https://s.shopee.com.br/8fUa9cO8Ye",
+      "titulo": "Kit Manicure Cutilagem Completo Itens Alicate Espatula Palito Inox Caneta Óleo Hidratante Cuticula",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58260616598",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-822zf-mo78js5hx5ok34",
+      "avaliacao": 4.7,
+      "vendidos": 1532,
+      "preco": "14.49",
+      "preco_antigo": "20.12",
+      "desconto": 28,
+      "hist": {
+       "dias": 2,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "15:55",
+      "preco_base": 14.49,
+      "status": "ok",
+      "nova": "14:33",
       "conferido": true
      }
     ],
@@ -4246,7 +4342,8 @@
       "preco_base": 19.99,
       "status": "ok",
       "nova": "10:39",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 19.99
      },
      {
       "id": "shopee:23592798319",
@@ -4276,7 +4373,8 @@
       "preco_base": 13.99,
       "status": "ok",
       "nova": "10:39",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 13.99
      },
      {
       "id": "shopee:58213432141",
@@ -4306,6 +4404,97 @@
       "preco_base": 17.99,
       "status": "ok",
       "nova": "10:39",
+      "conferido": true,
+      "preco_agora": 17.99
+     },
+     {
+      "id": "shopee:21897748157",
+      "link": "https://s.shopee.com.br/1qeG16QSYY",
+      "titulo": "Kit Tira Mofo e Limo Gatilho 500ml + Sachê 500ml Saif",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "21897748157",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825a6-mu2l61nciivc79",
+      "avaliacao": 4.8,
+      "vendidos": 13129,
+      "preco": "28.02",
+      "preco_antigo": "40.61",
+      "desconto": 31,
+      "hist": {
+       "dias": 2,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "14:55",
+      "preco_base": 28.02,
+      "status": "ok",
+      "nova": "14:35",
+      "conferido": true
+     },
+     {
+      "id": "shopee:44162911290",
+      "link": "https://s.shopee.com.br/50bHmxMjwR",
+      "titulo": "Areia 4Kg Biodegradável Kadi Grãos Finos para Gatos",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "44162911290",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdxl-mdet8ey488yyfe",
+      "avaliacao": 4.8,
+      "vendidos": 9611,
+      "preco": "29.88",
+      "preco_antigo": "50.64",
+      "desconto": 41,
+      "hist": {
+       "dias": 2,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "15:25",
+      "preco_base": 29.88,
+      "status": "ok",
+      "nova": "14:35",
+      "conferido": true
+     },
+     {
+      "id": "shopee:10869646245",
+      "link": "https://s.shopee.com.br/4Vf1C2OdxO",
+      "titulo": "Ração Úmida Sachê GranPlus Gourmet Gatos Adultos Atum 85g",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "10869646245",
+      "imagem": "https://cf.shopee.com.br/file/br-11134201-23010-es46z9kzafmv7d",
+      "avaliacao": 4.9,
+      "vendidos": 9491,
+      "preco": "2.75",
+      "preco_antigo": "4.30",
+      "desconto": 36,
+      "hist": {
+       "dias": 2,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "15:55",
+      "preco_base": 2.75,
+      "status": "ok",
+      "nova": "14:35",
       "conferido": true
      }
     ],
@@ -4661,7 +4850,7 @@
     ]
    },
    "feita_em": "01:28",
-   "conferido_em": "10:39"
+   "conferido_em": "14:35"
   }
  },
  "item_ids": {
