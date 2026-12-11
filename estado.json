@@ -397,7 +397,13 @@
   "shopee:58260616598": "2026-12-11",
   "shopee:21897748157": "2026-12-11",
   "shopee:44162911290": "2026-12-11",
-  "shopee:10869646245": "2026-12-11"
+  "shopee:10869646245": "2026-12-11",
+  "shopee:22598401117": "2026-12-11",
+  "shopee:45354367605": "2026-12-11",
+  "shopee:23096454094": "2026-12-11",
+  "shopee:58218712541": "2026-12-11",
+  "shopee:21798200941": "2026-12-11",
+  "shopee:22594750874": "2026-12-11"
  },
  "dias": {
   "2026-12-09": {
@@ -3471,9 +3477,9 @@
       "imagem": "https://cf.shopee.com.br/file/sg-11134201-7ra35-m4grdi5o0i6z7e",
       "avaliacao": 4.9,
       "vendidos": 2935,
-      "preco": "15.32",
-      "preco_antigo": "27.85",
-      "desconto": 45,
+      "preco": "19.90",
+      "preco_antigo": "26.89",
+      "desconto": 26,
       "hist": {
        "dias": 2,
        "nivel": "",
@@ -3481,8 +3487,8 @@
       },
       "hora": "09:15",
       "preco_base": 15.32,
-      "status": "ok",
-      "preco_agora": 15.32,
+      "status": "subiu",
+      "preco_agora": 19.9,
       "conferido": true
      },
      {
@@ -3847,7 +3853,7 @@
       "destaque": "",
       "indica": "",
       "item_id": "23096601354",
-      "imagem": "https://cf.shopee.com.br/file/br-11134207-7qukw-lkh3mfl3y0xd00",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825av-mwlxvssi8rny59",
       "avaliacao": 4.9,
       "vendidos": 1079,
       "preco": "13.87",
@@ -3892,7 +3898,8 @@
       "preco_base": 11.99,
       "status": "ok",
       "nova": "14:33",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 11.99
      },
      {
       "id": "shopee:55565840092",
@@ -3921,7 +3928,8 @@
       "preco_base": 23.9,
       "status": "ok",
       "nova": "14:33",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 23.9
      },
      {
       "id": "shopee:58260616598",
@@ -3950,6 +3958,94 @@
       "preco_base": 14.49,
       "status": "ok",
       "nova": "14:33",
+      "conferido": true,
+      "preco_agora": 14.49
+     },
+     {
+      "id": "shopee:22598401117",
+      "link": "https://s.shopee.com.br/6L6fzQKR5z",
+      "titulo": "Kit 3 cutelaria profissional Alicate+espatula+Palito de inox. Unha, esmalte, gel, cetim, skin care. Use esmalte de unha",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22598401117",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8257t-mwknnpn11wjs15",
+      "avaliacao": 4.8,
+      "vendidos": 6133,
+      "preco": "21.90",
+      "preco_antigo": "30.00",
+      "desconto": 27,
+      "hist": {
+       "dias": 2,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "19:35",
+      "preco_base": 21.9,
+      "status": "ok",
+      "nova": "19:15",
+      "conferido": true
+     },
+     {
+      "id": "shopee:45354367605",
+      "link": "https://s.shopee.com.br/7AfmMquVrV",
+      "titulo": "Kit 10 ou 5 Esmaltes em Gel - XD - ANVISA - Secagem Led UV - Perfeita Cobertura",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "45354367605",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjfnsmcw86pt8a",
+      "avaliacao": 4.8,
+      "vendidos": 704,
+      "preco": "28.99",
+      "preco_antigo": "39.71",
+      "desconto": 27,
+      "hist": {
+       "dias": 2,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "20:05",
+      "preco_base": 28.99,
+      "status": "ok",
+      "nova": "19:15",
+      "conferido": true
+     },
+     {
+      "id": "shopee:23096454094",
+      "link": "https://s.shopee.com.br/9KkGwqYJiZ",
+      "titulo": "Kit 100 Unhas Tips Bailarina Alongamento Gel Acrigel Fibra De Vidro Plástico ABS Branca/transparente",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23096454094",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7qveo-ljx4o2h32yo5bc",
+      "avaliacao": 4.9,
+      "vendidos": 574,
+      "preco": "10.99",
+      "preco_antigo": "15.05",
+      "desconto": 27,
+      "hist": {
+       "dias": 2,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "20:35",
+      "preco_base": 10.99,
+      "status": "ok",
+      "nova": "19:15",
       "conferido": true
      }
     ],
@@ -4422,9 +4518,9 @@
       "imagem": "https://cf.shopee.com.br/file/sg-11134201-825a6-mu2l61nciivc79",
       "avaliacao": 4.8,
       "vendidos": 13129,
-      "preco": "28.02",
-      "preco_antigo": "40.61",
-      "desconto": 31,
+      "preco": "40.65",
+      "preco_antigo": "",
+      "desconto": 0,
       "hist": {
        "dias": 2,
        "nivel": "",
@@ -4433,9 +4529,10 @@
       "faixa": "isca",
       "hora": "14:55",
       "preco_base": 28.02,
-      "status": "ok",
+      "status": "subiu",
       "nova": "14:35",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 40.65
      },
      {
       "id": "shopee:44162911290",
@@ -4452,9 +4549,9 @@
       "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdxl-mdet8ey488yyfe",
       "avaliacao": 4.8,
       "vendidos": 9611,
-      "preco": "29.88",
-      "preco_antigo": "50.64",
-      "desconto": 41,
+      "preco": "30.88",
+      "preco_antigo": "50.62",
+      "desconto": 39,
       "hist": {
        "dias": 2,
        "nivel": "",
@@ -4463,9 +4560,10 @@
       "faixa": "isca",
       "hora": "15:25",
       "preco_base": 29.88,
-      "status": "ok",
+      "status": "subiu",
       "nova": "14:35",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 30.88
      },
      {
       "id": "shopee:10869646245",
@@ -4495,6 +4593,97 @@
       "preco_base": 2.75,
       "status": "ok",
       "nova": "14:35",
+      "conferido": true,
+      "preco_agora": 2.75
+     },
+     {
+      "id": "shopee:58218712541",
+      "link": "https://s.shopee.com.br/8po0LxzoLx",
+      "titulo": "Calisul Percarbonato de Sodio 100% Puro Remove Manchas Difíceis",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58218712541",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820ls-mtfbzvz6xwch2b",
+      "avaliacao": 4.9,
+      "vendidos": 8514,
+      "preco": "13.49",
+      "preco_antigo": "26.45",
+      "desconto": 49,
+      "hist": {
+       "dias": 2,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "19:40",
+      "preco_base": 13.49,
+      "status": "ok",
+      "nova": "19:18",
+      "conferido": true
+     },
+     {
+      "id": "shopee:21798200941",
+      "link": "https://s.shopee.com.br/9KkGwtXWC7",
+      "titulo": "Fone P47 Headphone Sem Fio Estéreo Redução de Ruídos Bluetooth 5.0 Universal",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "21798200941",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rav0-mairf8w1nd37d7",
+      "avaliacao": 4.8,
+      "vendidos": 7675,
+      "preco": "18.68",
+      "preco_antigo": "34.59",
+      "desconto": 46,
+      "hist": {
+       "dias": 2,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "20:10",
+      "preco_base": 18.68,
+      "status": "ok",
+      "nova": "19:18",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22594750874",
+      "link": "https://s.shopee.com.br/7VIdNZFzj2",
+      "titulo": "1/2/3 Pçs Caneta De Moagem De Quartzo Portátil Tesoura De Cutícula Unhas Removedor De Pele Morta Vara Arquivos De Unhas",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22594750874",
+      "imagem": "https://cf.shopee.com.br/file/br-11134201-820mb-mqxms48y7dvq72",
+      "avaliacao": 4.7,
+      "vendidos": 7650,
+      "preco": "7.99",
+      "preco_antigo": "14.53",
+      "desconto": 45,
+      "hist": {
+       "dias": 2,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "20:40",
+      "preco_base": 7.99,
+      "status": "ok",
+      "nova": "19:18",
       "conferido": true
      }
     ],
@@ -4850,7 +5039,7 @@
     ]
    },
    "feita_em": "01:28",
-   "conferido_em": "14:35"
+   "conferido_em": "19:18"
   }
  },
  "item_ids": {
