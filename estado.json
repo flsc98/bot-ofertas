@@ -73,7 +73,7 @@
   "https://s.shopee.com.br/9pgNnfrEQU": "2026-12-12",
   "https://s.shopee.com.br/2LaMrtJmdr": "2026-12-12",
   "shopee:22196227745": "2026-12-06",
-  "shopee:58210582739": "2026-12-06",
+  "shopee:58210582739": "2026-12-12",
   "shopee:58212070152": "2026-12-06",
   "shopee:22697918673": "2026-12-06",
   "shopee:23892316088": "2026-12-06",
@@ -455,7 +455,12 @@
   "shopee:16580667688": "2026-12-12",
   "shopee:22394338313": "2026-12-12",
   "shopee:58257588955": "2026-12-12",
-  "shopee:58268303881": "2026-12-12"
+  "shopee:58268303881": "2026-12-12",
+  "shopee:58211617372": "2026-12-12",
+  "shopee:58209172615": "2026-12-12",
+  "shopee:18098210626": "2026-12-12",
+  "shopee:58218789769": "2026-12-12",
+  "shopee:22295189209": "2026-12-12"
  },
  "dias": {
   "2026-12-10": {
@@ -4368,8 +4373,8 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m1rtgdbuiocxff",
       "avaliacao": 4.9,
       "vendidos": 787,
-      "preco": "36.82",
-      "preco_antigo": "76.71",
+      "preco": "37.00",
+      "preco_antigo": "77.08",
       "desconto": 52,
       "hist": {
        "dias": 0,
@@ -4380,7 +4385,8 @@
       "preco_base": 36.82,
       "status": "ok",
       "nova": "14:12",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 37.0
      },
      {
       "id": "shopee:11816923402",
@@ -4409,7 +4415,8 @@
       "preco_base": 19.99,
       "status": "ok",
       "nova": "14:12",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 19.99
      },
      {
       "id": "shopee:16580667688",
@@ -4438,6 +4445,94 @@
       "preco_base": 25.96,
       "status": "ok",
       "nova": "14:12",
+      "conferido": true,
+      "preco_agora": 25.96
+     },
+     {
+      "id": "shopee:58211617372",
+      "link": "https://s.shopee.com.br/40ilD1s0VV",
+      "titulo": "Cola Pincel Para Unha Postiças, Tips, Gel, Fibra E Porcelana 10g",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58211617372",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lp-mot23pd0acxv30",
+      "avaliacao": 4.8,
+      "vendidos": 171,
+      "preco": "10.99",
+      "preco_antigo": "13.91",
+      "desconto": 21,
+      "hist": {
+       "dias": 3,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "19:45",
+      "preco_base": 10.99,
+      "status": "ok",
+      "nova": "19:21",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58209172615",
+      "link": "https://s.shopee.com.br/8fUa9bonok",
+      "titulo": "Esmalte em Gel Bella Rosa 12ml – Renda +  Realista - Nude | Acabamento Profissional",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58209172615",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-81zvn-mn7v30cm2gw159",
+      "avaliacao": 4.9,
+      "vendidos": 1818,
+      "preco": "24.00",
+      "preco_antigo": "30.00",
+      "desconto": 20,
+      "hist": {
+       "dias": 3,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "20:15",
+      "preco_base": 24.0,
+      "status": "ok",
+      "nova": "19:21",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58210582739",
+      "link": "https://s.shopee.com.br/8VB9xKxZ7t",
+      "titulo": "Gel de Modelagem para Unhas15ml/30ml, Hard Builder Gel, Gel de Extensão Rápida de Unhas 7 Cores",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58210582739",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lt-mv2twcuyhse806",
+      "avaliacao": 4.8,
+      "vendidos": 133,
+      "preco": "14.99",
+      "preco_antigo": "57.65",
+      "desconto": 74,
+      "hist": {
+       "dias": 3,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "20:45",
+      "preco_base": 14.99,
+      "status": "ok",
+      "nova": "19:21",
       "conferido": true
      }
     ],
@@ -5163,7 +5258,8 @@
       "preco_base": 12.99,
       "status": "ok",
       "nova": "14:14",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 12.99
      },
      {
       "id": "shopee:58257588955",
@@ -5193,7 +5289,8 @@
       "preco_base": 22.99,
       "status": "ok",
       "nova": "14:14",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 22.99
      },
      {
       "id": "shopee:58268303881",
@@ -5223,6 +5320,97 @@
       "preco_base": 19.98,
       "status": "ok",
       "nova": "14:14",
+      "conferido": true,
+      "preco_agora": 19.98
+     },
+     {
+      "id": "shopee:18098210626",
+      "link": "https://s.shopee.com.br/60ToynIvuj",
+      "titulo": "Shampoo Clorexidina ou Shampoo Antiparasitário 500mL ou Sabonete World para Cães e Gatos",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "18098210626",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8257v-msyqkx7dbmkof9",
+      "avaliacao": 4.9,
+      "vendidos": 7103,
+      "preco": "8.87",
+      "preco_antigo": "17.06",
+      "desconto": 48,
+      "hist": {
+       "dias": 3,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "19:45",
+      "preco_base": 8.87,
+      "status": "ok",
+      "nova": "19:24",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58218789769",
+      "link": "https://s.shopee.com.br/8AYJYmx9Lq",
+      "titulo": "Kit Com 10 potes 800ml Tampa Com Trava Marmita Fitness Lavavel Freezer Microondas Durável BPAFree",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58218789769",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lh-mtgocqbezvggb5",
+      "avaliacao": 4.9,
+      "vendidos": 6936,
+      "preco": "29.90",
+      "preco_antigo": "59.80",
+      "desconto": 50,
+      "hist": {
+       "dias": 2,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "20:15",
+      "preco_base": 29.9,
+      "status": "ok",
+      "nova": "19:24",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22295189209",
+      "link": "https://s.shopee.com.br/70MMAe1aiT",
+      "titulo": "Short Fitness Canelado Feminino Sem Costura Zero Trasnparência Academia Premium",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22295189209",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m0-mrtiq43gmuit3e",
+      "avaliacao": 4.6,
+      "vendidos": 6877,
+      "preco": "19.99",
+      "preco_antigo": "49.97",
+      "desconto": 60,
+      "hist": {
+       "dias": 3,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "20:45",
+      "preco_base": 19.99,
+      "status": "ok",
+      "nova": "19:24",
       "conferido": true
      }
     ],
@@ -5810,7 +5998,7 @@
     ]
    },
    "feita_em": "01:25",
-   "conferido_em": "14:14"
+   "conferido_em": "19:24"
   }
  },
  "item_ids": {
