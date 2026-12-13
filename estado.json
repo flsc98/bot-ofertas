@@ -110,7 +110,7 @@
   "https://s.shopee.com.br/AKceOapKPf": "2026-12-12",
   "shopee:12488672486": "2026-12-13",
   "shopee:23694318183": "2026-12-06",
-  "shopee:18899201968": "2026-12-06",
+  "shopee:18899201968": "2026-12-13",
   "shopee:20197726295": "2026-12-06",
   "shopee:42677996441": "2026-12-06",
   "shopee:23097538559": "2026-12-06",
@@ -118,7 +118,7 @@
   "shopee:58264038982": "2026-12-06",
   "shopee:23993571784": "2026-12-06",
   "shopee:58257129795": "2026-12-13",
-  "shopee:22492696579": "2026-12-06",
+  "shopee:22492696579": "2026-12-13",
   "shopee:21099495296": "2026-12-06",
   "shopee:58206420202": "2026-12-06",
   "shopee:9212570285": "2026-12-06",
@@ -487,7 +487,11 @@
   "shopee:58207714861": "2026-12-13",
   "shopee:58202180351": "2026-12-13",
   "shopee:23798855636": "2026-12-13",
-  "shopee:23995790130": "2026-12-13"
+  "shopee:23995790130": "2026-12-13",
+  "shopee:23702601424": "2026-12-13",
+  "shopee:58257985989": "2026-12-13",
+  "shopee:21399069053": "2026-12-13",
+  "shopee:58212982407": "2026-12-13"
  },
  "dias": {
   "2026-12-11": {
@@ -4842,9 +4846,9 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134201-820mg-mr6tc3o6ou1376",
       "avaliacao": 5.0,
       "vendidos": 279,
-      "preco": "65.99",
-      "preco_antigo": "",
-      "desconto": 0,
+      "preco": "44.99",
+      "preco_antigo": "66.16",
+      "desconto": 32,
       "hist": {
        "dias": 4,
        "nivel": "",
@@ -4855,7 +4859,7 @@
       "status": "subiu",
       "nova": "10:19",
       "conferido": true,
-      "preco_agora": 65.99
+      "preco_agora": 44.99
      },
      {
       "id": "shopee:12488672486",
@@ -4884,7 +4888,8 @@
       "preco_base": 12.4,
       "status": "ok",
       "nova": "14:11",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 12.4
      },
      {
       "id": "shopee:22310437916",
@@ -4913,7 +4918,8 @@
       "preco_base": 15.95,
       "status": "ok",
       "nova": "14:11",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 15.95
      },
      {
       "id": "shopee:58257129795",
@@ -4942,6 +4948,94 @@
       "preco_base": 22.99,
       "status": "ok",
       "nova": "14:11",
+      "conferido": true,
+      "preco_agora": 22.99
+     },
+     {
+      "id": "shopee:23702601424",
+      "link": "https://s.shopee.com.br/3VmYmw5PBz",
+      "titulo": "Gel Sachê Vòlia Refil 14g Classic Control Hybrid Alongamento Extensão De Unha Molde F1 Fibra Tips",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23702601424",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258r-msygm514740016",
+      "avaliacao": 4.8,
+      "vendidos": 110,
+      "preco": "39.90",
+      "preco_antigo": "70.00",
+      "desconto": 43,
+      "hist": {
+       "dias": 0,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "19:35",
+      "preco_base": 39.9,
+      "status": "ok",
+      "nova": "19:15",
+      "conferido": true
+     },
+     {
+      "id": "shopee:18899201968",
+      "link": "https://s.shopee.com.br/8KroXq4CSo",
+      "titulo": "50, 40, 30, 20,10  Lixa Bloco Polidora Para Unhas Gel Porcelana Polimento de Unha Lixas",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "18899201968",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-ls983en7k18b80",
+      "avaliacao": 4.9,
+      "vendidos": 1495,
+      "preco": "14.99",
+      "preco_antigo": "44.09",
+      "desconto": 66,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "20:05",
+      "preco_base": 14.99,
+      "status": "ok",
+      "nova": "19:15",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22492696579",
+      "link": "https://s.shopee.com.br/3B9iOKkGw9",
+      "titulo": "Kit Polygel Cabine Mini G 48W LED UV Unhas Poligel Lixadeira Elétrica Caneta 20.000RPM Manicure Profissional Completo",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22492696579",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lp-mty6a0m0hg5c10",
+      "avaliacao": 4.7,
+      "vendidos": 1608,
+      "preco": "69.90",
+      "preco_antigo": "199.71",
+      "desconto": 65,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "20:35",
+      "preco_base": 69.9,
+      "status": "ok",
+      "nova": "19:15",
       "conferido": true
      }
     ],
@@ -5321,9 +5415,9 @@
       "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdxt-mcgup18fzck45f",
       "avaliacao": 4.7,
       "vendidos": 6559,
-      "preco": "14.87",
+      "preco": "29.00",
       "preco_antigo": "29.16",
-      "desconto": 49,
+      "desconto": 1,
       "hist": {
        "dias": 4,
        "nivel": "",
@@ -5332,10 +5426,10 @@
       "faixa": "isca",
       "hora": "10:45",
       "preco_base": 14.87,
-      "status": "ok",
+      "status": "subiu",
       "nova": "10:22",
       "conferido": true,
-      "preco_agora": 14.87
+      "preco_agora": 29.0
      },
      {
       "id": "shopee:23899017576",
@@ -5427,7 +5521,8 @@
       "preco_base": 20.99,
       "status": "ok",
       "nova": "14:14",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 20.99
      },
      {
       "id": "shopee:23798855636",
@@ -5457,7 +5552,8 @@
       "preco_base": 20.99,
       "status": "ok",
       "nova": "14:14",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 20.99
      },
      {
       "id": "shopee:23995790130",
@@ -5487,6 +5583,97 @@
       "preco_base": 15.99,
       "status": "ok",
       "nova": "14:14",
+      "conferido": true,
+      "preco_agora": 15.99
+     },
+     {
+      "id": "shopee:58257985989",
+      "link": "https://s.shopee.com.br/6AnJxugRla",
+      "titulo": "Suporte De Ventosa De Silicone Com Para Telefone Almofada De Sucção De Borracha",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58257985989",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820le-mmsy4pylg3r8ee",
+      "avaliacao": 4.8,
+      "vendidos": 6239,
+      "preco": "5.99",
+      "preco_antigo": "7.99",
+      "desconto": 25,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "19:40",
+      "preco_base": 5.99,
+      "status": "ok",
+      "nova": "19:17",
+      "conferido": true
+     },
+     {
+      "id": "shopee:21399069053",
+      "link": "https://s.shopee.com.br/9AQvXQqc3N",
+      "titulo": "Caneta Paint Original Reparadora Pintura Automotiva Permanente Não Sai Na Água Tira Riscos Carro Moto Retoque de Placa Tênis Pneus para Ferro Metal Madeira Plástico Gesso Vidro Couro Tecido Cores Preto Branco Prata (Cinza) Dourado Azul Vermelha",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "21399069053",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lsirz2r48wfv6e",
+      "avaliacao": 4.7,
+      "vendidos": 6174,
+      "preco": "18.72",
+      "preco_antigo": "41.60",
+      "desconto": 55,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "20:10",
+      "preco_base": 18.72,
+      "status": "ok",
+      "nova": "19:17",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58212982407",
+      "link": "https://s.shopee.com.br/4fyWB84Z6U",
+      "titulo": "Renova Granito Mármore Realça Cor Imediato Rock Star Revitalizador",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58212982407",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-824g0-mpsaf9c4hjb4c5",
+      "avaliacao": 4.8,
+      "vendidos": 6108,
+      "preco": "23.90",
+      "preco_antigo": "39.83",
+      "desconto": 40,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "20:40",
+      "preco_base": 23.9,
+      "status": "ok",
+      "nova": "19:17",
       "conferido": true
      }
     ],
@@ -5842,7 +6029,7 @@
     ]
    },
    "feita_em": "01:38",
-   "conferido_em": "14:14"
+   "conferido_em": "19:17"
   }
  },
  "item_ids": {
