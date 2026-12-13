@@ -79,7 +79,7 @@
   "shopee:23892316088": "2026-12-13",
   "shopee:55162796469": "2026-12-13",
   "shopee:58214840147": "2026-12-13",
-  "shopee:22310437916": "2026-12-06",
+  "shopee:22310437916": "2026-12-13",
   "https://s.shopee.com.br/5VXOg6nTvp": "2026-12-06",
   "https://s.shopee.com.br/5fqosPmqas": "2026-12-06",
   "https://s.shopee.com.br/5qAF4imDFv": "2026-12-06",
@@ -108,7 +108,7 @@
   "https://s.shopee.com.br/9zznzyqb5Z": "2026-12-12",
   "https://s.shopee.com.br/AUw4atoh4g": "2026-12-12",
   "https://s.shopee.com.br/AKceOapKPf": "2026-12-12",
-  "shopee:12488672486": "2026-12-06",
+  "shopee:12488672486": "2026-12-13",
   "shopee:23694318183": "2026-12-06",
   "shopee:18899201968": "2026-12-06",
   "shopee:20197726295": "2026-12-06",
@@ -117,7 +117,7 @@
   "shopee:19698719773": "2026-12-06",
   "shopee:58264038982": "2026-12-06",
   "shopee:23993571784": "2026-12-06",
-  "shopee:58257129795": "2026-12-06",
+  "shopee:58257129795": "2026-12-13",
   "shopee:22492696579": "2026-12-06",
   "shopee:21099495296": "2026-12-06",
   "shopee:58206420202": "2026-12-06",
@@ -484,7 +484,10 @@
   "https://s.shopee.com.br/50b86EgnPQ": "2026-12-13",
   "shopee:22298759200": "2026-12-13",
   "shopee:23899017576": "2026-12-13",
-  "shopee:58207714861": "2026-12-13"
+  "shopee:58207714861": "2026-12-13",
+  "shopee:58202180351": "2026-12-13",
+  "shopee:23798855636": "2026-12-13",
+  "shopee:23995790130": "2026-12-13"
  },
  "dias": {
   "2026-12-11": {
@@ -4791,7 +4794,8 @@
       "preco_base": 14.31,
       "status": "ok",
       "nova": "10:19",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 14.31
      },
      {
       "id": "shopee:55162796469",
@@ -4820,7 +4824,8 @@
       "preco_base": 5.79,
       "status": "ok",
       "nova": "10:19",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 5.79
      },
      {
       "id": "shopee:58214840147",
@@ -4837,9 +4842,9 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134201-820mg-mr6tc3o6ou1376",
       "avaliacao": 5.0,
       "vendidos": 279,
-      "preco": "9.99",
-      "preco_antigo": "33.30",
-      "desconto": 70,
+      "preco": "65.99",
+      "preco_antigo": "",
+      "desconto": 0,
       "hist": {
        "dias": 4,
        "nivel": "",
@@ -4847,8 +4852,96 @@
       },
       "hora": "11:40",
       "preco_base": 9.99,
-      "status": "ok",
+      "status": "subiu",
       "nova": "10:19",
+      "conferido": true,
+      "preco_agora": 65.99
+     },
+     {
+      "id": "shopee:12488672486",
+      "link": "https://s.shopee.com.br/9V3lvx5JHq",
+      "titulo": "Cabine Forninho Sun Mini Estufa De Unha Gel Acrigel Unhas 6w Led Uv Portátil Oferta",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "12488672486",
+      "imagem": "https://cf.shopee.com.br/file/f01fc148ed0c415c65ec30b420886e78",
+      "avaliacao": 4.8,
+      "vendidos": 515,
+      "preco": "12.40",
+      "preco_antigo": "40.00",
+      "desconto": 69,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "14:35",
+      "preco_base": 12.4,
+      "status": "ok",
+      "nova": "14:11",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22310437916",
+      "link": "https://s.shopee.com.br/1qeKntSweB",
+      "titulo": "Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil  Lixa Elimina Calo Portátil Usb Pilha",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22310437916",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lyykh3jwy4k58d",
+      "avaliacao": 4.7,
+      "vendidos": 5539,
+      "preco": "15.95",
+      "preco_antigo": "49.84",
+      "desconto": 68,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "15:05",
+      "preco_base": 15.95,
+      "status": "ok",
+      "nova": "14:11",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58257129795",
+      "link": "https://s.shopee.com.br/8fUewQ8Tyl",
+      "titulo": "Mini cabine lanterna clip de mesa led uv secagem gel Para Unhas",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58257129795",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-82621-mlyy0gn5h0y769",
+      "avaliacao": 4.8,
+      "vendidos": 391,
+      "preco": "22.99",
+      "preco_antigo": "69.67",
+      "desconto": 67,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "15:35",
+      "preco_base": 22.99,
+      "status": "ok",
+      "nova": "14:11",
       "conferido": true
      }
     ],
@@ -5241,7 +5334,8 @@
       "preco_base": 14.87,
       "status": "ok",
       "nova": "10:22",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 14.87
      },
      {
       "id": "shopee:23899017576",
@@ -5271,7 +5365,8 @@
       "preco_base": 28.98,
       "status": "ok",
       "nova": "10:22",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 28.98
      },
      {
       "id": "shopee:58207714861",
@@ -5301,6 +5396,97 @@
       "preco_base": 12.4,
       "status": "ok",
       "nova": "10:22",
+      "conferido": true,
+      "preco_agora": 12.4
+     },
+     {
+      "id": "shopee:58202180351",
+      "link": "https://s.shopee.com.br/1W1UPLszsF",
+      "titulo": "Smart Air Tag Rastreador Bluetooth para iPhone | Localizador App iOS Objetos Perdidos/Pet",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58202180351",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-81zwk-mietxjfuct1c53",
+      "avaliacao": 4.8,
+      "vendidos": 6410,
+      "preco": "20.99",
+      "preco_antigo": "29.99",
+      "desconto": 30,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "14:35",
+      "preco_base": 20.99,
+      "status": "ok",
+      "nova": "14:14",
+      "conferido": true
+     },
+     {
+      "id": "shopee:23798855636",
+      "link": "https://s.shopee.com.br/40ipNv6ldZ",
+      "titulo": "Fone de Ouvido TWS Sem Fio Intra-Auricular Bluetooth 5.0 Bateria Longa Estéreo HD",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23798855636",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-82626-mj6phdnol9moe1",
+      "avaliacao": 4.8,
+      "vendidos": 6381,
+      "preco": "20.99",
+      "preco_antigo": "41.98",
+      "desconto": 50,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "15:05",
+      "preco_base": 20.99,
+      "status": "ok",
+      "nova": "14:14",
+      "conferido": true
+     },
+     {
+      "id": "shopee:23995790130",
+      "link": "https://s.shopee.com.br/3g5yzLbxP1",
+      "titulo": "2/5/10 Pcs Capa Celular Bolsa Case A Prova D'água Transparente Cor Universal Praia Piscina Viajar Promoção",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23995790130",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-82598-mtbzagotnri807",
+      "avaliacao": 4.9,
+      "vendidos": 6374,
+      "preco": "15.99",
+      "preco_antigo": "27.57",
+      "desconto": 42,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "15:35",
+      "preco_base": 15.99,
+      "status": "ok",
+      "nova": "14:14",
       "conferido": true
      }
     ],
@@ -5656,7 +5842,7 @@
     ]
    },
    "feita_em": "01:38",
-   "conferido_em": "10:22"
+   "conferido_em": "14:14"
   }
  },
  "item_ids": {
