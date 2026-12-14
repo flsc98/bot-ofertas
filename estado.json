@@ -164,15 +164,15 @@
   "https://s.shopee.com.br/6L6VdF4YX1": "2026-12-12",
   "shopee:22099284711": "2026-12-14",
   "shopee:13959278641": "2026-12-07",
-  "shopee:22596650060": "2026-12-07",
+  "shopee:22596650060": "2026-12-14",
   "shopee:18199529292": "2026-12-07",
   "shopee:58270107598": "2026-12-07",
   "shopee:22693960720": "2026-12-07",
   "shopee:22895058213": "2026-12-07",
   "shopee:29268871731": "2026-12-07",
   "shopee:58211424394": "2026-12-07",
-  "shopee:5784645954": "2026-12-07",
-  "shopee:58212670697": "2026-12-07",
+  "shopee:5784645954": "2026-12-14",
+  "shopee:58212670697": "2026-12-14",
   "shopee:48811989669": "2026-12-07",
   "shopee:19798129665": "2026-12-07",
   "shopee:19597455368": "2026-12-07",
@@ -511,7 +511,10 @@
   "https://s.shopee.com.br/7VIT4pXHLC": "2026-12-14",
   "shopee:23397600706": "2026-12-14",
   "shopee:19999844971": "2026-12-14",
-  "shopee:56566083337": "2026-12-14"
+  "shopee:56566083337": "2026-12-14",
+  "shopee:18298157728": "2026-12-14",
+  "shopee:23193620740": "2026-12-14",
+  "shopee:20098032388": "2026-12-14"
  },
  "dias": {
   "2026-12-12": {
@@ -4487,9 +4490,9 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztc-mkcu68fxgd8i8e",
       "avaliacao": 4.6,
       "vendidos": 3934,
-      "preco": "21.90",
-      "preco_antigo": "64.41",
-      "desconto": 66,
+      "preco": "24.90",
+      "preco_antigo": "65.53",
+      "desconto": 62,
       "hist": {
        "dias": 5,
        "nivel": "",
@@ -4497,8 +4500,8 @@
       },
       "hora": "09:15",
       "preco_base": 21.9,
-      "status": "ok",
-      "preco_agora": 21.9,
+      "status": "subiu",
+      "preco_agora": 24.9,
       "conferido": true
      },
      {
@@ -4516,9 +4519,9 @@
       "imagem": "https://cf.shopee.com.br/file/sg-11134201-81zvw-miqtpfla2woz58",
       "avaliacao": 4.8,
       "vendidos": 1144,
-      "preco": "13.90",
-      "preco_antigo": "39.71",
-      "desconto": 65,
+      "preco": "14.90",
+      "preco_antigo": "40.27",
+      "desconto": 63,
       "hist": {
        "dias": 5,
        "nivel": "",
@@ -4526,8 +4529,8 @@
       },
       "hora": "10:35",
       "preco_base": 13.9,
-      "status": "ok",
-      "preco_agora": 13.9,
+      "status": "subiu",
+      "preco_agora": 14.9,
       "conferido": true
      },
      {
@@ -4818,7 +4821,8 @@
       "preco_base": 39.99,
       "status": "ok",
       "nova": "10:57",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 39.99
      },
      {
       "id": "shopee:58202378786",
@@ -4847,7 +4851,8 @@
       "preco_base": 13.99,
       "status": "ok",
       "nova": "10:57",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 13.99
      },
      {
       "id": "shopee:22099284711",
@@ -4864,8 +4869,8 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820lk-mqhwslc97itf0f",
       "avaliacao": 4.9,
       "vendidos": 555,
-      "preco": "17.81",
-      "preco_antigo": "49.47",
+      "preco": "17.99",
+      "preco_antigo": "49.97",
       "desconto": 64,
       "hist": {
        "dias": 5,
@@ -4876,6 +4881,94 @@
       "preco_base": 17.81,
       "status": "ok",
       "nova": "10:57",
+      "conferido": true,
+      "preco_agora": 17.99
+     },
+     {
+      "id": "shopee:5784645954",
+      "link": "https://s.shopee.com.br/5VXdAbxn8A",
+      "titulo": "Cola com  Pincel Para Unha Postiças, Tips, Gel, Fibra E Porcelana PRONTA ENTREGA",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "5784645954",
+      "imagem": "https://cf.shopee.com.br/file/72b41fcefc9dbea929d67ea661049ce7",
+      "avaliacao": 4.8,
+      "vendidos": 408,
+      "preco": "10.99",
+      "preco_antigo": "29.70",
+      "desconto": 63,
+      "hist": {
+       "dias": 5,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "15:05",
+      "preco_base": 10.99,
+      "status": "ok",
+      "nova": "14:41",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22596650060",
+      "link": "https://s.shopee.com.br/4Vf5ymfCEX",
+      "titulo": "Kit Unha Gel Acrigel Fibra Para Iniciantes Completo Cabine estufa de Unhas e lixadeira elétrica Manicure Profissional",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22596650060",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820md-mn37jqlaqjnkef",
+      "avaliacao": 4.7,
+      "vendidos": 1362,
+      "preco": "68.90",
+      "preco_antigo": "181.32",
+      "desconto": 62,
+      "hist": {
+       "dias": 5,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "15:35",
+      "preco_base": 68.9,
+      "status": "ok",
+      "nova": "14:41",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58212670697",
+      "link": "https://s.shopee.com.br/4B2Fa9lc0Q",
+      "titulo": "Alicate de Unha Kit - Curvo Inoxidável, Mãos e Pés, Cutícula Remover, Anti - Espirro",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58212670697",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m4-mpozngemvj0he5",
+      "avaliacao": 4.8,
+      "vendidos": 802,
+      "preco": "18.99",
+      "preco_antigo": "48.69",
+      "desconto": 61,
+      "hist": {
+       "dias": 5,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "16:05",
+      "preco_base": 18.99,
+      "status": "ok",
+      "nova": "14:41",
       "conferido": true
      }
     ],
@@ -4955,9 +5048,9 @@
       "imagem": "https://cf.shopee.com.br/file/sg-11134201-7qvg4-ljnb7b16fnre7c",
       "avaliacao": 4.7,
       "vendidos": 6474,
-      "preco": "6.90",
-      "preco_antigo": "19.17",
-      "desconto": 64,
+      "preco": "10.49",
+      "preco_antigo": "19.07",
+      "desconto": 45,
       "hist": {
        "dias": 5,
        "nivel": "",
@@ -4966,8 +5059,8 @@
       "faixa": "isca",
       "hora": "10:35",
       "preco_base": 6.9,
-      "status": "ok",
-      "preco_agora": 6.9,
+      "status": "subiu",
+      "preco_agora": 10.49,
       "conferido": true
      },
      {
@@ -5268,7 +5361,8 @@
       "preco_base": 11.8,
       "status": "ok",
       "nova": "11:00",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 11.8
      },
      {
       "id": "shopee:19999844971",
@@ -5298,7 +5392,8 @@
       "preco_base": 23.49,
       "status": "ok",
       "nova": "11:00",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 23.49
      },
      {
       "id": "shopee:56566083337",
@@ -5328,6 +5423,97 @@
       "preco_base": 29.0,
       "status": "ok",
       "nova": "11:00",
+      "conferido": true,
+      "preco_agora": 29.0
+     },
+     {
+      "id": "shopee:18298157728",
+      "link": "https://s.shopee.com.br/115DoQuttA",
+      "titulo": "Comedouro Bebedouro Pet Elevado Para Gato e Cachorro Com TAMPAS",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "18298157728",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820mh-mvhexdhp63gg34",
+      "avaliacao": 4.9,
+      "vendidos": 5703,
+      "preco": "13.00",
+      "preco_antigo": "22.81",
+      "desconto": 43,
+      "hist": {
+       "dias": 5,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "15:05",
+      "preco_base": 13.0,
+      "status": "ok",
+      "nova": "14:45",
+      "conferido": true
+     },
+     {
+      "id": "shopee:23193620740",
+      "link": "https://s.shopee.com.br/A002WxaeYN",
+      "titulo": "Quebrador Sol Painel Guarda Sol Proteção Solar Uv Para-brisa Carro Painel Protetor Universal",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23193620740",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m4rts49xy2m9e1",
+      "avaliacao": 4.8,
+      "vendidos": 5666,
+      "preco": "19.80",
+      "preco_antigo": "40.41",
+      "desconto": 51,
+      "hist": {
+       "dias": 5,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "15:35",
+      "preco_base": 19.8,
+      "status": "ok",
+      "nova": "14:45",
+      "conferido": true
+     },
+     {
+      "id": "shopee:20098032388",
+      "link": "https://s.shopee.com.br/8KroXuG7ye",
+      "titulo": "Mangueira Mágica Expansível Elástica Flexível Tamanhos 15m /30m Metros Jardim Retrátil Multiuso Plantas",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "20098032388",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lr-msvlad4hbuh2ad",
+      "avaliacao": 4.8,
+      "vendidos": 5657,
+      "preco": "29.90",
+      "preco_antigo": "40.96",
+      "desconto": 27,
+      "hist": {
+       "dias": 5,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "16:05",
+      "preco_base": 29.9,
+      "status": "ok",
+      "nova": "14:45",
       "conferido": true
      }
     ],
@@ -5683,7 +5869,7 @@
     ]
    },
    "feita_em": "01:38",
-   "conferido_em": "11:00"
+   "conferido_em": "14:45"
   }
  },
  "item_ids": {
