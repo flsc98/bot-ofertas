@@ -210,10 +210,10 @@
   "shopee:58264705056": "2026-12-15",
   "shopee:21397997656": "2026-12-15",
   "shopee:23897248394": "2026-12-15",
-  "shopee:58266385053": "2026-12-08",
-  "shopee:10253963938": "2026-12-08",
+  "shopee:58266385053": "2026-12-15",
+  "shopee:10253963938": "2026-12-15",
   "shopee:19499303395": "2026-12-08",
-  "shopee:18485843529": "2026-12-08",
+  "shopee:18485843529": "2026-12-15",
   "shopee:58266565450": "2026-12-08",
   "https://s.shopee.com.br/5AuYHZmjNU": "2026-12-08",
   "https://s.shopee.com.br/50b85GnMiT": "2026-12-08",
@@ -544,7 +544,10 @@
   "shopee:23892379352": "2026-12-15",
   "shopee:22499533305": "2026-12-15",
   "shopee:29588922747": "2026-12-15",
-  "shopee:22594276889": "2026-12-15"
+  "shopee:22594276889": "2026-12-15",
+  "shopee:58252338463": "2026-12-15",
+  "shopee:49117890730": "2026-12-15",
+  "shopee:22199407844": "2026-12-15"
  },
  "dias": {
   "2026-12-13": {
@@ -4237,7 +4240,8 @@
       "preco_base": 13.98,
       "status": "ok",
       "nova": "14:31",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 13.98
      },
      {
       "id": "shopee:21397997656",
@@ -4266,7 +4270,8 @@
       "preco_base": 1.99,
       "status": "ok",
       "nova": "14:31",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 1.99
      },
      {
       "id": "shopee:23897248394",
@@ -4295,6 +4300,94 @@
       "preco_base": 46.98,
       "status": "ok",
       "nova": "14:31",
+      "conferido": true,
+      "preco_agora": 46.98
+     },
+     {
+      "id": "shopee:58266385053",
+      "link": "https://s.shopee.com.br/6fjaYoaTmB",
+      "titulo": "Luminária UV LED para Unhas Secador de Esmalte em Gel para Manicure Profissional com Clipe e Haste Flexível",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58266385053",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820l4-ms4603vjjo5i03",
+      "avaliacao": 4.8,
+      "vendidos": 3322,
+      "preco": "17.98",
+      "preco_antigo": "36.69",
+      "desconto": 51,
+      "hist": {
+       "dias": 6,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "19:45",
+      "preco_base": 17.98,
+      "status": "ok",
+      "nova": "19:23",
+      "conferido": true
+     },
+     {
+      "id": "shopee:10253963938",
+      "link": "https://s.shopee.com.br/3LT8adjdb8",
+      "titulo": "24 ou 10 Esmaltes Em gel Lirió De Unhas Uso Profissional Shellac Color Gel Polish Unha Acrigel Porcelana Manicure Unha",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "10253963938",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lt-mm7vi7mo5gqs52",
+      "avaliacao": 4.7,
+      "vendidos": 2297,
+      "preco": "38.90",
+      "preco_antigo": "79.39",
+      "desconto": 51,
+      "hist": {
+       "dias": 6,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "20:15",
+      "preco_base": 38.9,
+      "status": "ok",
+      "nova": "19:23",
+      "conferido": true
+     },
+     {
+      "id": "shopee:18485843529",
+      "link": "https://s.shopee.com.br/7Afr9erqqM",
+      "titulo": "9D Rose Majesty Cat Eye Esmalte Em Gel UV , Verniz Magnético Para Arte Unhas , Lâmpada/LED Necessária",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "18485843529",
+      "imagem": "https://cf.shopee.com.br/file/cn-11134301-7qukw-lkakfg6ok43a82",
+      "avaliacao": 4.8,
+      "vendidos": 1033,
+      "preco": "18.40",
+      "preco_antigo": "36.80",
+      "desconto": 50,
+      "hist": {
+       "dias": 6,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "20:45",
+      "preco_base": 18.4,
+      "status": "ok",
+      "nova": "19:23",
       "conferido": true
      }
     ],
@@ -4404,9 +4497,9 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820lj-mm9nofg4vcavfe",
       "avaliacao": 4.8,
       "vendidos": 5406,
-      "preco": "139.99",
-      "preco_antigo": "279.98",
-      "desconto": 50,
+      "preco": "234.00",
+      "preco_antigo": "390.00",
+      "desconto": 40,
       "hist": {
        "dias": 6,
        "nivel": "",
@@ -4415,8 +4508,8 @@
       "faixa": "caro",
       "hora": "11:50",
       "preco_base": 234.0,
-      "status": "baixou",
-      "preco_agora": 139.99,
+      "status": "ok",
+      "preco_agora": 234.0,
       "conferido": true
      },
      {
@@ -4780,7 +4873,8 @@
       "preco_base": 12.9,
       "status": "ok",
       "nova": "14:34",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 12.9
      },
      {
       "id": "shopee:29588922747",
@@ -4810,7 +4904,8 @@
       "preco_base": 18.92,
       "status": "ok",
       "nova": "14:34",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 18.92
      },
      {
       "id": "shopee:22594276889",
@@ -4840,6 +4935,97 @@
       "preco_base": 19.9,
       "status": "ok",
       "nova": "14:34",
+      "conferido": true,
+      "preco_agora": 19.9
+     },
+     {
+      "id": "shopee:58252338463",
+      "link": "https://s.shopee.com.br/6VQAMWnyf2",
+      "titulo": "Par Fivela Extensor Cinto Segurança Extensão Carro Universal Trava Conversor Multifuncional LULU",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58252338463",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820ld-mmbtvu1lg7pic1",
+      "avaliacao": 4.9,
+      "vendidos": 4217,
+      "preco": "16.99",
+      "preco_antigo": "29.81",
+      "desconto": 43,
+      "hist": {
+       "dias": 6,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "19:45",
+      "preco_base": 16.99,
+      "status": "ok",
+      "nova": "19:25",
+      "conferido": true
+     },
+     {
+      "id": "shopee:49117890730",
+      "link": "https://s.shopee.com.br/4LLfmZZQ3L",
+      "titulo": "KIT 3/5/10 Saco a Vácuo com ou sem Bomba Manual para Roupas Organização Mala Viagem Guarda Roupas",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "49117890730",
+      "imagem": "https://cf.shopee.com.br/file/cn-11134207-820l4-mt56zwbyjeve83",
+      "avaliacao": 4.9,
+      "vendidos": 4210,
+      "preco": "17.51",
+      "preco_antigo": "39.80",
+      "desconto": 56,
+      "hist": {
+       "dias": 6,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "20:15",
+      "preco_base": 17.51,
+      "status": "ok",
+      "nova": "19:25",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22199407844",
+      "link": "https://s.shopee.com.br/7pvXwyitxA",
+      "titulo": "Cheirinho para Carro Árabe  Aromatizante Automotivo 10mlIdeal para Uber | Escolha Aroma",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22199407844",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m4-mlin53jljy1166",
+      "avaliacao": 4.8,
+      "vendidos": 4098,
+      "preco": "19.80",
+      "preco_antigo": "25.06",
+      "desconto": 21,
+      "hist": {
+       "dias": 6,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "20:45",
+      "preco_base": 19.8,
+      "status": "ok",
+      "nova": "19:25",
       "conferido": true
      }
     ],
@@ -5195,7 +5381,7 @@
     ]
    },
    "feita_em": "01:23",
-   "conferido_em": "14:34"
+   "conferido_em": "19:25"
   }
  },
  "item_ids": {
