@@ -97,12 +97,15 @@
     <label>🎟️ Página de cupons na mensagem<select id="m_pagina_cupons"></select></label>
     <label id="m_outro_cupons" style="display:none">Link da página de cupons<input id="m_link_cupons" type="url" placeholder="https://s.shopee.com.br/..."></label>
     <label>Modelo da mensagem<select id="m_formato">
+      <option value="original">Mensagem do outro grupo (só troca os links)</option>
       <option value="cupons">Cupons do dia + link do produto</option>
       <option value="completo">Completo (com % OFF e aviso)</option>
     </select></label>
     <label class="check"><input id="m_indica" type="checkbox"> 💖 Esse usamos aqui no studio</label>
+    <div id="m_aviso_links" class="dica" style="color:#b45309"></div>
     <pre id="m_msg"></pre>
     <div class="botoes">
+      <button class="copiar" id="m_foto" style="display:none">📷 Enviar com foto</button>
       <button class="copiar" id="m_copiar">📋 Copiar</button>
       <a class="enviar" id="m_enviar" target="_blank">Enviar no WhatsApp</a>
     </div>
@@ -161,7 +164,29 @@ function mensagemCuponsELink(p) {
   return partes.join("\n");
 }
 
+// Mensagem de outro grupo: fica igual, só os links da Shopee viram os SEUS
+let textoOriginal = "", trocasAtuais = {}, linksShopeeAtuais = [], fotoAtual = "", ultimaMsg = "";
+function linksDo(t) { return (String(t).match(/https?:\/\/[^\s<>"']+/g) || []).map(l => l.replace(/[).,;!*_~]+$/, "")); }
+function trocarLinks(t) {
+  const pares = Object.entries(trocasAtuais).sort((a, b) => b[0].length - a[0].length);
+  for (const [velho, novo] of pares) t = t.split(velho).join(novo);
+  return t;
+}
+function avisosLinks(msg) {
+  const meus = Object.values(trocasAtuais);
+  const sobra = linksDo(msg).filter(l => !meus.includes(l));
+  const av = [];
+  const shopee = sobra.filter(l => /shopee\.com\.br|shope\.ee/i.test(l));
+  const ml = sobra.filter(l => /meli\.la|mercadoli[vb]re|mercadolibre/i.test(l));
+  const outros = sobra.filter(l => !shopee.includes(l) && !ml.includes(l));
+  if (shopee.length) av.push("⚠️ Link da Shopee que NÃO foi trocado (continua sendo do outro grupo): " + shopee.join(" "));
+  if (ml.length) av.push("⚠️ Link do Mercado Livre não é trocado: " + ml.join(" "));
+  if (outros.length) av.push("⚠️ A mensagem tem outro link (grupo/site de outra pessoa?): " + outros.join(" ") + " — apague na caixa lá em cima se quiser.");
+  return av.join("\n");
+}
+
 function montarMensagem(p) {
+  if (p.formato === "original" && textoOriginal) return trocarLinks(textoOriginal);
   const ml = /meli\.la|mercadoli[vb]re|mercadolibre/i.test(p.link || "");
   if (p.formato === "cupons" && !ml) return mensagemCuponsELink(p);
   const emoji = EMOJI[p.grupo] || "🛍️";
@@ -345,9 +370,14 @@ function atualizarMontar() {
     p[c] = el.type === "checkbox" ? (el.checked ? "sim" : "") : el.value.trim();
   }
   p.link_cupons = linkCuponsEscolhido();
-  const pronto = p.link && p.titulo && p.preco;
+  const original = p.formato === "original" && textoOriginal;
+  const pronto = original ? Object.keys(trocasAtuais).length > 0 : (p.link && p.titulo && p.preco);
   const msg = pronto ? montarMensagem(p) : "";
-  document.getElementById("m_msg").textContent = pronto ? msg : "Preencha link, nome e preço para ver a mensagem.";
+  ultimaMsg = msg;
+  document.getElementById("m_aviso_links").textContent = original && pronto ? avisosLinks(msg) : "";
+  document.getElementById("m_foto").style.display = pronto && fotoAtual ? "" : "none";
+  document.getElementById("m_msg").textContent = pronto ? msg : (p.formato === "original"
+    ? "Cole a mensagem do outro grupo na caixa ⚡ lá em cima." : "Preencha link, nome e preço para ver a mensagem.");
   const enviar = document.getElementById("m_enviar");
   enviar.href = pronto ? "https://wa.me/?text=" + encodeURIComponent(msg) : "#";
   enviar.style.opacity = pronto ? 1 : .4;
@@ -482,6 +512,15 @@ function cupomDoTexto(t) {
 }
 function preencherConvertido(r, caixa, texto) {
   const por = (c, v) => { document.getElementById("m_" + c).value = v || ""; };
+  trocasAtuais = r.trocas || {};
+  linksShopeeAtuais = r.links_shopee || [];
+  fotoAtual = r.imagem || "";
+  // colou uma MENSAGEM (não só o link)? mantém o texto e troca só os links
+  const soTexto = String(texto).replace(/https?:\/\/\S+/g, "").trim();
+  textoOriginal = soTexto.length > 15 && Object.keys(trocasAtuais).length ? texto.trim() : "";
+  const fmt = document.getElementById("m_formato");
+  if (textoOriginal) fmt.value = "original";
+  else if (fmt.value === "original") fmt.value = "cupons";
   por("link", r.link); por("titulo", r.titulo); por("preco", r.preco); por("preco_antigo", r.preco_antigo);
   por("cupom", cupomDoTexto(texto));
   if (r.link_cupons) {  // página de cupons do outro grupo, já com o SEU link
@@ -503,6 +542,45 @@ function preencherConvertido(r, caixa, texto) {
   }
   atualizarMontar();
 }
+// 📷 Enviar com foto: no celular abre o Compartilhar (foto + texto como legenda);
+// no PC copia a foto para colar no WhatsApp Web (depois cole o texto como legenda)
+async function blobDaFoto(url) {
+  try { const b = await (await fetch(url)).blob(); if (/^image\//.test(b.type)) return b; } catch (e) {}
+  const r = await (await fetch(CONVERSOR + "?senha=" + encodeURIComponent(senhaConversor()) +
+    "&img=" + encodeURIComponent(url))).json();
+  if (!r.ok) throw new Error(r.erro || "foto");
+  const bin = atob(r.base64), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: r.tipo || "image/jpeg" });
+}
+async function paraPNG(blob) {
+  const bmp = await createImageBitmap(blob);
+  const c = document.createElement("canvas"); c.width = bmp.width; c.height = bmp.height;
+  c.getContext("2d").drawImage(bmp, 0, 0);
+  return await new Promise(ok => c.toBlob(ok, "image/png"));
+}
+document.getElementById("m_foto").onclick = async () => {
+  const btn = document.getElementById("m_foto");
+  if (!fotoAtual || !ultimaMsg) return;
+  btn.textContent = "⏳ Pegando a foto...";
+  try {
+    const blob = await blobDaFoto(fotoAtual);
+    const arq = new File([blob], "oferta.jpg", { type: blob.type || "image/jpeg" });
+    if (navigator.canShare && navigator.canShare({ files: [arq] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      btn.textContent = "📷 Enviar com foto";
+      try { await navigator.clipboard.writeText(ultimaMsg); } catch (e) {}
+      await navigator.share({ files: [arq], text: ultimaMsg });
+      return;
+    }
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": await paraPNG(blob) })]);
+    btn.textContent = "✅ Foto copiada!";
+    alert("Foto copiada!\n1) Na conversa do WhatsApp Web, aperte Ctrl+V.\n2) Volte aqui, clique em 📋 Copiar e cole o texto como legenda.");
+  } catch (e) {
+    if (e && e.name === "AbortError") { btn.textContent = "📷 Enviar com foto"; return; }
+    btn.textContent = "⚠️ Não deu: tente de novo";
+  }
+  setTimeout(() => { btn.textContent = "📷 Enviar com foto"; }, 4000);
+};
 let esperaTexto;
 document.getElementById("m_texto_ml").addEventListener("input", () => {
   clearTimeout(esperaTexto);
@@ -510,12 +588,18 @@ document.getElementById("m_texto_ml").addEventListener("input", () => {
     const texto = document.getElementById("m_texto_ml").value;
     const info = document.getElementById("m_ml_info");
     if (!texto.trim()) { info.textContent = ""; return; }
+    // só mudou o texto (links iguais): atualiza sem chamar o conversor de novo
+    if (textoOriginal && linksDo(texto).join(" ") === linksDo(textoOriginal).join(" ")) {
+      textoOriginal = texto.trim(); atualizarMontar(); return;
+    }
     const ok = /https?:\/\//.test(texto) && await converterAgora(texto, info);
     if (!ok && (!CONVERSOR || /meli\.la|mercadoli[vb]re|mercadolibre/i.test(texto))) lerTextoML();  // plano B: lê o texto
   }, 600);
 });
 document.getElementById("m_limpar").addEventListener("click", () => {
+  textoOriginal = ""; trocasAtuais = {}; linksShopeeAtuais = []; fotoAtual = "";
   document.getElementById("m_texto_ml").value = ""; document.getElementById("m_ml_info").textContent = "";
+  atualizarMontar();
 });
 
 function abrirAba(nome) {
