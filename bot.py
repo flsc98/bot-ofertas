@@ -1114,9 +1114,7 @@ def mensagem_cupons_e_link(o: dict, grupo: dict, config: dict) -> str:
         💰 *R$ 320,00*
         🛒 Link produto:
         link de afiliado do produto
-
-        🎟️ Resgate todos os cupons desta página:
-        link dos cupons do dia"""
+    (a página de cupons vai só na mensagem fixa da meia-noite)"""
     topo = f"*{o['titulo']}*"
     if o.get("status") == "baixou":
         topo = "🔥 *BAIXOU AINDA MAIS!*\n" + topo
@@ -1137,9 +1135,8 @@ def mensagem_cupons_e_link(o: dict, grupo: dict, config: dict) -> str:
         indica = o["indica"].strip()
         padrao = grupo.get("frase_indica", "💖 *Usamos e indicamos!*")
         linhas.append(padrao if sem_acento(indica) in ("sim", "s", "x") else f"💖 {indica}")
-    # link do produto primeiro: o WhatsApp mostra a foto do primeiro link
-    linhas += ["🛒 Link produto:", o["link"],
-               "", "🎟️ Resgate todos os cupons desta página:", config["link_cupons"]]
+    # só o link do produto (sem a página de cupons): a prévia do WhatsApp mostra a foto do produto
+    linhas += ["🛒 Link produto:", o["link"]]
     return "\n".join(linhas)
 
 
