@@ -263,15 +263,15 @@
   "shopee:58266426429": "2026-12-08",
   "shopee:22998097667": "2026-12-16",
   "shopee:22899140914": "2026-12-16",
-  "shopee:21798259081": "2026-12-08",
+  "shopee:21798259081": "2026-12-16",
   "shopee:20099202888": "2026-12-08",
   "shopee:18599879164": "2026-12-08",
   "shopee:23598083863": "2026-12-08",
   "shopee:23898813796": "2026-12-08",
   "shopee:58254975111": "2026-12-08",
   "shopee:58266285000": "2026-12-08",
-  "shopee:58210360721": "2026-12-09",
-  "shopee:22294419161": "2026-12-09",
+  "shopee:58210360721": "2026-12-16",
+  "shopee:22294419161": "2026-12-16",
   "shopee:22493646589": "2026-12-09",
   "shopee:19797428050": "2026-12-09",
   "shopee:23212654851": "2026-12-09",
@@ -568,7 +568,10 @@
   "shopee:58265756228": "2026-12-16",
   "shopee:23297318230": "2026-12-16",
   "shopee:28717329394": "2026-12-16",
-  "shopee:23792358483": "2026-12-16"
+  "shopee:23792358483": "2026-12-16",
+  "shopee:58206480766": "2026-12-16",
+  "shopee:22599386895": "2026-12-16",
+  "shopee:20097737643": "2026-12-16"
  },
  "dias": {
   "2026-12-14": {
@@ -4215,7 +4218,8 @@
       "preco_base": 69.99,
       "status": "ok",
       "nova": "09:53",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 69.99
      },
      {
       "id": "shopee:58257435575",
@@ -4248,7 +4252,8 @@
       "preco_base": 20.37,
       "status": "ok",
       "nova": "09:53",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 20.37
      },
      {
       "id": "shopee:22899140914",
@@ -4281,6 +4286,102 @@
       "preco_base": 79.9,
       "status": "ok",
       "nova": "09:53",
+      "conferido": true,
+      "preco_agora": 79.9
+     },
+     {
+      "id": "shopee:21798259081",
+      "link": "https://s.shopee.com.br/20xqL0k63e",
+      "titulo": "kit preparadores de unha de gel top coat primer acid primer gel lirio original acabamento perfeito 14 ml",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "21798259081",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7raun-mazmg2uilk6a3b",
+      "avaliacao": 4.8,
+      "vendidos": 1070,
+      "preco": "11.89",
+      "preco_antigo": "22.02",
+      "desconto": 46,
+      "hist": {
+       "dias": 7,
+       "periodo": 7,
+       "minimo": 11.89,
+       "normal": 11.89,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "hora": "14:05",
+      "preco_base": 11.89,
+      "status": "ok",
+      "nova": "13:43",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22294419161",
+      "link": "https://s.shopee.com.br/LpcLwCMY9",
+      "titulo": "Removedor De Cutículas E Lixa Eletrônica Portátil Lixadeira Unha Elétrica Profissional",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22294419161",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-824g4-mekgm1u8zdojd4",
+      "avaliacao": 4.7,
+      "vendidos": 2049,
+      "preco": "13.99",
+      "preco_antigo": "37.81",
+      "desconto": 63,
+      "hist": {
+       "dias": 7,
+       "periodo": 7,
+       "minimo": 13.99,
+       "normal": 13.99,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "hora": "14:35",
+      "preco_base": 13.99,
+      "status": "ok",
+      "nova": "13:43",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58210360721",
+      "link": "https://s.shopee.com.br/AAJY3ztPdq",
+      "titulo": "Kit Esmaltes Em Gel De Unhas Uso Profissional Color Gel Polish Unha Acrigel Porcelana Manicure Unha",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58210360721",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825b1-mwk8h0fsu8sx09",
+      "avaliacao": 4.7,
+      "vendidos": 354,
+      "preco": "12.90",
+      "preco_antigo": "33.95",
+      "desconto": 62,
+      "hist": {
+       "dias": 6,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "15:05",
+      "preco_base": 12.9,
+      "status": "ok",
+      "nova": "13:43",
       "conferido": true
      }
     ],
@@ -4534,23 +4635,23 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820lk-mtjagn536ayqc2",
       "avaliacao": 4.6,
       "vendidos": 3759,
-      "preco": "13.99",
-      "preco_antigo": "41.15",
+      "preco": "15.99",
+      "preco_antigo": "47.03",
       "desconto": 66,
       "hist": {
        "dias": 7,
        "periodo": 7,
        "minimo": 13.99,
        "normal": 13.99,
-       "nivel": "normal",
+       "nivel": "caro",
        "selo": "",
        "falso": false
       },
       "faixa": "isca",
       "hora": "16:55",
       "preco_base": 13.99,
-      "status": "ok",
-      "preco_agora": 13.99,
+      "status": "subiu",
+      "preco_agora": 15.99,
       "conferido": true
      },
      {
@@ -4584,7 +4685,7 @@
       "faixa": "isca",
       "hora": "18:10",
       "preco_base": 10.89,
-      "status": "ok",
+      "status": "acabou",
       "preco_agora": 10.89
      },
      {
@@ -4670,8 +4771,8 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-mdnnrqywav9t35",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "67.89",
-      "preco_antigo": "130.56",
+      "preco": "67.99",
+      "preco_antigo": "130.75",
       "desconto": 48,
       "hist": {
        "dias": 7,
@@ -4687,7 +4788,7 @@
       "hora": "22:00",
       "preco_base": 67.89,
       "status": "ok",
-      "preco_agora": 67.89
+      "preco_agora": 67.99
      },
      {
       "id": "shopee:23297318230",
@@ -4717,7 +4818,8 @@
       "preco_base": 14.39,
       "status": "ok",
       "nova": "09:56",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 14.39
      },
      {
       "id": "shopee:28717329394",
@@ -4751,7 +4853,8 @@
       "preco_base": 18.42,
       "status": "ok",
       "nova": "09:56",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 18.42
      },
      {
       "id": "shopee:23792358483",
@@ -4781,6 +4884,109 @@
       "preco_base": 21.99,
       "status": "ok",
       "nova": "09:56",
+      "conferido": true,
+      "preco_agora": 21.99
+     },
+     {
+      "id": "shopee:58206480766",
+      "link": "https://s.shopee.com.br/8fUkHSFO9F",
+      "titulo": "Costura Viagem Premium Completo - Agulhas, Linha, Tesoura e Bolsa com Zíper Portátil",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58206480766",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820l4-mliysp8y2qdg2e",
+      "avaliacao": 4.8,
+      "vendidos": 3558,
+      "preco": "15.90",
+      "preco_antigo": "31.80",
+      "desconto": 50,
+      "hist": {
+       "dias": 7,
+       "periodo": 7,
+       "minimo": 15.9,
+       "normal": 15.9,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "14:05",
+      "preco_base": 15.9,
+      "status": "ok",
+      "nova": "13:45",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22599386895",
+      "link": "https://s.shopee.com.br/4LLl7OhWLm",
+      "titulo": "Shampoo com Cera de carnaúba pH Neutro para Lavagem de Carro e Moto Xampu Automotivo",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22599386895",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m8ouxstala8273",
+      "avaliacao": 4.6,
+      "vendidos": 3486,
+      "preco": "14.99",
+      "preco_antigo": "20.26",
+      "desconto": 26,
+      "hist": {
+       "dias": 7,
+       "periodo": 7,
+       "minimo": 14.99,
+       "normal": 14.99,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "14:35",
+      "preco_base": 14.99,
+      "status": "ok",
+      "nova": "13:45",
+      "conferido": true
+     },
+     {
+      "id": "shopee:20097737643",
+      "link": "https://s.shopee.com.br/qlswxcpjf",
+      "titulo": "AD404 - Lâmpada LED de Toque Dedo Adesivo Velcro 5 V De Carro/ Doméstico Carregável por USB Unicolor e multicolor",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "20097737643",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-metlzm2fxyiq3e",
+      "avaliacao": 4.9,
+      "vendidos": 3470,
+      "preco": "13.99",
+      "preco_antigo": "29.77",
+      "desconto": 53,
+      "hist": {
+       "dias": 7,
+       "periodo": 7,
+       "minimo": 13.99,
+       "normal": 13.99,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "15:05",
+      "preco_base": 13.99,
+      "status": "ok",
+      "nova": "13:45",
       "conferido": true
      }
     ],
@@ -5136,7 +5342,7 @@
     ]
    },
    "feita_em": "00:31",
-   "conferido_em": "09:56"
+   "conferido_em": "13:45"
   }
  },
  "item_ids": {
