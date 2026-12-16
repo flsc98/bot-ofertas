@@ -307,7 +307,7 @@
   "https://s.shopee.com.br/1qe6GyLgfj": "2026-12-13",
   "https://s.shopee.com.br/2BGwfaKPzp": "2026-12-13",
   "shopee:23694059651": "2026-12-09",
-  "shopee:23499358077": "2026-12-09",
+  "shopee:23499358077": "2026-12-16",
   "shopee:20999864618": "2026-12-09",
   "shopee:23798128210": "2026-12-09",
   "shopee:21797631048": "2026-12-09",
@@ -571,7 +571,12 @@
   "shopee:23792358483": "2026-12-16",
   "shopee:58206480766": "2026-12-16",
   "shopee:22599386895": "2026-12-16",
-  "shopee:20097737643": "2026-12-16"
+  "shopee:20097737643": "2026-12-16",
+  "shopee:20900552089": "2026-12-16",
+  "shopee:50617642027": "2026-12-16",
+  "shopee:23297548294": "2026-12-16",
+  "shopee:58251693883": "2026-12-16",
+  "shopee:58267118987": "2026-12-16"
  },
  "dias": {
   "2026-12-14": {
@@ -4320,7 +4325,8 @@
       "preco_base": 11.89,
       "status": "ok",
       "nova": "13:43",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 11.89
      },
      {
       "id": "shopee:22294419161",
@@ -4353,7 +4359,8 @@
       "preco_base": 13.99,
       "status": "ok",
       "nova": "13:43",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 13.99
      },
      {
       "id": "shopee:58210360721",
@@ -4382,6 +4389,106 @@
       "preco_base": 12.9,
       "status": "ok",
       "nova": "13:43",
+      "conferido": true,
+      "preco_agora": 12.9
+     },
+     {
+      "id": "shopee:20900552089",
+      "link": "https://s.shopee.com.br/20xqKwq2jO",
+      "titulo": "Cabine LED UV Sun 5 48W Bivolt com Timer Digital e Sensor para Unha em Gel",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "20900552089",
+      "imagem": "https://cf.shopee.com.br/file/b7ac10b4ff9e72e864ea414168d6a3b4",
+      "avaliacao": 4.9,
+      "vendidos": 1153,
+      "preco": "31.89",
+      "preco_antigo": "69.33",
+      "desconto": 54,
+      "hist": {
+       "dias": 7,
+       "periodo": 7,
+       "minimo": 69.99,
+       "normal": 69.99,
+       "nivel": "otimo",
+       "selo": "🏆 Menor preço em 7 dias",
+       "falso": false
+      },
+      "hora": "19:05",
+      "preco_base": 31.89,
+      "status": "ok",
+      "nova": "18:45",
+      "conferido": true
+     },
+     {
+      "id": "shopee:50617642027",
+      "link": "https://s.shopee.com.br/3LTEVvKhUM",
+      "titulo": "Kit Manicure 6 Peças Inox Alicate Corte Unha + Cutícula Espátula Palito cureta Desencravador",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "50617642027",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8259f-msx9amjiark971",
+      "avaliacao": 4.9,
+      "vendidos": 971,
+      "preco": "20.89",
+      "preco_antigo": "24.87",
+      "desconto": 16,
+      "hist": {
+       "dias": 7,
+       "periodo": 7,
+       "minimo": 22.9,
+       "normal": 22.9,
+       "nivel": "otimo",
+       "selo": "🏆 Menor preço em 7 dias",
+       "falso": false
+      },
+      "hora": "19:35",
+      "preco_base": 20.89,
+      "status": "ok",
+      "nova": "18:45",
+      "conferido": true
+     },
+     {
+      "id": "shopee:23499358077",
+      "link": "https://s.shopee.com.br/2gDXihNEqA",
+      "titulo": "Amolador de Alicates Unhas Cutículas Manicure Afiador Manual",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23499358077",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825zr-mle9nwl86qkv19",
+      "avaliacao": 4.6,
+      "vendidos": 1257,
+      "preco": "10.90",
+      "preco_antigo": "19.82",
+      "desconto": 45,
+      "hist": {
+       "dias": 7,
+       "periodo": 7,
+       "minimo": 10.9,
+       "normal": 10.9,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "hora": "20:05",
+      "preco_base": 10.9,
+      "status": "ok",
+      "nova": "18:45",
       "conferido": true
      }
     ],
@@ -4919,7 +5026,8 @@
       "preco_base": 15.9,
       "status": "ok",
       "nova": "13:45",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 15.9
      },
      {
       "id": "shopee:22599386895",
@@ -4953,7 +5061,8 @@
       "preco_base": 14.99,
       "status": "ok",
       "nova": "13:45",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 14.99
      },
      {
       "id": "shopee:20097737643",
@@ -4987,6 +5096,105 @@
       "preco_base": 13.99,
       "status": "ok",
       "nova": "13:45",
+      "conferido": true,
+      "preco_agora": 13.99
+     },
+     {
+      "id": "shopee:23297548294",
+      "link": "https://s.shopee.com.br/8VBK5a9vdO",
+      "titulo": "Carregador Original Para iPhone 11 12 13 14 15 16 Fonte + Cabo 20w PD Turbo Rapido Tipo C Lightning",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23297548294",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m5-mvezeqqbpq8184",
+      "avaliacao": 4.9,
+      "vendidos": 3589,
+      "preco": "27.98",
+      "preco_antigo": "59.53",
+      "desconto": 53,
+      "hist": {
+       "dias": 7,
+       "periodo": 7,
+       "minimo": 27.98,
+       "normal": 27.98,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "19:10",
+      "preco_base": 27.98,
+      "status": "ok",
+      "nova": "18:48",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58251693883",
+      "link": "https://s.shopee.com.br/4fybW3NVf1",
+      "titulo": "Watersy Garrafa Térmica Portátil 532ml Aço Inox Sem BPA Presente para Viagem Trabalho",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58251693883",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lg-mvbay00lsiyq90",
+      "avaliacao": 5.0,
+      "vendidos": 3445,
+      "preco": "28.89",
+      "preco_antigo": "65.66",
+      "desconto": 56,
+      "hist": {
+       "dias": 7,
+       "periodo": 7,
+       "minimo": 28.89,
+       "normal": 28.89,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "19:40",
+      "preco_base": 28.89,
+      "status": "ok",
+      "nova": "18:48",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58267118987",
+      "link": "https://s.shopee.com.br/A007rsy00N",
+      "titulo": "Calça Legging Canelada Premium de Cintura Alta Sem Costura Academia Feminina Elástica e Fitness Zero Transparência",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58267118987",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m5-msrh7o0lua6c96",
+      "avaliacao": 4.7,
+      "vendidos": 3418,
+      "preco": "28.99",
+      "preco_antigo": "60.40",
+      "desconto": 52,
+      "hist": {
+       "dias": 6,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "20:10",
+      "preco_base": 28.99,
+      "status": "ok",
+      "nova": "18:48",
       "conferido": true
      }
     ],
@@ -5342,7 +5550,7 @@
     ]
    },
    "feita_em": "00:31",
-   "conferido_em": "13:45"
+   "conferido_em": "18:48"
   }
  },
  "item_ids": {
