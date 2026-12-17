@@ -36,17 +36,15 @@
     "bolsonaro",
     "lula"
   ],
-  "dias_especiais": {
-    "2026-12-12": 20
-  },
+  "dias_especiais": {},
   "rodape": "⚠️ Preço e estoque podem mudar a qualquer momento.",
   "grupos": [
     {
       "id": "Nail",
       "nome": "Ofertas Nail Designer",
       "emoji": "💅",
-      "ofertas_por_dia": 12,
-      "da_api": 8,
+      "ofertas_por_dia": 25,
+      "da_api": 16,
       "desconto_minimo": 20,
       "frase_indica": "💖 *Esse usamos aqui no studio!*",
       "shopee": {
@@ -68,8 +66,8 @@
       "id": "Achados",
       "nome": "Melhores Ofertas",
       "emoji": "🔥",
-      "ofertas_por_dia": 12,
-      "da_api": 8,
+      "ofertas_por_dia": 25,
+      "da_api": 16,
       "desconto_minimo": 20,
       "shopee": {
         "palavras_chave": [
@@ -95,17 +93,17 @@
         {
           "nome": "isca",
           "ate": 30,
-          "qtd": 9
+          "qtd": 19
         },
         {
           "nome": "medio",
           "ate": 150,
-          "qtd": 2
+          "qtd": 4
         },
         {
           "nome": "caro",
-          "qtd": 1,
-          "qtd_inicio_mes": 2,
+          "qtd": 2,
+          "qtd_inicio_mes": 3,
           "so_preco_bom": true
         }
       ],
