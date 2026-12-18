@@ -365,7 +365,7 @@
   "https://s.shopee.com.br/7AfcgDYY12": "2026-12-11",
   "shopee:23097473210": "2026-12-18",
   "shopee:44060398886": "2026-12-18",
-  "shopee:23096601354": "2026-12-11",
+  "shopee:23096601354": "2026-12-18",
   "shopee:58268649472": "2026-12-11",
   "shopee:23592798319": "2026-12-11",
   "shopee:58213432141": "2026-12-11",
@@ -423,7 +423,7 @@
   "https://s.shopee.com.br/40iauOkbRC": "2026-12-12",
   "shopee:20197785886": "2026-12-12",
   "shopee:58209595024": "2026-12-12",
-  "shopee:58205020449": "2026-12-12",
+  "shopee:58205020449": "2026-12-18",
   "shopee:58202267976": "2026-12-12",
   "shopee:22794271989": "2026-12-12",
   "shopee:19798129678": "2026-12-12",
@@ -652,7 +652,11 @@
   "shopee:28686594574": "2026-12-18",
   "shopee:23898299660": "2026-12-18",
   "shopee:23994614519": "2026-12-18",
-  "shopee:19099611326": "2026-12-18"
+  "shopee:19099611326": "2026-12-18",
+  "shopee:20098027408": "2026-12-18",
+  "shopee:19697413958": "2026-12-18",
+  "shopee:22799680637": "2026-12-18",
+  "shopee:48455645740": "2026-12-18"
  },
  "dias": {
   "2026-12-16": {
@@ -5507,24 +5511,24 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820ln-mtww56aw16o29c",
       "avaliacao": 4.7,
       "vendidos": 4210,
-      "preco": "12.99",
+      "preco": "13.99",
       "preco_antigo": "21.52",
-      "desconto": 40,
+      "desconto": 35,
       "hist": {
        "dias": 9,
        "periodo": 9,
        "minimo": 12.99,
        "normal": 13.99,
-       "nivel": "otimo",
-       "selo": "🏆 Menor preço em 9 dias",
+       "nivel": "normal",
+       "selo": "",
        "falso": false
       },
       "hora": "10:45",
       "preco_base": 13.99,
-      "status": "baixou",
+      "status": "ok",
       "nova": "09:51",
       "conferido": true,
-      "preco_agora": 12.99
+      "preco_agora": 13.99
      },
      {
       "id": "shopee:55565840092",
@@ -5591,7 +5595,8 @@
       "preco_base": 14.99,
       "status": "ok",
       "nova": "13:41",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 14.99
      },
      {
       "id": "shopee:45354367605",
@@ -5624,7 +5629,8 @@
       "preco_base": 28.99,
       "status": "ok",
       "nova": "13:41",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 28.99
      },
      {
       "id": "shopee:23096454094",
@@ -5657,6 +5663,98 @@
       "preco_base": 10.99,
       "status": "ok",
       "nova": "13:41",
+      "conferido": true,
+      "preco_agora": 10.99
+     },
+     {
+      "id": "shopee:20098027408",
+      "link": "https://s.shopee.com.br/BWD7h9Pj2",
+      "titulo": "Cola Pincel Para Unha Postiças, Tips, Gel, Fibra E Porcelana 10g",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "20098027408",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rblq-m62upqeqm9c0ff",
+      "avaliacao": 4.8,
+      "vendidos": 103,
+      "preco": "9.20",
+      "preco_antigo": "18.40",
+      "desconto": 50,
+      "hist": {
+       "dias": 0,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "19:05",
+      "preco_base": 9.2,
+      "status": "ok",
+      "nova": "18:43",
+      "conferido": true
+     },
+     {
+      "id": "shopee:23096601354",
+      "link": "https://s.shopee.com.br/1BOlCGGapj",
+      "titulo": "Kit 15 Pinceis Pincel Estojo Profissional Unhas Artistica",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23096601354",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825av-mwlxvssi8rny59",
+      "avaliacao": 4.9,
+      "vendidos": 1111,
+      "preco": "14.92",
+      "preco_antigo": "19.89",
+      "desconto": 25,
+      "hist": {
+       "dias": 6,
+       "nivel": "",
+       "selo": ""
+      },
+      "hora": "19:35",
+      "preco_base": 14.92,
+      "status": "ok",
+      "nova": "18:43",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58205020449",
+      "link": "https://s.shopee.com.br/4VfCHfo743",
+      "titulo": "Preparadores Blindagem Unha Gel Real Love Primer Base em Gel Top Coat PH Desidratador",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58205020449",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820li-mwj86fcg3z0g5e",
+      "avaliacao": 4.9,
+      "vendidos": 966,
+      "preco": "19.97",
+      "preco_antigo": "26.28",
+      "desconto": 24,
+      "hist": {
+       "dias": 9,
+       "periodo": 9,
+       "minimo": 19.9,
+       "normal": 24.9,
+       "nivel": "bom",
+       "selo": "📉 20% abaixo do preço normal",
+       "falso": false
+      },
+      "hora": "20:05",
+      "preco_base": 19.97,
+      "status": "ok",
+      "nova": "18:43",
       "conferido": true
      }
     ],
@@ -6644,7 +6742,8 @@
       "preco_base": 20.98,
       "status": "ok",
       "nova": "13:44",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 20.98
      },
      {
       "id": "shopee:23994614519",
@@ -6678,7 +6777,8 @@
       "preco_base": 17.98,
       "status": "ok",
       "nova": "13:44",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 17.98
      },
      {
       "id": "shopee:19099611326",
@@ -6712,6 +6812,109 @@
       "preco_base": 19.99,
       "status": "ok",
       "nova": "13:44",
+      "conferido": true,
+      "preco_agora": 19.99
+     },
+     {
+      "id": "shopee:19697413958",
+      "link": "https://s.shopee.com.br/8fUlFO1lhI",
+      "titulo": "Antena Corta Pipa 7 Estagios Aço Inox Moto Retrátil Anti Cerol Guidão",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "19697413958",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rbl4-lm6rg08thra1bd",
+      "avaliacao": 4.8,
+      "vendidos": 1638,
+      "preco": "15.99",
+      "preco_antigo": "24.98",
+      "desconto": 36,
+      "hist": {
+       "dias": 9,
+       "periodo": 9,
+       "minimo": 15.99,
+       "normal": 15.99,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "19:10",
+      "preco_base": 15.99,
+      "status": "ok",
+      "nova": "18:47",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22799680637",
+      "link": "https://s.shopee.com.br/gSTihaMDK",
+      "titulo": "WATERSY Copo Térmico Café Garrafa Térmica de Água Garrafinha Academia 591ml Aço Inoxidável À Prova Vazamento Com Canudo",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22799680637",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820le-muaehoeby8she1",
+      "avaliacao": 4.9,
+      "vendidos": 1428,
+      "preco": "26.99",
+      "preco_antigo": "64.26",
+      "desconto": 58,
+      "hist": {
+       "dias": 9,
+       "periodo": 9,
+       "minimo": 26.99,
+       "normal": 26.99,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "19:40",
+      "preco_base": 26.99,
+      "status": "ok",
+      "nova": "18:47",
+      "conferido": true
+     },
+     {
+      "id": "shopee:48455645740",
+      "link": "https://s.shopee.com.br/7AfxScTwzx",
+      "titulo": "PROMOÇÃO！Atualizar！Suporte Para Celular e Tablet Dobrável Portátil Ajustável Apoio Mesa GEEK",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "48455645740",
+      "imagem": "https://cf.shopee.com.br/file/cn-11134207-820l4-mtd75l6yo6bqc6",
+      "avaliacao": 4.8,
+      "vendidos": 1314,
+      "preco": "12.99",
+      "preco_antigo": "20.95",
+      "desconto": 38,
+      "hist": {
+       "dias": 9,
+       "periodo": 9,
+       "minimo": 12.99,
+       "normal": 12.99,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "20:10",
+      "preco_base": 12.99,
+      "status": "ok",
+      "nova": "18:47",
       "conferido": true
      }
     ],
@@ -7071,7 +7274,7 @@
     ]
    },
    "feita_em": "00:34",
-   "conferido_em": "13:44"
+   "conferido_em": "18:47"
   }
  },
  "item_ids": {
