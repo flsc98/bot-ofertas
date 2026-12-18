@@ -157,7 +157,7 @@
   "https://s.shopee.com.br/60TfEd5pCv": "2026-12-16",
   "https://s.shopee.com.br/6L6VdF4YX1": "2026-12-16",
   "shopee:22099284711": "2026-12-14",
-  "shopee:13959278641": "2026-12-07",
+  "shopee:13959278641": "2026-12-18",
   "shopee:22596650060": "2026-12-14",
   "shopee:18199529292": "2026-12-07",
   "shopee:58270107598": "2026-12-07",
@@ -334,7 +334,7 @@
   "shopee:22092998564": "2026-12-10",
   "shopee:58269531963": "2026-12-10",
   "shopee:58254734257": "2026-12-18",
-  "shopee:46815274709": "2026-12-10",
+  "shopee:46815274709": "2026-12-18",
   "shopee:23099668411": "2026-12-10",
   "shopee:18997733881": "2026-12-10",
   "shopee:22494456015": "2026-12-10",
@@ -370,7 +370,7 @@
   "shopee:23592798319": "2026-12-11",
   "shopee:58213432141": "2026-12-11",
   "shopee:58218329261": "2026-12-18",
-  "shopee:55565840092": "2026-12-11",
+  "shopee:55565840092": "2026-12-18",
   "shopee:58260616598": "2026-12-11",
   "shopee:21897748157": "2026-12-11",
   "shopee:44162911290": "2026-12-11",
@@ -646,7 +646,10 @@
   "https://s.shopee.com.br/2gDDK302h0": "2026-12-18",
   "https://s.shopee.com.br/AKceS8Wr88": "2026-12-18",
   "https://s.shopee.com.br/7AfcgJiuYj": "2026-12-18",
-  "https://s.shopee.com.br/907Grgbvpk": "2026-12-18"
+  "https://s.shopee.com.br/907Grgbvpk": "2026-12-18",
+  "shopee:48717947960": "2026-12-18",
+  "shopee:20498295169": "2026-12-18",
+  "shopee:28686594574": "2026-12-18"
  },
  "dias": {
   "2026-12-16": {
@@ -4656,7 +4659,9 @@
       },
       "hora": "08:00",
       "preco_base": 35.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 35.9,
+      "conferido": true
      },
      {
       "id": "shopee:23396989832",
@@ -4687,7 +4692,9 @@
       },
       "hora": "08:35",
       "preco_base": 12.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 12.99,
+      "conferido": true
      },
      {
       "id": "shopee:20498200910",
@@ -4718,7 +4725,9 @@
       },
       "hora": "09:10",
       "preco_base": 33.87,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 33.87,
+      "conferido": true
      },
      {
       "id": "shopee:19797982456",
@@ -4749,7 +4758,9 @@
       },
       "hora": "09:45",
       "preco_base": 16.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 16.99,
+      "conferido": true
      },
      {
       "id": "shopee:58254734257",
@@ -4780,7 +4791,9 @@
       },
       "hora": "10:20",
       "preco_base": 156.98,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 156.98,
+      "conferido": true
      },
      {
       "id": "shopee:58269110000",
@@ -4811,7 +4824,9 @@
       },
       "hora": "10:55",
       "preco_base": 16.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 16.99,
+      "conferido": true
      },
      {
       "id": "shopee:23898540847",
@@ -4842,7 +4857,9 @@
       },
       "hora": "11:30",
       "preco_base": 10.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 10.9,
+      "conferido": true
      },
      {
       "id": "shopee:58213559409",
@@ -4873,7 +4890,9 @@
       },
       "hora": "12:05",
       "preco_base": 164.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 164.9,
+      "conferido": true
      },
      {
       "id": "shopee:22598401117",
@@ -4904,7 +4923,9 @@
       },
       "hora": "12:40",
       "preco_base": 18.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 18.9,
+      "conferido": true
      },
      {
       "id": "shopee:23697565475",
@@ -4935,7 +4956,9 @@
       },
       "hora": "13:15",
       "preco_base": 14.88,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 14.88,
+      "conferido": true
      },
      {
       "id": "shopee:51269297210",
@@ -4966,7 +4989,9 @@
       },
       "hora": "13:50",
       "preco_base": 38.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 38.9,
+      "conferido": true
      },
      {
       "id": "shopee:17686486549",
@@ -4997,7 +5022,9 @@
       },
       "hora": "14:25",
       "preco_base": 20.89,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 20.89,
+      "conferido": true
      },
      {
       "id": "shopee:23097473210",
@@ -5028,7 +5055,9 @@
       },
       "hora": "15:00",
       "preco_base": 10.0,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 10.0,
+      "conferido": true
      },
      {
       "id": "shopee:23693605782",
@@ -5059,7 +5088,9 @@
       },
       "hora": "15:35",
       "preco_base": 19.29,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 19.29,
+      "conferido": true
      },
      {
       "id": "shopee:44060398886",
@@ -5090,7 +5121,9 @@
       },
       "hora": "16:10",
       "preco_base": 75.74,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 75.74,
+      "conferido": true
      },
      {
       "id": "shopee:58218329261",
@@ -5121,7 +5154,9 @@
       },
       "hora": "16:45",
       "preco_base": 11.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.99,
+      "conferido": true
      },
      {
       "id": "https://s.shopee.com.br/1qe6JPn67T",
@@ -5153,7 +5188,8 @@
       "conferido": true,
       "hora": "17:20",
       "preco_base": 35.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 35.9
      },
      {
       "id": "https://s.shopee.com.br/BVsKM6i6v",
@@ -5185,7 +5221,8 @@
       "conferido": true,
       "hora": "17:55",
       "preco_base": 10.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 10.99
      },
      {
       "id": "https://s.shopee.com.br/9Kk7FCgTZd",
@@ -5217,7 +5254,8 @@
       "conferido": true,
       "hora": "18:30",
       "preco_base": 27.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 27.99
      },
      {
       "id": "https://s.shopee.com.br/9pgNq7eZYk",
@@ -5249,7 +5287,8 @@
       "conferido": true,
       "hora": "19:05",
       "preco_base": 29.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 29.99
      },
      {
       "id": "https://s.shopee.com.br/9fMxdofCtj",
@@ -5281,7 +5320,8 @@
       "conferido": true,
       "hora": "19:40",
       "preco_base": 39.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 39.9
      },
      {
       "id": "https://s.shopee.com.br/8pnqeHiNaa",
@@ -5313,7 +5353,8 @@
       "conferido": true,
       "hora": "20:15",
       "preco_base": 28.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 28.99
      },
      {
       "id": "https://s.shopee.com.br/5VXOg6nTvp",
@@ -5345,7 +5386,8 @@
       "conferido": true,
       "hora": "20:50",
       "preco_base": 10.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 10.99
      },
      {
       "id": "https://s.shopee.com.br/5fqosPmqas",
@@ -5377,7 +5419,8 @@
       "conferido": true,
       "hora": "21:25",
       "preco_base": 39.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 39.9
      },
      {
       "id": "https://s.shopee.com.br/5qAF4imDFv",
@@ -5409,7 +5452,107 @@
       "conferido": true,
       "hora": "22:00",
       "preco_base": 19.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 19.99
+     },
+     {
+      "id": "shopee:13959278641",
+      "link": "https://s.shopee.com.br/5Aut4tPe2c",
+      "titulo": "LIXA De Unha 100/180 Lavável Profissional",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "13959278641",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820md-mpwn9bmdf5s3ac",
+      "avaliacao": 4.9,
+      "vendidos": 1573,
+      "preco": "1.49",
+      "preco_antigo": "4.03",
+      "desconto": 63,
+      "hist": {
+       "dias": 7,
+       "periodo": 9,
+       "minimo": 1.49,
+       "normal": 1.49,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "hora": "10:15",
+      "preco_base": 1.49,
+      "status": "ok",
+      "nova": "09:51",
+      "conferido": true
+     },
+     {
+      "id": "shopee:46815274709",
+      "link": "https://s.shopee.com.br/1qeR6lyGTH",
+      "titulo": "Base em Gel Blindada Real Love 15ml Led UV",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "46815274709",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820ln-mtww56aw16o29c",
+      "avaliacao": 4.7,
+      "vendidos": 4210,
+      "preco": "13.99",
+      "preco_antigo": "21.52",
+      "desconto": 35,
+      "hist": {
+       "dias": 9,
+       "periodo": 9,
+       "minimo": 12.99,
+       "normal": 13.99,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "hora": "10:45",
+      "preco_base": 13.99,
+      "status": "ok",
+      "nova": "09:51",
+      "conferido": true
+     },
+     {
+      "id": "shopee:55565840092",
+      "link": "https://s.shopee.com.br/5LEJHBgsQZ",
+      "titulo": "Kit Manicure Premium Alicate de Cutícula + Palito + Espátula Mista Aço Inox com Silicone Rosa",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "55565840092",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258t-mrrpcw9a9r7k81",
+      "avaliacao": 4.7,
+      "vendidos": 371,
+      "preco": "23.90",
+      "preco_antigo": "33.66",
+      "desconto": 29,
+      "hist": {
+       "dias": 9,
+       "periodo": 9,
+       "minimo": 23.9,
+       "normal": 23.9,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "hora": "11:15",
+      "preco_base": 23.9,
+      "status": "ok",
+      "nova": "09:51",
+      "conferido": true
      }
     ],
     "Achados": [
@@ -5443,7 +5586,9 @@
       "faixa": "isca",
       "hora": "08:00",
       "preco_base": 18.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 18.9,
+      "conferido": true
      },
      {
       "id": "shopee:20999381894",
@@ -5475,7 +5620,9 @@
       "faixa": "isca",
       "hora": "08:35",
       "preco_base": 19.3,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 19.3,
+      "conferido": true
      },
      {
       "id": "shopee:22098082869",
@@ -5507,7 +5654,9 @@
       "faixa": "isca",
       "hora": "09:10",
       "preco_base": 16.95,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 16.95,
+      "conferido": true
      },
      {
       "id": "shopee:9554358075",
@@ -5539,7 +5688,9 @@
       "faixa": "medio",
       "hora": "09:45",
       "preco_base": 140.67,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 140.67,
+      "conferido": true
      },
      {
       "id": "shopee:22101448576",
@@ -5571,7 +5722,9 @@
       "faixa": "isca",
       "hora": "10:20",
       "preco_base": 24.15,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 24.15,
+      "conferido": true
      },
      {
       "id": "shopee:22697063003",
@@ -5603,7 +5756,9 @@
       "faixa": "isca",
       "hora": "10:55",
       "preco_base": 14.45,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 14.45,
+      "conferido": true
      },
      {
       "id": "shopee:55468273100",
@@ -5635,7 +5790,9 @@
       "faixa": "isca",
       "hora": "11:30",
       "preco_base": 8.16,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 8.16,
+      "conferido": true
      },
      {
       "id": "shopee:58204057552",
@@ -5667,7 +5824,9 @@
       "faixa": "medio",
       "hora": "12:05",
       "preco_base": 34.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 34.9,
+      "conferido": true
      },
      {
       "id": "shopee:58268287031",
@@ -5699,7 +5858,9 @@
       "faixa": "medio",
       "hora": "12:40",
       "preco_base": 39.98,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 39.98,
+      "conferido": true
      },
      {
       "id": "shopee:44553066762",
@@ -5731,7 +5892,9 @@
       "faixa": "medio",
       "hora": "13:15",
       "preco_base": 54.95,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 54.95,
+      "conferido": true
      },
      {
       "id": "shopee:22193197244",
@@ -5763,7 +5926,9 @@
       "faixa": "isca",
       "hora": "13:50",
       "preco_base": 16.4,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 16.4,
+      "conferido": true
      },
      {
       "id": "shopee:41310997842",
@@ -5795,7 +5960,9 @@
       "faixa": "isca",
       "hora": "14:25",
       "preco_base": 10.1,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 10.1,
+      "conferido": true
      },
      {
       "id": "shopee:42357419859",
@@ -5827,7 +5994,9 @@
       "faixa": "isca",
       "hora": "15:00",
       "preco_base": 10.88,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 10.88,
+      "conferido": true
      },
      {
       "id": "shopee:58260043103",
@@ -5844,22 +6013,24 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820lz-mtep6chc7hfld2",
       "avaliacao": 4.8,
       "vendidos": 2805,
-      "preco": "10.00",
-      "preco_antigo": "20.00",
-      "desconto": 50,
+      "preco": "16.99",
+      "preco_antigo": "19.99",
+      "desconto": 15,
       "hist": {
        "dias": 8,
        "periodo": 8,
        "minimo": 10.0,
        "normal": 10.0,
-       "nivel": "normal",
+       "nivel": "caro",
        "selo": "",
        "falso": false
       },
       "faixa": "isca",
       "hora": "15:35",
       "preco_base": 10.0,
-      "status": "ok"
+      "status": "subiu",
+      "preco_agora": 16.99,
+      "conferido": true
      },
      {
       "id": "shopee:22193252571",
@@ -5891,7 +6062,9 @@
       "faixa": "isca",
       "hora": "16:10",
       "preco_base": 15.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 15.99,
+      "conferido": true
      },
      {
       "id": "shopee:23993565028",
@@ -5923,7 +6096,9 @@
       "faixa": "isca",
       "hora": "16:45",
       "preco_base": 24.98,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 24.98,
+      "conferido": true
      },
      {
       "id": "https://s.shopee.com.br/2LaMvR1JML",
@@ -5956,7 +6131,8 @@
       "faixa": "isca",
       "hora": "17:20",
       "preco_base": 11.89,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 11.89
      },
      {
       "id": "https://s.shopee.com.br/6fjM5OkoZe",
@@ -5989,7 +6165,8 @@
       "faixa": "isca",
       "hora": "17:55",
       "preco_base": 16.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 16.99
      },
      {
       "id": "https://s.shopee.com.br/5fqotYocbI",
@@ -6006,23 +6183,24 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820lp-mo05fes4kzcyad",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "13.45",
-      "preco_antigo": "39.56",
-      "desconto": 66,
+      "preco": "20.98",
+      "preco_antigo": "40.35",
+      "desconto": 48,
       "hist": {
        "dias": 9,
        "periodo": 9,
        "minimo": 20.98,
        "normal": 20.98,
-       "nivel": "otimo",
-       "selo": "🏆 Menor preço em 9 dias",
+       "nivel": "normal",
+       "selo": "",
        "falso": false
       },
       "conferido": true,
       "faixa": "isca",
       "hora": "18:30",
       "preco_base": 13.45,
-      "status": "ok"
+      "status": "subiu",
+      "preco_agora": 20.98
      },
      {
       "id": "https://s.shopee.com.br/7fbtHEh0Xs",
@@ -6055,7 +6233,8 @@
       "faixa": "isca",
       "hora": "19:05",
       "preco_base": 21.63,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 21.63
      },
      {
       "id": "https://s.shopee.com.br/6An5UTmiaV",
@@ -6088,7 +6267,8 @@
       "faixa": "isca",
       "hora": "19:40",
       "preco_base": 29.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 29.9
      },
      {
       "id": "https://s.shopee.com.br/2gDDK302h0",
@@ -6121,7 +6301,8 @@
       "faixa": "isca",
       "hora": "20:15",
       "preco_base": 15.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 15.99
      },
      {
       "id": "https://s.shopee.com.br/AKceS8Wr88",
@@ -6154,7 +6335,8 @@
       "faixa": "isca",
       "hora": "20:50",
       "preco_base": 10.49,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 10.49
      },
      {
       "id": "https://s.shopee.com.br/7AfcgJiuYj",
@@ -6187,7 +6369,8 @@
       "faixa": "medio",
       "hora": "21:25",
       "preco_base": 146.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 146.9
      },
      {
       "id": "https://s.shopee.com.br/907Grgbvpk",
@@ -6220,7 +6403,106 @@
       "faixa": "medio",
       "hora": "22:00",
       "preco_base": 56.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 56.99
+     },
+     {
+      "id": "shopee:48717947960",
+      "link": "https://s.shopee.com.br/1BOkJaHask",
+      "titulo": "Fone De Ouvido Inpods 13 Bluetooth Sem Fio Com Microfone Fones esportivos Adequado Branco",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "48717947960",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825bb-mt7fxycgurra13",
+      "avaliacao": 4.7,
+      "vendidos": 2311,
+      "preco": "19.98",
+      "preco_antigo": "68.90",
+      "desconto": 71,
+      "hist": {
+       "dias": 6,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "10:15",
+      "preco_base": 19.98,
+      "status": "ok",
+      "nova": "09:53",
+      "conferido": true
+     },
+     {
+      "id": "shopee:20498295169",
+      "link": "https://s.shopee.com.br/9pgidY1Sc1",
+      "titulo": "Diversos modelos de bolsas térmicas, lancheiras, porta-garrafas, portáteis, ideais para o trabalho e para a academia.",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "20498295169",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-824hs-mdvqwtu13abm6f",
+      "avaliacao": 4.8,
+      "vendidos": 2294,
+      "preco": "20.99",
+      "preco_antigo": "49.98",
+      "desconto": 58,
+      "hist": {
+       "dias": 9,
+       "periodo": 9,
+       "minimo": 20.99,
+       "normal": 20.99,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "10:45",
+      "preco_base": 20.99,
+      "status": "ok",
+      "nova": "09:53",
+      "conferido": true
+     },
+     {
+      "id": "shopee:28686594574",
+      "link": "https://s.shopee.com.br/7KzNevTJf4",
+      "titulo": "Almofada De Sucção De Silicone Para Dispositivo Elétrico De Celular , Ventosa De Borracha Com Suporte",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "28686594574",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rfgb-m9seagczqff3ec",
+      "avaliacao": 4.8,
+      "vendidos": 2204,
+      "preco": "7.99",
+      "preco_antigo": "15.98",
+      "desconto": 50,
+      "hist": {
+       "dias": 9,
+       "periodo": 9,
+       "minimo": 7.99,
+       "normal": 7.99,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "11:15",
+      "preco_base": 7.99,
+      "status": "ok",
+      "nova": "09:53",
+      "conferido": true
      }
     ],
     "Beleza": [
@@ -6250,7 +6532,8 @@
       "conferido": true,
       "hora": "08:00",
       "preco_base": 56.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 56.9
      },
      {
       "id": "https://s.shopee.com.br/2BGwfaKPzp",
@@ -6278,7 +6561,8 @@
       "conferido": true,
       "hora": "09:15",
       "preco_base": 16.64,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 16.64
      },
      {
       "id": "https://s.shopee.com.br/3VmKG2FLGe",
@@ -6306,7 +6590,8 @@
       "conferido": true,
       "hora": "10:35",
       "preco_base": 29.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 29.9
      },
      {
       "id": "https://s.shopee.com.br/4LLRFZCAZv",
@@ -6334,7 +6619,8 @@
       "conferido": true,
       "hora": "11:50",
       "preco_base": 48.9,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 48.9
      },
      {
       "id": "https://s.shopee.com.br/4qHhqUAGZ2",
@@ -6362,7 +6648,8 @@
       "conferido": true,
       "hora": "13:05",
       "preco_base": 39.13,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 39.13
      },
      {
       "id": "https://s.shopee.com.br/5AuYF68zt8",
@@ -6394,7 +6681,8 @@
       "conferido": true,
       "hora": "14:20",
       "preco_base": 10.99,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 10.99
      },
      {
       "id": "https://s.shopee.com.br/50b82n9dE7",
@@ -6422,7 +6710,8 @@
       "conferido": true,
       "hora": "15:40",
       "preco_base": 39.13,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 39.13
      },
      {
       "id": "https://s.shopee.com.br/W8igWQlMI",
@@ -6450,7 +6739,8 @@
       "conferido": true,
       "hora": "16:55",
       "preco_base": 39.65,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 39.65
      },
      {
       "id": "https://s.shopee.com.br/LpIUDROhH",
@@ -6478,7 +6768,8 @@
       "conferido": true,
       "hora": "18:10",
       "preco_base": 38.97,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 38.97
      },
      {
       "id": "https://s.shopee.com.br/qlZ58PUgO",
@@ -6495,9 +6786,9 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-meeb6o4j241s19",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "25.19",
-      "preco_antigo": "52.48",
-      "desconto": 52,
+      "preco": "44.96",
+      "preco_antigo": "52.89",
+      "desconto": 15,
       "hist": {
        "dias": 2,
        "nivel": "",
@@ -6506,7 +6797,8 @@
       "conferido": true,
       "hora": "19:25",
       "preco_base": 25.19,
-      "status": "ok"
+      "status": "subiu",
+      "preco_agora": 44.96
      },
      {
       "id": "https://s.shopee.com.br/gS8spQ81N",
@@ -6534,7 +6826,8 @@
       "conferido": true,
       "hora": "20:45",
       "preco_base": 163.08,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 163.08
      },
      {
       "id": "https://s.shopee.com.br/1BOPTkOE0U",
@@ -6562,12 +6855,13 @@
       "conferido": true,
       "hora": "22:00",
       "preco_base": 10.0,
-      "status": "ok"
+      "status": "ok",
+      "preco_agora": 10.0
      }
     ]
    },
    "feita_em": "00:34",
-   "conferido_em": "00:34"
+   "conferido_em": "09:53"
   }
  },
  "item_ids": {
