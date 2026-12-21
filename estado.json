@@ -257,7 +257,7 @@
   "shopee:58266426429": "2026-12-08",
   "shopee:22998097667": "2026-12-16",
   "shopee:22899140914": "2026-12-21",
-  "shopee:21798259081": "2026-12-16",
+  "shopee:21798259081": "2026-12-21",
   "shopee:20099202888": "2026-12-20",
   "shopee:18599879164": "2026-12-21",
   "shopee:23598083863": "2026-12-21",
@@ -275,7 +275,7 @@
   "shopee:23494419761": "2026-12-09",
   "shopee:23493930815": "2026-12-09",
   "shopee:23096150316": "2026-12-21",
-  "shopee:22892686035": "2026-12-09",
+  "shopee:22892686035": "2026-12-21",
   "shopee:22593832914": "2026-12-09",
   "shopee:22092236916": "2026-12-09",
   "shopee:58252076983": "2026-12-09",
@@ -289,7 +289,7 @@
   "https://s.shopee.com.br/40iaqxDRGq": "2026-12-21",
   "https://s.shopee.com.br/1qe6GyLgfj": "2026-12-18",
   "https://s.shopee.com.br/2BGwfaKPzp": "2026-12-18",
-  "shopee:23499358077": "2026-12-16",
+  "shopee:23499358077": "2026-12-21",
   "shopee:23798128210": "2026-12-21",
   "shopee:21797631048": "2026-12-21",
   "shopee:23694425028": "2026-12-09",
@@ -313,7 +313,7 @@
   "shopee:45054396139": "2026-12-10",
   "shopee:23093960843": "2026-12-10",
   "shopee:58208398435": "2026-12-10",
-  "shopee:22394412338": "2026-12-10",
+  "shopee:22394412338": "2026-12-21",
   "shopee:22192647025": "2026-12-10",
   "shopee:58250773364": "2026-12-10",
   "https://s.shopee.com.br/30q3iYoPSq": "2026-12-10",
@@ -344,7 +344,7 @@
   "shopee:23799029495": "2026-12-11",
   "shopee:23898629830": "2026-12-19",
   "shopee:51269297210": "2026-12-18",
-  "shopee:23697491383": "2026-12-11",
+  "shopee:23697491383": "2026-12-21",
   "shopee:17686486549": "2026-12-18",
   "shopee:23993462502": "2026-12-19",
   "https://s.shopee.com.br/70MCStlV57": "2026-12-20",
@@ -711,7 +711,8 @@
   "https://s.shopee.com.br/6fjM5SRwXC": "2026-12-21",
   "https://s.shopee.com.br/4LLRJ6thJQ": "2026-12-21",
   "https://s.shopee.com.br/2qWdWLzPM3": "2026-12-21",
-  "shopee:22299211492": "2026-12-21"
+  "shopee:22299211492": "2026-12-21",
+  "shopee:22493344923": "2026-12-21"
  },
  "dias": {
   "2026-12-19": {
@@ -6853,7 +6854,8 @@
       "preco_base": 14.9,
       "status": "ok",
       "nova": "09:58",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 14.9
      },
      {
       "id": "shopee:22194081931",
@@ -6886,7 +6888,8 @@
       "preco_base": 33.37,
       "status": "ok",
       "nova": "09:58",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 33.37
      },
      {
       "id": "shopee:22899140914",
@@ -6919,6 +6922,106 @@
       "preco_base": 79.9,
       "status": "ok",
       "nova": "09:58",
+      "conferido": true,
+      "preco_agora": 79.9
+     },
+     {
+      "id": "shopee:23697491383",
+      "link": "https://s.shopee.com.br/6q3EKdzP7A",
+      "titulo": "Sache Refil Gel UV/Led D&Z Gel Control - 15ml",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23697491383",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lv1wo0xi274f1b",
+      "avaliacao": 4.9,
+      "vendidos": 984,
+      "preco": "19.79",
+      "preco_antigo": "29.98",
+      "desconto": 34,
+      "hist": {
+       "dias": 8,
+       "periodo": 12,
+       "minimo": 19.79,
+       "normal": 19.79,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "hora": "14:10",
+      "preco_base": 19.79,
+      "status": "ok",
+      "nova": "13:50",
+      "conferido": true
+     },
+     {
+      "id": "shopee:23499358077",
+      "link": "https://s.shopee.com.br/1gL6ameuDE",
+      "titulo": "Amolador de Alicates Unhas Cutículas Manicure Afiador Manual",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23499358077",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825zr-mle9nwl86qkv19",
+      "avaliacao": 4.6,
+      "vendidos": 1322,
+      "preco": "10.90",
+      "preco_antigo": "19.82",
+      "desconto": 45,
+      "hist": {
+       "dias": 12,
+       "periodo": 12,
+       "minimo": 10.9,
+       "normal": 10.9,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "hora": "14:40",
+      "preco_base": 10.9,
+      "status": "ok",
+      "nova": "13:50",
+      "conferido": true
+     },
+     {
+      "id": "shopee:21798259081",
+      "link": "https://s.shopee.com.br/8VBQSADvLf",
+      "titulo": "kit preparadores de unha de gel top coat primer acid primer gel lirio original acabamento perfeito 14 ml",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "21798259081",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7raun-mazmg2uilk6a3b",
+      "avaliacao": 4.8,
+      "vendidos": 1009,
+      "preco": "11.99",
+      "preco_antigo": "21.80",
+      "desconto": 45,
+      "hist": {
+       "dias": 12,
+       "periodo": 12,
+       "minimo": 11.89,
+       "normal": 11.89,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "hora": "15:10",
+      "preco_base": 11.99,
+      "status": "ok",
+      "nova": "13:50",
       "conferido": true
      }
     ],
@@ -7614,15 +7717,15 @@
       "imagem": "https://cf.shopee.com.br/file/sg-11134201-8261z-ml25b72c1ds21d",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "20.99",
-      "preco_antigo": "69.97",
-      "desconto": 70,
+      "preco": "25.42",
+      "preco_antigo": "68.70",
+      "desconto": 63,
       "hist": {
        "dias": 12,
        "periodo": 12,
        "minimo": 20.99,
        "normal": 20.99,
-       "nivel": "normal",
+       "nivel": "caro",
        "selo": "",
        "falso": false
       },
@@ -7630,8 +7733,8 @@
       "faixa": "isca",
       "hora": "19:40",
       "preco_base": 20.99,
-      "status": "ok",
-      "preco_agora": 20.99
+      "status": "subiu",
+      "preco_agora": 25.42
      },
      {
       "id": "https://s.shopee.com.br/5fqotcVkYq",
@@ -7797,7 +7900,8 @@
       "preco_base": 10.0,
       "status": "ok",
       "nova": "10:00",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 10.0
      },
      {
       "id": "shopee:23096150316",
@@ -7831,7 +7935,8 @@
       "preco_base": 9.89,
       "status": "ok",
       "nova": "10:00",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 9.89
      },
      {
       "id": "shopee:23798128210",
@@ -7865,6 +7970,109 @@
       "preco_base": 25.88,
       "status": "ok",
       "nova": "10:00",
+      "conferido": true,
+      "preco_agora": 25.88
+     },
+     {
+      "id": "shopee:22493344923",
+      "link": "https://s.shopee.com.br/9pgo2oPvht",
+      "titulo": "Necessaire Feminina Personalizada com Inicial Box com Alça Porta Maquiagem Bolsa Viagem",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22493344923",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m0-mm9n38usw7wn9a",
+      "avaliacao": 4.9,
+      "vendidos": 4324,
+      "preco": "19.68",
+      "preco_antigo": "24.91",
+      "desconto": 21,
+      "hist": {
+       "dias": 12,
+       "periodo": 12,
+       "minimo": 24.9,
+       "normal": 24.9,
+       "nivel": "otimo",
+       "selo": "🏆 Menor preço em 12 dias",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "14:15",
+      "preco_base": 19.68,
+      "status": "ok",
+      "nova": "13:53",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22892686035",
+      "link": "https://s.shopee.com.br/1gL6Ji6Ndv",
+      "titulo": "Fone de Ouvido entrada lightning para Iphone Microfone Bluetooth",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22892686035",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rbkc-lpcgfnwj651k1e",
+      "avaliacao": 4.7,
+      "vendidos": 3713,
+      "preco": "11.49",
+      "preco_antigo": "30.24",
+      "desconto": 62,
+      "hist": {
+       "dias": 12,
+       "periodo": 12,
+       "minimo": 11.48,
+       "normal": 11.49,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "14:45",
+      "preco_base": 11.49,
+      "status": "ok",
+      "nova": "13:53",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22394412338",
+      "link": "https://s.shopee.com.br/115R84RBZK",
+      "titulo": "Fita Dupla Face Extra Forte Transparente NanoGel Silicone Mágica Adesiva Cola na Parede Móvel Porta",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22394412338",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-824j2-mej1dpheg6pubc",
+      "avaliacao": 4.8,
+      "vendidos": 23602,
+      "preco": "10.00",
+      "preco_antigo": "25.00",
+      "desconto": 60,
+      "hist": {
+       "dias": 12,
+       "periodo": 12,
+       "minimo": 10.0,
+       "normal": 10.0,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "15:15",
+      "preco_base": 10.0,
+      "status": "ok",
+      "nova": "13:53",
       "conferido": true
      }
     ],
@@ -7913,9 +8121,9 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134201-820ln-mr7eqciov3lz66",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "56.90",
-      "preco_antigo": "64.66",
-      "desconto": 12,
+      "preco": "49.90",
+      "preco_antigo": "63.16",
+      "desconto": 21,
       "hist": {
        "dias": 3,
        "nivel": "",
@@ -7924,8 +8132,8 @@
       "conferido": true,
       "hora": "09:15",
       "preco_base": 56.9,
-      "status": "ok",
-      "preco_agora": 56.9
+      "status": "baixou",
+      "preco_agora": 49.9
      },
      {
       "id": "https://s.shopee.com.br/30q3f7HFHX",
@@ -8220,7 +8428,7 @@
     ]
    },
    "feita_em": "00:44",
-   "conferido_em": "10:00"
+   "conferido_em": "13:53"
   }
  },
  "item_ids": {
