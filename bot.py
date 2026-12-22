@@ -783,12 +783,29 @@ def lista_bloqueadas(config: dict, g: dict) -> list:
 
 
 # ---- mix de faixas de preço (iscas para ganhar cliques + poucos caros para comissão)
-NOMES_FAIXA = {"isca": "🎣 Isca (para ganhar o clique)", "medio": "⚖️ Preço médio", "caro": "💰 Comissão (produto caro)"}
+NOMES_FAIXA = {"isca": "🎣 Isca (para ganhar o clique)", "medio": "⚖️ Preço médio", "eletro": "🏠 Eletrodoméstico (preço bom)", "caro": "💰 Comissão (produto caro)"}
+
+
+def da_categoria(o: dict, f: dict) -> bool:
+    """Faixa por categoria (ex.: eletro): observação da planilha começa com uma das categorias
+    ou o título tem uma das palavras; e o preço é pelo menos preco_min."""
+    if numero(o.get("preco")) < numero(f.get("preco_min", 0)):
+        return False
+    obs = sem_acento(o.get("observacao"))
+    if any(obs.startswith(sem_acento(c)) for c in f.get("categorias", [])):
+        return True
+    tit = " " + re.sub(r"[^a-z0-9]+", " ", sem_acento(o.get("titulo"))) + " "
+    return any(" " + re.sub(r"[^a-z0-9]+", " ", sem_acento(w)).strip() + " " in tit for w in f.get("palavras", []))
 
 
 def faixa_de(o: dict, mix: list):
+    for f in mix:  # faixas por categoria valem antes das de preço
+        if (f.get("categorias") or f.get("palavras")) and da_categoria(o, f):
+            return f
     p = numero(o.get("preco"))
     for f in mix:
+        if f.get("categorias") or f.get("palavras"):
+            continue
         if "ate" not in f or p <= numero(f["ate"]):
             return f
     return None
@@ -826,11 +843,15 @@ def selecionar_grupo(g: dict, planilha: list, da_api_lista: list, estado: dict, 
     mix, cotas = cotas_do_mix(g, dia, n)
     usadas = {}
 
-    def cabe(o, forcar=False) -> bool:
+    def cabe(o, forcar=False, antes=False) -> bool:
         if not mix:
             return True
         f = faixa_de(o, mix)
-        if not f or not preco_bom_ok(o, f):
+        if not f:
+            return False
+        # item da planilha ainda sem preço de hoje: deixa passar para conferir (e checa de novo depois)
+        adiar = antes and api and f.get("so_preco_bom") and o.get("origem") != "api" and not o.get("conferido")
+        if not preco_bom_ok(o, f) and not adiar:
             return False
         if forcar:
             return "ate" in f  # completando: só iscas e médios
@@ -860,7 +881,7 @@ def selecionar_grupo(g: dict, planilha: list, da_api_lista: list, estado: dict, 
         for o in ordenar(planilha, postados, dia, folga):
             if len(escolhidas) >= n:
                 break
-            if id(o) in ids or not aceitavel(o, escolhidas, bloqueadas) or not cabe(o, forcar):
+            if id(o) in ids or not aceitavel(o, escolhidas, bloqueadas) or not cabe(o, forcar, antes=True):
                 continue
             if api and cont["conferidas"] < n * 3:  # confere o preço de hoje antes de escolher
                 cont["conferidas"] += 1
@@ -876,8 +897,12 @@ def selecionar_grupo(g: dict, planilha: list, da_api_lista: list, estado: dict, 
                         continue
                     aplicar_preco(o, info)
                     o["conferido"] = True
-                    if not cabe(o, forcar):  # o preço de hoje mudou a faixa
+                    if not cabe(o, forcar):  # o preço de hoje mudou a faixa (ou não está bom)
                         continue
+                elif mix and not cabe(o, forcar):  # não deu para conferir: sem preço bom comprovado
+                    continue
+            elif mix and not cabe(o, forcar):  # sem conferir hoje: só entra se o preço bom já é conhecido
+                continue
             escolher(o)
 
     passe(False)

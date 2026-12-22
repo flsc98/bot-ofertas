@@ -84,7 +84,11 @@
           "pet",
           "garrafa térmica",
           "fitness",
-          "viagem"
+          "viagem",
+          "air fryer",
+          "aspirador de pó",
+          "liquidificador",
+          "cafeteira elétrica"
         ],
         "avaliacao_minima": 4.6,
         "vendas_minimas": 500
@@ -93,12 +97,63 @@
         {
           "nome": "isca",
           "ate": 30,
-          "qtd": 19
+          "qtd": 16
         },
         {
           "nome": "medio",
           "ate": 150,
-          "qtd": 4
+          "qtd": 3
+        },
+        {
+          "nome": "eletro",
+          "qtd": 4,
+          "so_preco_bom": true,
+          "preco_min": 60,
+          "categorias": [
+            "Eletrodomésticos"
+          ],
+          "palavras": [
+            "air fryer",
+            "fritadeira elétrica",
+            "liquidificador",
+            "cafeteira",
+            "aspirador de pó",
+            "robô aspirador",
+            "sanduicheira",
+            "panela elétrica",
+            "mixer",
+            "batedeira",
+            "chaleira elétrica",
+            "ferro de passar",
+            "processador de alimentos",
+            "grill elétrico",
+            "umidificador",
+            "purificador",
+            "micro-ondas",
+            "microondas",
+            "frigobar",
+            "espremedor",
+            "geladeira",
+            "refrigerador",
+            "smart tv",
+            "fogão",
+            "cooktop",
+            "lavadora",
+            "máquina de lavar",
+            "tanquinho",
+            "lava-louças",
+            "lava louças",
+            "ar-condicionado",
+            "ar condicionado",
+            "freezer",
+            "forno elétrico",
+            "depurador",
+            "adega",
+            "secadora",
+            "pipoqueira elétrica",
+            "ventilador de coluna",
+            "ventilador de mesa"
+          ]
         },
         {
           "nome": "caro",
