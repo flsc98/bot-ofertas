@@ -436,7 +436,7 @@
   "shopee:58211617372": "2026-12-12",
   "shopee:58209172615": "2026-12-21",
   "shopee:18098210626": "2026-12-12",
-  "shopee:58218789769": "2026-12-12",
+  "shopee:58218789769": "2026-12-23",
   "shopee:22295189209": "2026-12-12",
   "shopee:58267149636": "2026-12-20",
   "shopee:21698142706": "2026-12-20",
@@ -754,7 +754,9 @@
   "shopee:22592864482": "2026-12-23",
   "shopee:23598387814": "2026-12-23",
   "shopee:40584981252": "2026-12-23",
-  "shopee:22595038279": "2026-12-23"
+  "shopee:22595038279": "2026-12-23",
+  "shopee:23494453580": "2026-12-23",
+  "shopee:22294690788": "2026-12-23"
  },
  "dias": {
   "2026-12-21": {
@@ -6884,7 +6886,8 @@
       "preco_base": 21.3,
       "status": "ok",
       "nova": "09:56",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 21.3
      },
      {
       "id": "shopee:22994858059",
@@ -6913,7 +6916,8 @@
       "preco_base": 16.09,
       "status": "ok",
       "nova": "09:56",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 16.09
      }
     ],
     "Achados": [
@@ -7723,7 +7727,8 @@
       "preco_base": 12.73,
       "status": "ok",
       "nova": "09:59",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 12.73
      },
      {
       "id": "shopee:40584981252",
@@ -7753,7 +7758,8 @@
       "preco_base": 16.9,
       "status": "ok",
       "nova": "09:59",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 16.9
      },
      {
       "id": "shopee:22595038279",
@@ -7783,6 +7789,101 @@
       "preco_base": 19.0,
       "status": "ok",
       "nova": "09:59",
+      "conferido": true,
+      "preco_agora": 19.0
+     },
+     {
+      "id": "shopee:23494453580",
+      "link": "https://s.shopee.com.br/2gDhgPHrlu",
+      "titulo": "Espremedor Chef Gourmet De Limão Aço Inox Maciço Super Forte",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23494453580",
+      "imagem": "https://cf.shopee.com.br/file/br-11134201-820ly-mqy3t39aom4m37",
+      "avaliacao": 4.6,
+      "vendidos": 1577,
+      "preco": "10.43",
+      "preco_antigo": "14.90",
+      "desconto": 30,
+      "hist": {
+       "dias": 0,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "14:15",
+      "preco_base": 10.43,
+      "status": "ok",
+      "nova": "13:55",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22294690788",
+      "link": "https://s.shopee.com.br/7KzXEyeEyI",
+      "titulo": "Mini Aspirador de Pó Portátil Sem Fio Sucção 3 em 1 USB Recarregável Bivolt 120w",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22294690788",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258w-mr7aaqueno5caf",
+      "avaliacao": 4.6,
+      "vendidos": 803,
+      "preco": "24.99",
+      "preco_antigo": "49.98",
+      "desconto": 50,
+      "hist": {
+       "dias": 0,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "14:45",
+      "preco_base": 24.99,
+      "status": "ok",
+      "nova": "13:55",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58218789769",
+      "link": "https://s.shopee.com.br/4LLrm09Xr6",
+      "titulo": "Kit Com 10 potes 800ml Tampa Com Trava Marmita Fitness Lavavel Freezer Microondas Durável BPAFree",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58218789769",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lh-mtgocqbezvggb5",
+      "avaliacao": 4.9,
+      "vendidos": 7669,
+      "preco": "29.90",
+      "preco_antigo": "59.80",
+      "desconto": 50,
+      "hist": {
+       "dias": 13,
+       "periodo": 13,
+       "minimo": 29.9,
+       "normal": 29.9,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "15:15",
+      "preco_base": 29.9,
+      "status": "ok",
+      "nova": "13:55",
       "conferido": true
      }
     ],
@@ -7802,9 +7903,9 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820l9-mso8wwe2hypz27",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "62.90",
-      "preco_antigo": "",
-      "desconto": 0,
+      "preco": "49.07",
+      "preco_antigo": "62.91",
+      "desconto": 22,
       "hist": {
        "dias": 3,
        "nivel": "",
@@ -7813,8 +7914,8 @@
       "conferido": true,
       "hora": "08:00",
       "preco_base": 62.9,
-      "status": "ok",
-      "preco_agora": 62.9
+      "status": "baixou",
+      "preco_agora": 49.07
      },
      {
       "id": "https://s.shopee.com.br/2BGwfaKPzp",
@@ -8142,7 +8243,7 @@
     ]
    },
    "feita_em": "00:40",
-   "conferido_em": "09:59"
+   "conferido_em": "13:55"
   }
  },
  "item_ids": {
