@@ -331,7 +331,7 @@
   "shopee:23898540847": "2026-12-22",
   "shopee:58213559409": "2026-12-18",
   "shopee:40331456554": "2026-12-22",
-  "shopee:22092998564": "2026-12-10",
+  "shopee:22092998564": "2026-12-23",
   "shopee:58269531963": "2026-12-22",
   "shopee:58254734257": "2026-12-22",
   "shopee:46815274709": "2026-12-18",
@@ -454,7 +454,7 @@
   "shopee:22394064681": "2026-12-13",
   "shopee:12016728643": "2026-12-13",
   "shopee:22693121386": "2026-12-13",
-  "shopee:58253573742": "2026-12-13",
+  "shopee:58253573742": "2026-12-23",
   "https://s.shopee.com.br/9V3XSVPfHm": "2026-12-13",
   "https://s.shopee.com.br/9zzo3QNlGx": "2026-12-13",
   "https://s.shopee.com.br/7pvJTXgNCv": "2026-12-13",
@@ -756,7 +756,9 @@
   "shopee:40584981252": "2026-12-23",
   "shopee:22595038279": "2026-12-23",
   "shopee:23494453580": "2026-12-23",
-  "shopee:22294690788": "2026-12-23"
+  "shopee:22294690788": "2026-12-23",
+  "shopee:58204356730": "2026-12-23",
+  "shopee:40881634244": "2026-12-23"
  },
  "dias": {
   "2026-12-21": {
@@ -6918,6 +6920,39 @@
       "nova": "09:56",
       "conferido": true,
       "preco_agora": 16.09
+     },
+     {
+      "id": "shopee:58204356730",
+      "link": "https://s.shopee.com.br/6VQRRz2FWE",
+      "titulo": "Molde F1 para PÉS e Mao Dual Form Unhas em Gel Transparente 12/14 Tamanhos 120/150 Peças Seca Cabine Uv Led",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58204356730",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lb-mwd7k5i3sgzm17",
+      "avaliacao": 5.0,
+      "vendidos": 757,
+      "preco": "29.99",
+      "preco_antigo": "",
+      "desconto": 0,
+      "hist": {
+       "dias": 14,
+       "periodo": 14,
+       "minimo": 35.99,
+       "normal": 35.99,
+       "nivel": "otimo",
+       "selo": "🏆 Menor preço em 14 dias",
+       "falso": false
+      },
+      "hora": "19:10",
+      "preco_base": 29.99,
+      "status": "ok",
+      "nova": "18:46",
+      "conferido": true
      }
     ],
     "Achados": [
@@ -7514,7 +7549,7 @@
       "imagem": "https://cf.shopee.com.br/file/sg-11134201-822yz-mi8voaunyole28",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "15.04",
+      "preco": "19.99",
       "preco_antigo": "",
       "desconto": 0,
       "hist": {
@@ -7522,7 +7557,7 @@
        "periodo": 14,
        "minimo": 14.93,
        "normal": 14.98,
-       "nivel": "normal",
+       "nivel": "caro",
        "selo": "",
        "falso": true
       },
@@ -7530,8 +7565,8 @@
       "faixa": "isca",
       "hora": "19:05",
       "preco_base": 15.04,
-      "status": "ok",
-      "preco_agora": 15.04
+      "status": "subiu",
+      "preco_agora": 19.99
      },
      {
       "id": "https://s.shopee.com.br/5qAF5vV7Dt",
@@ -7820,7 +7855,8 @@
       "preco_base": 10.43,
       "status": "ok",
       "nova": "13:55",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 10.43
      },
      {
       "id": "shopee:22294690788",
@@ -7850,7 +7886,8 @@
       "preco_base": 24.99,
       "status": "ok",
       "nova": "13:55",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 24.99
      },
      {
       "id": "shopee:58218789769",
@@ -7884,6 +7921,105 @@
       "preco_base": 29.9,
       "status": "ok",
       "nova": "13:55",
+      "conferido": true,
+      "preco_agora": 29.9
+     },
+     {
+      "id": "shopee:40881634244",
+      "link": "https://s.shopee.com.br/9pgtQQYc39",
+      "titulo": "Forma Airfryer Descartável Papel Antiaderente Redonda Quadrada 50 100 200 250 Unidades",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "40881634244",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820le-mpcphejk4eth7f",
+      "avaliacao": 4.7,
+      "vendidos": 1255,
+      "preco": "12.89",
+      "preco_antigo": "16.11",
+      "desconto": 20,
+      "hist": {
+       "dias": 0,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "19:10",
+      "preco_base": 12.89,
+      "status": "ok",
+      "nova": "18:49",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22092998564",
+      "link": "https://s.shopee.com.br/6VQQsZvdPJ",
+      "titulo": "Creatina Monohidratada Pura 1kg, 500g, 600, 300g, 300g Refil e 150g - Dark Lab",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22092998564",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820ld-ms0e8jfsnb45e1",
+      "avaliacao": 4.9,
+      "vendidos": 10073,
+      "preco": "29.90",
+      "preco_antigo": "71.19",
+      "desconto": 58,
+      "hist": {
+       "dias": 14,
+       "periodo": 14,
+       "minimo": 29.9,
+       "normal": 32.9,
+       "nivel": "otimo",
+       "selo": "🏆 Menor preço em 14 dias",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "19:40",
+      "preco_base": 29.9,
+      "status": "ok",
+      "nova": "18:49",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58253573742",
+      "link": "https://s.shopee.com.br/30qYhJuV36",
+      "titulo": "Luminária Cortina 300 Leds 3x3 Metros Natal Casamento Eventos Festa Quente / Frio / Colorido 8 Modos",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58253573742",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8262e-mjo450byzlz8ce",
+      "avaliacao": 4.8,
+      "vendidos": 5412,
+      "preco": "29.77",
+      "preco_antigo": "58.37",
+      "desconto": 49,
+      "hist": {
+       "dias": 12,
+       "periodo": 14,
+       "minimo": 27.77,
+       "normal": 29.77,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "20:10",
+      "preco_base": 29.77,
+      "status": "ok",
+      "nova": "18:49",
       "conferido": true
      }
     ],
@@ -8243,7 +8379,7 @@
     ]
    },
    "feita_em": "00:40",
-   "conferido_em": "13:55"
+   "conferido_em": "18:49"
   }
  },
  "item_ids": {
