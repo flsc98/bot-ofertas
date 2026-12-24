@@ -255,7 +255,7 @@
   "shopee:23193934887": "2026-12-08",
   "shopee:22693100347": "2026-12-08",
   "shopee:58266426429": "2026-12-08",
-  "shopee:22998097667": "2026-12-21",
+  "shopee:22998097667": "2026-12-24",
   "shopee:22899140914": "2026-12-21",
   "shopee:21798259081": "2026-12-21",
   "shopee:20099202888": "2026-12-20",
@@ -711,8 +711,8 @@
   "https://s.shopee.com.br/6fjM5SRwXC": "2026-12-21",
   "https://s.shopee.com.br/4LLRJ6thJQ": "2026-12-21",
   "https://s.shopee.com.br/2qWdWLzPM3": "2026-12-21",
-  "shopee:22299211492": "2026-12-21",
-  "shopee:22493344923": "2026-12-21",
+  "shopee:22299211492": "2026-12-24",
+  "shopee:22493344923": "2026-12-24",
   "shopee:58256926114": "2026-12-22",
   "shopee:58253326285": "2026-12-22",
   "shopee:58205889664": "2026-12-22",
@@ -6601,6 +6601,39 @@
       "preco_base": 19.99,
       "status": "ok",
       "preco_agora": 19.99
+     },
+     {
+      "id": "shopee:22998097667",
+      "link": "https://s.shopee.com.br/70MjdhY0U7",
+      "titulo": "GUI ANA Mini cabine lanterna clip de mesa led uv secagem gel Para Unhas",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22998097667",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rfh4-m46vnu5vko82b8",
+      "avaliacao": 4.9,
+      "vendidos": 238,
+      "preco": "20.98",
+      "preco_antigo": "40.35",
+      "desconto": 48,
+      "hist": {
+       "dias": 9,
+       "periodo": 10,
+       "minimo": 20.98,
+       "normal": 20.98,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "hora": "19:05",
+      "preco_base": 20.98,
+      "status": "ok",
+      "nova": "18:44",
+      "conferido": true
      }
     ],
     "Achados": [
@@ -7255,7 +7288,7 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mhpueqwbzs3me6",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "28.96",
+      "preco": "28.98",
       "preco_antigo": "",
       "desconto": 0,
       "hist": {
@@ -7272,7 +7305,7 @@
       "hora": "19:40",
       "preco_base": 28.96,
       "status": "ok",
-      "preco_agora": 28.96
+      "preco_agora": 28.98
      },
      {
       "id": "https://s.shopee.com.br/LpIXoq3OL",
@@ -7536,7 +7569,8 @@
       "preco_base": 19.98,
       "status": "ok",
       "nova": "13:55",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 19.98
      },
      {
       "id": "shopee:22693960720",
@@ -7570,7 +7604,8 @@
       "preco_base": 23.49,
       "status": "ok",
       "nova": "13:55",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 23.49
      },
      {
       "id": "shopee:57216363518",
@@ -7604,6 +7639,71 @@
       "preco_base": 15.9,
       "status": "ok",
       "nova": "13:55",
+      "conferido": true,
+      "preco_agora": 15.9
+     },
+     {
+      "id": "shopee:22493344923",
+      "link": "https://s.shopee.com.br/40j6rss41A",
+      "titulo": "Necessaire Feminina Personalizada com Inicial Box com Alça Porta Maquiagem Bolsa Viagem",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22493344923",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m0-mm9n38usw7wn9a",
+      "avaliacao": 4.9,
+      "vendidos": 4346,
+      "preco": "19.68",
+      "preco_antigo": "24.91",
+      "desconto": 21,
+      "hist": {
+       "dias": 15,
+       "periodo": 15,
+       "minimo": 19.68,
+       "normal": 24.9,
+       "nivel": "otimo",
+       "selo": "🏆 Menor preço em 15 dias",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "19:10",
+      "preco_base": 19.68,
+      "status": "ok",
+      "nova": "18:47",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22299211492",
+      "link": "https://s.shopee.com.br/8VBWqQ1tS5",
+      "titulo": "Protetor Pedal Passador Marcha Moto Protege Tenis - Universal",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22299211492",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-milx7r74vpq937",
+      "avaliacao": 4.9,
+      "vendidos": 3161,
+      "preco": "10.00",
+      "preco_antigo": "20.00",
+      "desconto": 50,
+      "hist": {
+       "dias": 3,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "19:40",
+      "preco_base": 10.0,
+      "status": "ok",
+      "nova": "18:47",
       "conferido": true
      }
     ],
@@ -7959,7 +8059,7 @@
     ]
    },
    "feita_em": "00:43",
-   "conferido_em": "13:55"
+   "conferido_em": "18:47"
   }
  },
  "item_ids": {
