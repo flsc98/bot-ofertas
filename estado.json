@@ -6807,7 +6807,7 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820lc-mr62kjvxmrycf5",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "44.99",
+      "preco": "23.99",
       "preco_antigo": "",
       "desconto": 0,
       "hist": {
@@ -6815,7 +6815,7 @@
        "periodo": 16,
        "minimo": 23.99,
        "normal": 23.99,
-       "nivel": "caro",
+       "nivel": "normal",
        "selo": "",
        "falso": true
       },
@@ -6823,8 +6823,8 @@
       "faixa": "isca",
       "hora": "16:10",
       "preco_base": 23.99,
-      "status": "subiu",
-      "preco_agora": 44.99
+      "status": "ok",
+      "preco_agora": 23.99
      },
      {
       "id": "https://s.shopee.com.br/6L6VgqTDE5",
@@ -7214,7 +7214,8 @@
       "preco_base": 13.98,
       "status": "ok",
       "nova": "13:50",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 13.98
      }
     ],
     "Beleza": [
@@ -7569,7 +7570,7 @@
     ]
    },
    "feita_em": "00:41",
-   "conferido_em": "13:50"
+   "conferido_em": "18:45"
   }
  },
  "item_ids": {
