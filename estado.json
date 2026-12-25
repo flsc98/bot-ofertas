@@ -799,7 +799,8 @@
   "https://s.shopee.com.br/7fbtHIO8VQ": "2026-12-25",
   "https://s.shopee.com.br/2qWdWPgXJa": "2026-12-25",
   "https://s.shopee.com.br/6q2mHhkBFk": "2026-12-25",
-  "shopee:19757313338": "2026-12-25"
+  "shopee:19757313338": "2026-12-25",
+  "shopee:58215611967": "2026-12-25"
  },
  "dias": {
   "2026-12-23": {
@@ -6288,7 +6289,8 @@
       "preco_base": 34.9,
       "status": "ok",
       "nova": "09:52",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 34.9
      },
      {
       "id": "shopee:23096601354",
@@ -6321,7 +6323,8 @@
       "preco_base": 14.92,
       "status": "ok",
       "nova": "09:52",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 14.92
      }
     ],
     "Achados": [
@@ -6804,7 +6807,7 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820lc-mr62kjvxmrycf5",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "23.99",
+      "preco": "44.99",
       "preco_antigo": "",
       "desconto": 0,
       "hist": {
@@ -6812,7 +6815,7 @@
        "periodo": 16,
        "minimo": 23.99,
        "normal": 23.99,
-       "nivel": "normal",
+       "nivel": "caro",
        "selo": "",
        "falso": true
       },
@@ -6820,8 +6823,8 @@
       "faixa": "isca",
       "hora": "16:10",
       "preco_base": 23.99,
-      "status": "ok",
-      "preco_agora": 23.99
+      "status": "subiu",
+      "preco_agora": 44.99
      },
      {
       "id": "https://s.shopee.com.br/6L6VgqTDE5",
@@ -7180,6 +7183,37 @@
       "preco_base": 21.99,
       "status": "ok",
       "nova": "09:56",
+      "conferido": true,
+      "preco_agora": 21.99
+     },
+     {
+      "id": "shopee:58215611967",
+      "link": "https://s.shopee.com.br/2qXBwnqrmn",
+      "titulo": "Forma Airfryer Descartável Kit 100 Unidades",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58215611967",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lp-mrz0oau2p5vr02",
+      "avaliacao": 4.8,
+      "vendidos": 1356,
+      "preco": "13.98",
+      "preco_antigo": "29.74",
+      "desconto": 53,
+      "hist": {
+       "dias": 0,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "14:10",
+      "preco_base": 13.98,
+      "status": "ok",
+      "nova": "13:50",
       "conferido": true
      }
     ],
@@ -7535,7 +7569,7 @@
     ]
    },
    "feita_em": "00:41",
-   "conferido_em": "09:56"
+   "conferido_em": "13:50"
   }
  },
  "item_ids": {
