@@ -754,9 +754,9 @@
   "shopee:22592864482": "2026-12-23",
   "shopee:23598387814": "2026-12-26",
   "shopee:40584981252": "2026-12-26",
-  "shopee:22595038279": "2026-12-23",
+  "shopee:22595038279": "2026-12-26",
   "shopee:23494453580": "2026-12-26",
-  "shopee:22294690788": "2026-12-23",
+  "shopee:22294690788": "2026-12-26",
   "shopee:58204356730": "2026-12-26",
   "shopee:40881634244": "2026-12-26",
   "shopee:58216694437": "2026-12-24",
@@ -6886,7 +6886,8 @@
       "preco_base": 12.73,
       "status": "ok",
       "nova": "09:50",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 12.73
      },
      {
       "id": "shopee:23494453580",
@@ -6916,7 +6917,8 @@
       "preco_base": 10.43,
       "status": "ok",
       "nova": "09:50",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 10.43
      },
      {
       "id": "shopee:40881634244",
@@ -6946,6 +6948,67 @@
       "preco_base": 12.89,
       "status": "ok",
       "nova": "09:50",
+      "conferido": true,
+      "preco_agora": 12.89
+     },
+     {
+      "id": "shopee:22595038279",
+      "link": "https://s.shopee.com.br/7VIz2KinvJ",
+      "titulo": "100 peças de filtro de aspirador de pó descartável capa protetora-tecido não lavável portátil",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22595038279",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825ak-mq6ibqp3ow7j5f",
+      "avaliacao": 4.9,
+      "vendidos": 1676,
+      "preco": "19.00",
+      "preco_antigo": "30.16",
+      "desconto": 37,
+      "hist": {
+       "dias": 3,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "14:05",
+      "preco_base": 19.0,
+      "status": "ok",
+      "nova": "13:44",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22294690788",
+      "link": "https://s.shopee.com.br/7fcPEdiAaM",
+      "titulo": "Mini Aspirador de Pó Portátil Sem Fio Sucção 3 em 1 USB Recarregável Bivolt 120w",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22294690788",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258w-mr7aaqueno5caf",
+      "avaliacao": 4.6,
+      "vendidos": 808,
+      "preco": "24.99",
+      "preco_antigo": "49.98",
+      "desconto": 50,
+      "hist": {
+       "dias": 3,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "14:35",
+      "preco_base": 24.99,
+      "status": "ok",
+      "nova": "13:44",
       "conferido": true
      }
     ],
@@ -7305,7 +7368,7 @@
     ]
    },
    "feita_em": "00:35",
-   "conferido_em": "09:50"
+   "conferido_em": "13:44"
   }
  },
  "item_ids": {
