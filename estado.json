@@ -820,7 +820,9 @@
   "https://s.shopee.com.br/3B9Tv1fGdc": "2026-12-27",
   "https://s.shopee.com.br/BVsLVqgjK": "2026-12-27",
   "https://s.shopee.com.br/2Vtn7nhnzw": "2026-12-27",
-  "https://s.shopee.com.br/8VB0GpKxpA": "2026-12-27"
+  "https://s.shopee.com.br/8VB0GpKxpA": "2026-12-27",
+  "shopee:20299893099": "2026-12-27",
+  "shopee:20599370356": "2026-12-27"
  },
  "dias": {
   "2026-12-25": {
@@ -6836,6 +6838,70 @@
       "nova": "09:53",
       "conferido": true,
       "preco_agora": 9.99
+     },
+     {
+      "id": "shopee:20299893099",
+      "link": "https://s.shopee.com.br/3LTW3bEUNV",
+      "titulo": "Protetor de Descanso Pezinho Anti-Derrapante Para Moto Universal",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "20299893099",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-824jg-mezznma39afg81",
+      "avaliacao": 4.8,
+      "vendidos": 5935,
+      "preco": "16.90",
+      "preco_antigo": "30.18",
+      "desconto": 44,
+      "hist": {
+       "dias": 0,
+       "nivel": "",
+       "selo": ""
+      },
+      "faixa": "isca",
+      "hora": "19:05",
+      "preco_base": 16.9,
+      "status": "ok",
+      "nova": "18:44",
+      "conferido": true
+     },
+     {
+      "id": "shopee:20599370356",
+      "link": "https://s.shopee.com.br/1LiR5XeGXu",
+      "titulo": "Calça Legging Canelada de Cintura Alta Sem Costura para Academia Feminina, Elástica e Fitness",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "20599370356",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lzhsnpao0az924",
+      "avaliacao": 4.6,
+      "vendidos": 1305,
+      "preco": "29.99",
+      "preco_antigo": "69.74",
+      "desconto": 57,
+      "hist": {
+       "dias": 18,
+       "periodo": 18,
+       "minimo": 29.99,
+       "normal": 32.99,
+       "nivel": "otimo",
+       "selo": "🏆 Menor preço em 18 dias",
+       "falso": false
+      },
+      "faixa": "isca",
+      "hora": "19:35",
+      "preco_base": 29.99,
+      "status": "ok",
+      "nova": "18:44",
+      "conferido": true
      }
     ],
     "Beleza": [
@@ -7194,7 +7260,7 @@
     ]
    },
    "feita_em": "00:39",
-   "conferido_em": "13:43"
+   "conferido_em": "18:44"
   }
  },
  "item_ids": {
