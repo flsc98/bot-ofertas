@@ -81,7 +81,7 @@
   <div class="form">
     <p class="dica">Achou uma promoção? Cole o link (ou a mensagem inteira de outro grupo) aqui embaixo: nome, preço, foto e o SEU link aparecem sozinhos.</p>
     <label>⚡ Cole o link ou a mensagem inteira (Shopee ou Mercado Livre)
-      <textarea id="m_texto_ml" rows="4" placeholder="Ex.: https://s.shopee.com.br/... ou a mensagem copiada de outro grupo de ofertas"></textarea></label>
+      <textarea id="m_texto_ml" rows="4" placeholder="Ex.: https://s.shopee.com.br/... ou a mensagem copiada de outro grupo (ofertas, cupons e páginas da Shopee)"></textarea></label>
     <div id="m_ml_info" class="dica"></div>
     <label>Link de afiliado *<input id="m_link" type="url" placeholder="https://s.shopee.com.br/..."></label>
     <div id="m_achado"></div>
@@ -166,17 +166,29 @@ function mensagemCuponsELink(p) {
 
 // Mensagem de outro grupo: fica igual, só os links da Shopee viram os SEUS
 let textoOriginal = "", trocasAtuais = {}, linksShopeeAtuais = [], fotoAtual = "", ultimaMsg = "";
-function linksDo(t) { return (String(t).match(/https?:\/\/[^\s<>"']+/g) || []).map(l => l.replace(/[).,;!*_~]+$/, "")); }
+// Acha os links do texto, também os da Shopee escritos sem "https://"
+const RE_LINK = /https?:\/\/[^\s<>"']+|(?<![\w.\/@-])(?:[\w-]+\.)*(?:shopee\.com\.br|shope\.ee|shp\.ee)\/[^\s<>"']+/gi;
+const RE_SHOPEE = /^https?:\/\/([\w-]+\.)*(shopee\.com\.br|shope\.ee|shp\.ee)(\/|$)/i;
+function limpaLink(l) { l = l.replace(/[).,;!*_~]+$/, ""); return /^https?:/i.test(l) ? l : "https://" + l; }
+function linksDo(t) { return (String(t).match(RE_LINK) || []).map(limpaLink); }
 function trocarLinks(t) {
-  const pares = Object.entries(trocasAtuais).sort((a, b) => b[0].length - a[0].length);
-  for (const [velho, novo] of pares) t = t.split(velho).join(novo);
-  return t;
+  return t.replace(RE_LINK, achado => {
+    const novo = trocasAtuais[limpaLink(achado)];
+    return novo ? novo + achado.match(/[).,;!*_~]*$/)[0] : achado;  // mantém a pontuação e o *negrito*
+  });
+}
+// Só os links vão para o conversor (o texto pode ser longo); os que não couberem aparecem no aviso
+function linksParaConverter(t) {
+  const todos = [...new Set(linksDo(t))].filter(l => RE_SHOPEE.test(l) || /meli\.la|mercadoli[vb]re|mercadolibre/i.test(l));
+  let vai = "";
+  for (const l of todos) if (encodeURIComponent(vai + l).length < 6000) vai += (vai ? "\n" : "") + l;
+  return vai || linksDo(t)[0] || "";
 }
 function avisosLinks(msg) {
   const meus = Object.values(trocasAtuais);
   const sobra = linksDo(msg).filter(l => !meus.includes(l));
   const av = [];
-  const shopee = sobra.filter(l => /shopee\.com\.br|shope\.ee/i.test(l));
+  const shopee = sobra.filter(l => RE_SHOPEE.test(l));
   const ml = sobra.filter(l => /meli\.la|mercadoli[vb]re|mercadolibre/i.test(l));
   const outros = sobra.filter(l => !shopee.includes(l) && !ml.includes(l));
   if (shopee.length) av.push("⚠️ Link da Shopee que NÃO foi trocado (continua sendo do outro grupo): " + shopee.join(" "));
@@ -483,10 +495,12 @@ let pedidoConv = 0;
 async function converterAgora(texto, caixa, deNovo) {
   if (!CONVERSOR) return false;
   const meu = ++pedidoConv;
-  caixa.textContent = "⏳ Buscando nome, preço e foto...";
+  caixa.textContent = "⏳ Convertendo os links...";
+  textoOriginal = ""; trocasAtuais = {}; linksShopeeAtuais = []; fotoAtual = "";  // não deixa a mensagem anterior na tela
+  atualizarMontar();
   try {
     const url = CONVERSOR + "?senha=" + encodeURIComponent(senhaConversor(deNovo)) +
-      "&texto=" + encodeURIComponent(texto.slice(0, 1800));
+      "&texto=" + encodeURIComponent(linksParaConverter(texto));
     const r = await (await fetch(url)).json();
     if (meu !== pedidoConv) return true;  // chegou um pedido mais novo
     if (!r.ok && r.erro === "senha" && !deNovo) return converterAgora(texto, caixa, true);
@@ -517,19 +531,21 @@ function preencherConvertido(r, caixa, texto) {
   fotoAtual = r.imagem || "";
   // colou uma MENSAGEM (não só o link)? mantém o texto e troca só os links
   const soTexto = String(texto).replace(/https?:\/\/\S+/g, "").trim();
-  textoOriginal = soTexto.length > 15 && Object.keys(trocasAtuais).length ? texto.trim() : "";
+  textoOriginal = (r.so_links || soTexto.length > 15) && Object.keys(trocasAtuais).length ? texto.trim() : "";
   const fmt = document.getElementById("m_formato");
   if (textoOriginal) fmt.value = "original";
   else if (fmt.value === "original") fmt.value = "cupons";
   por("link", r.link); por("titulo", r.titulo); por("preco", r.preco); por("preco_antigo", r.preco_antigo);
   por("cupom", cupomDoTexto(texto));
-  if (r.link_cupons) {  // página de cupons do outro grupo, já com o SEU link
+  if (r.link_cupons && !r.so_links) {  // página de cupons do outro grupo, já com o SEU link
     por("link_cupons", r.link_cupons); selCupons.value = "outro"; selCupons.onchange();
   }
   document.getElementById("m_indica").checked = false;
   if (r.origem === "ml") document.getElementById("m_grupo").value = "Achados";
   const com = Number(r.comissao) || 0;
-  const partes = [r.origem === "ml" ? "🛒 Mercado Livre" : "✅ Shopee: link trocado pelo SEU link de afiliado"];
+  const n = Object.keys(trocasAtuais).length;
+  const partes = [r.so_links ? `✅ ${n} ${n === 1 ? "link trocado pelo SEU" : "links trocados pelos SEUS"}. Mensagem pronta lá embaixo (sem produto: não precisa de nome nem preço)`
+    : r.origem === "ml" ? "🛒 Mercado Livre" : "✅ Shopee: link trocado pelo SEU link de afiliado"];
   if (r.vendas) partes.push(r.vendas + " vendidos");
   if (com) partes.push("comissão " + (com < 1 ? Math.round(com * 1000) / 10 : com) + "%");
   caixa.innerHTML = "";
@@ -592,7 +608,7 @@ document.getElementById("m_texto_ml").addEventListener("input", () => {
     if (textoOriginal && linksDo(texto).join(" ") === linksDo(textoOriginal).join(" ")) {
       textoOriginal = texto.trim(); atualizarMontar(); return;
     }
-    const ok = /https?:\/\//.test(texto) && await converterAgora(texto, info);
+    const ok = linksDo(texto).length > 0 && await converterAgora(texto, info);
     if (!ok && (!CONVERSOR || /meli\.la|mercadoli[vb]re|mercadolibre/i.test(texto))) lerTextoML();  // plano B: lê o texto
   }, 600);
 });
