@@ -563,7 +563,7 @@
   "shopee:23212654851": "2026-12-22",
   "shopee:20999864618": "2026-12-22",
   "shopee:28095079804": "2026-12-22",
-  "shopee:21997809149": "2026-12-17",
+  "shopee:21997809149": "2026-12-28",
   "shopee:23599485435": "2026-12-22",
   "shopee:22798152681": "2026-12-22",
   "shopee:58200881847": "2026-12-22",
@@ -851,7 +851,10 @@
   "https://s.shopee.com.br/8poCLk9NkZ": "2026-12-28",
   "shopee:22697451515": "2026-12-28",
   "shopee:40682289936": "2026-12-28",
-  "shopee:23694347564": "2026-12-28"
+  "shopee:23694347564": "2026-12-28",
+  "shopee:20097378314": "2026-12-28",
+  "shopee:23398769458": "2026-12-28",
+  "shopee:23598844177": "2026-12-28"
  },
  "dias": {
   "2026-12-26": {
@@ -6013,6 +6016,41 @@
       "preco_base": 21.3,
       "status": "ok",
       "nova": "09:58",
+      "conferido": true,
+      "preco_agora": 21.3
+     },
+     {
+      "id": "shopee:21997809149",
+      "link": "https://s.shopee.com.br/7fcWUkY0Hg",
+      "titulo": "Lixadeira Lixa Motor De Unha Elétrica Profissional Mercedes 2000",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "21997809149",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdx6-lztrrbmgvhdj0d",
+      "avaliacao": 4.9,
+      "vendidos": 895,
+      "preco": "47.00",
+      "preco_antigo": "79.66",
+      "desconto": 41,
+      "hist": {
+       "dias": 9,
+       "periodo": 18,
+       "minimo": 47.0,
+       "normal": 47.0,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "busca": "lixa unha",
+      "hora": "14:20",
+      "preco_base": 47.0,
+      "status": "ok",
+      "nova": "13:56",
       "conferido": true
      }
     ],
@@ -6168,8 +6206,8 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mh4dohuahhc099",
       "avaliacao": 4.7,
       "vendidos": 11834,
-      "preco": "46.98",
-      "preco_antigo": "109.26",
+      "preco": "46.99",
+      "preco_antigo": "109.28",
       "desconto": 57,
       "hist": {
        "dias": 11,
@@ -6186,7 +6224,7 @@
       "hora": "10:20",
       "preco_base": 46.98,
       "status": "ok",
-      "preco_agora": 46.98,
+      "preco_agora": 46.99,
       "conferido": true
      },
      {
@@ -6906,7 +6944,8 @@
       "preco_base": 19.88,
       "status": "ok",
       "nova": "10:05",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 19.88
      },
      {
       "id": "shopee:40682289936",
@@ -6938,7 +6977,8 @@
       "preco_base": 39.95,
       "status": "ok",
       "nova": "10:05",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 39.95
      },
      {
       "id": "shopee:23694347564",
@@ -6970,6 +7010,103 @@
       "preco_base": 459.0,
       "status": "ok",
       "nova": "10:05",
+      "conferido": true,
+      "preco_agora": 459.0
+     },
+     {
+      "id": "shopee:20097378314",
+      "link": "https://s.shopee.com.br/6q3Od3Pnh8",
+      "titulo": "Ração Úmida Sachê Friskies Alimento Úmido Gatos Carne Frango Salmão Leve 15 Pague 12",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "20097378314",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820ln-mvd53i3boa2qb3",
+      "avaliacao": 5.0,
+      "vendidos": 5969,
+      "preco": "32.44",
+      "preco_antigo": "45.06",
+      "desconto": 28,
+      "hist": {
+       "dias": 0,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "ração",
+      "tema": "Pet",
+      "faixa": "medio",
+      "hora": "14:25",
+      "preco_base": 32.44,
+      "status": "ok",
+      "nova": "14:02",
+      "conferido": true
+     },
+     {
+      "id": "shopee:23398769458",
+      "link": "https://s.shopee.com.br/A00QOmxgWo",
+      "titulo": "Toalhas de Banho de Secagem Rápida para Mulheres e meninas, roupões de banheiro, roupas Toalha Macia Piscina Sauna Praia",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23398769458",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdx4-mcqqbd5m689g4a",
+      "avaliacao": 4.7,
+      "vendidos": 7958,
+      "preco": "21.98",
+      "preco_antigo": "49.95",
+      "desconto": 56,
+      "hist": {
+       "dias": 0,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "toalha de banho",
+      "tema": "Verão",
+      "faixa": "isca",
+      "hora": "14:55",
+      "preco_base": 21.98,
+      "status": "ok",
+      "nova": "14:02",
+      "conferido": true
+     },
+     {
+      "id": "shopee:23598844177",
+      "link": "https://s.shopee.com.br/W9L5S0AGk",
+      "titulo": "GOKOCO Escova Secadora 7 Em 1 GD032 Conjunto De Secador De Cabelo Multifuncional De Alta Velocidade  Para Alisar Enrolar",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23598844177",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820me-mx4v7sx99ermb5",
+      "avaliacao": 4.9,
+      "vendidos": 2145,
+      "preco": "585.00",
+      "preco_antigo": "1300.00",
+      "desconto": 55,
+      "hist": {
+       "dias": 0,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "escova secadora",
+      "tema": "Beleza",
+      "faixa": "eletro",
+      "hora": "15:25",
+      "preco_base": 585.0,
+      "status": "ok",
+      "nova": "14:02",
       "conferido": true
      }
     ],
@@ -6989,9 +7126,9 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820l9-mso8wwe2hypz27",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "49.07",
-      "preco_antigo": "62.91",
-      "desconto": 22,
+      "preco": "50.30",
+      "preco_antigo": "62.87",
+      "desconto": 20,
       "hist": {
        "dias": 4,
        "nivel": "",
@@ -7000,8 +7137,8 @@
       "conferido": true,
       "hora": "08:00",
       "preco_base": 49.07,
-      "status": "ok",
-      "preco_agora": 49.07
+      "status": "subiu",
+      "preco_agora": 50.3
      },
      {
       "id": "https://s.shopee.com.br/2BGwfaKPzp",
@@ -7325,7 +7462,7 @@
     ]
    },
    "feita_em": "00:48",
-   "conferido_em": "10:05"
+   "conferido_em": "14:02"
   }
  },
  "item_ids": {
