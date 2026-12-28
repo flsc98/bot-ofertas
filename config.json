@@ -34,7 +34,14 @@
     "pneu",
     "filamento",
     "bolsonaro",
-    "lula"
+    "lula",
+    "natal",
+    "natalina",
+    "natalino",
+    "pisca-pisca",
+    "game stick",
+    "caterpillar",
+    "peido"
   ],
   "dias_especiais": {},
   "rodape": "⚠️ Preço e estoque podem mudar a qualquer momento.",
@@ -67,28 +74,42 @@
       "nome": "Melhores Ofertas",
       "emoji": "🔥",
       "ofertas_por_dia": 25,
-      "da_api": 16,
+      "da_api": 12,
       "desconto_minimo": 20,
       "shopee": {
         "palavras_chave": [
-          "utilidades cozinha",
+          "air fryer",
+          "liquidificador",
+          "cafeteira elétrica",
+          "ventilador",
+          "aspirador de pó",
+          "jogo de panelas",
+          "potes herméticos",
           "organizador",
-          "limpeza casa",
+          "mop",
+          "jogo de cama",
+          "toalha de banho",
+          "tapete sala",
           "luminária led",
           "fone bluetooth",
-          "carregador celular",
-          "suporte celular",
+          "caixa de som bluetooth",
+          "smartwatch",
+          "power bank",
+          "câmera de segurança wifi",
+          "mochila",
+          "tênis",
+          "relógio",
+          "parafusadeira",
           "acessórios carro",
-          "acessórios moto",
-          "ferramentas",
-          "pet",
+          "capa de chuva moto",
+          "ração",
           "garrafa térmica",
-          "fitness",
-          "viagem",
-          "air fryer",
-          "aspirador de pó",
-          "liquidificador",
-          "cafeteira elétrica"
+          "legging fitness",
+          "mala de viagem",
+          "brinquedo infantil",
+          "material escolar",
+          "escova secadora",
+          "perfume feminino"
         ],
         "avaliacao_minima": 4.6,
         "vendas_minimas": 500
@@ -97,12 +118,12 @@
         {
           "nome": "isca",
           "ate": 30,
-          "qtd": 16
+          "qtd": 8
         },
         {
           "nome": "medio",
           "ate": 150,
-          "qtd": 3
+          "qtd": 10
         },
         {
           "nome": "eletro",
@@ -152,21 +173,525 @@
             "secadora",
             "pipoqueira elétrica",
             "ventilador de coluna",
-            "ventilador de mesa"
-          ]
+            "ventilador de mesa",
+            "ventilador de teto",
+            "ventilador de parede",
+            "climatizador"
+          ],
+          "popular": 5000
         },
         {
           "nome": "caro",
-          "qtd": 2,
-          "qtd_inicio_mes": 3,
-          "so_preco_bom": true
+          "qtd": 3,
+          "so_preco_bom": true,
+          "popular": 3000
         }
       ],
       "horarios_caros": [
-        "12:00",
+        "10:00",
+        "12:30",
+        "17:30",
         "20:00"
       ],
-      "formato": "cupons"
+      "formato": "cupons",
+      "dias_sem_repetir": 10,
+      "max_por_tema": 2,
+      "extras_faixas": [
+        "medio",
+        "eletro",
+        "isca"
+      ],
+      "temas": [
+        {
+          "nome": "Pet",
+          "categorias": [
+            "Pet"
+          ],
+          "palavras": [
+            "pet",
+            "pets",
+            "cachorro",
+            "cachorros",
+            "gato",
+            "gatos",
+            "cães",
+            "cão",
+            "ração",
+            "whiskas",
+            "areia higiênica",
+            "catbio",
+            "arranhador",
+            "pulgas"
+          ]
+        },
+        {
+          "nome": "Bebê e brinquedos",
+          "categorias": [
+            "Brinquedos"
+          ],
+          "palavras": [
+            "brinquedo",
+            "brinquedos",
+            "infantil",
+            "bebê",
+            "bebe",
+            "fralda",
+            "lenço umedecido",
+            "lenço ume",
+            "toalhas umedecidas",
+            "toalha umedecida",
+            "patinete",
+            "pelúcia",
+            "lego",
+            "babá eletrônica",
+            "criança"
+          ]
+        },
+        {
+          "nome": "Carro e moto",
+          "categorias": [
+            "Carro",
+            "Moto",
+            "Capa de chuva"
+          ],
+          "palavras": [
+            "carro",
+            "carros",
+            "moto",
+            "motos",
+            "motoqueiro",
+            "motoqueiros",
+            "motocicleta",
+            "automotivo",
+            "automotiva",
+            "veicular",
+            "pneus",
+            "capacete",
+            "capa de chuva"
+          ]
+        },
+        {
+          "nome": "Volta às aulas",
+          "categorias": [
+            "Volta às aulas",
+            "Papelaria"
+          ],
+          "palavras": [
+            "escolar",
+            "caderno",
+            "canetas",
+            "caneta marcadora",
+            "estojo",
+            "lápis",
+            "marca texto",
+            "material escolar"
+          ],
+          "meses": [
+            1,
+            2
+          ]
+        },
+        {
+          "nome": "Eletrodomésticos",
+          "categorias": [
+            "Eletrodomésticos"
+          ],
+          "palavras": [
+            "liquidificador",
+            "cafeteira",
+            "sanduicheira",
+            "batedeira",
+            "fritadeira elétrica",
+            "fritadeira air fryer",
+            "panela elétrica",
+            "chaleira elétrica",
+            "ferro de passar",
+            "micro-ondas",
+            "microondas",
+            "frigobar",
+            "geladeira",
+            "refrigerador",
+            "smart tv",
+            "fogão",
+            "cooktop",
+            "lavadora",
+            "tanquinho",
+            "ar condicionado",
+            "freezer",
+            "forno elétrico",
+            "aspirador",
+            "air fryer britânia",
+            "fritadeira",
+            "espremedor",
+            "mixer",
+            "blender",
+            "processador de alimentos"
+          ],
+          "max": 4
+        },
+        {
+          "nome": "Verão",
+          "categorias": [
+            "Verão"
+          ],
+          "palavras": [
+            "piscina",
+            "praia",
+            "ventilador",
+            "climatizador",
+            "boia",
+            "guarda sol",
+            "cooler",
+            "protetor solar"
+          ],
+          "meses": [
+            12,
+            1,
+            2
+          ]
+        },
+        {
+          "nome": "Celular e acessórios",
+          "categorias": [
+            "Carregadores e cabos",
+            "Suportes de celular"
+          ],
+          "palavras": [
+            "celular",
+            "carregador",
+            "power bank",
+            "iphone",
+            "cabo usb",
+            "tipo c"
+          ]
+        },
+        {
+          "nome": "Som e eletrônicos",
+          "categorias": [
+            "Fones",
+            "Eletrônicos"
+          ],
+          "palavras": [
+            "fone",
+            "fones",
+            "headphone",
+            "caixa de som",
+            "smartwatch",
+            "projetor",
+            "teclado",
+            "mouse",
+            "gamer",
+            "tv box",
+            "controle",
+            "cartão de memória"
+          ]
+        },
+        {
+          "nome": "Casa inteligente e luz",
+          "categorias": [
+            "Casa inteligente",
+            "Iluminação"
+          ],
+          "palavras": [
+            "câmera",
+            "luminária",
+            "lâmpada",
+            "led",
+            "wifi",
+            "tomada"
+          ]
+        },
+        {
+          "nome": "Moda",
+          "categorias": [
+            "Moda",
+            "Moda e acessórios"
+          ],
+          "palavras": [
+            "tênis",
+            "chinelo",
+            "vestido",
+            "calça",
+            "camiseta",
+            "camisa",
+            "sapato",
+            "sapatênis",
+            "bota",
+            "relógio",
+            "óculos",
+            "jaqueta",
+            "short",
+            "bermuda",
+            "sutiã",
+            "cueca",
+            "meia",
+            "meias",
+            "carteira",
+            "bolsa feminina",
+            "mochila feminina"
+          ]
+        },
+        {
+          "nome": "Beleza",
+          "categorias": [],
+          "palavras": [
+            "perfume feminino",
+            "perfume masculino",
+            "eau de parfum",
+            "body splash",
+            "kit shampoo",
+            "escova secadora",
+            "secador de cabelo",
+            "maquiagem",
+            "batom",
+            "hidratante corporal",
+            "sérum",
+            "chapinha"
+          ]
+        },
+        {
+          "nome": "Fitness",
+          "categorias": [
+            "Fitness"
+          ],
+          "palavras": [
+            "creatina",
+            "whey",
+            "fitness",
+            "academia",
+            "legging",
+            "bicicleta",
+            "yoga",
+            "halter"
+          ]
+        },
+        {
+          "nome": "Viagem e garrafas",
+          "categorias": [
+            "Viagem",
+            "Garrafas térmicas"
+          ],
+          "palavras": [
+            "mala",
+            "mochila",
+            "viagem",
+            "garrafa",
+            "copo térmico",
+            "necessaire"
+          ]
+        },
+        {
+          "nome": "Ferramentas",
+          "categorias": [
+            "Ferramentas",
+            "Ferramentas e lazer",
+            "Jardim"
+          ],
+          "palavras": [
+            "parafusadeira",
+            "furadeira",
+            "ferramentas",
+            "chave",
+            "trena",
+            "mangueira",
+            "compressor",
+            "serra",
+            "fita adesiva",
+            "fita dupla face"
+          ]
+        },
+        {
+          "nome": "Cama e banho",
+          "categorias": [
+            "Cama, banho e organização",
+            "Banheiro"
+          ],
+          "palavras": [
+            "jogo de cama",
+            "lençol",
+            "lencol",
+            "toalha",
+            "toalhas",
+            "travesseiro",
+            "colcha",
+            "cobre leito",
+            "edredom",
+            "manta",
+            "colchão"
+          ]
+        },
+        {
+          "nome": "Limpeza e organização",
+          "categorias": [
+            "Limpeza",
+            "Organização"
+          ],
+          "palavras": [
+            "mop",
+            "organizador",
+            "organizadora",
+            "limpeza",
+            "varal",
+            "cabides",
+            "sapateira",
+            "cesto",
+            "rodo",
+            "vassoura"
+          ]
+        },
+        {
+          "nome": "Decoração",
+          "categorias": [
+            "Casa",
+            "Casa e lazer",
+            "Games e casa",
+            "Decoração e Natal",
+            "Presentes"
+          ],
+          "palavras": [
+            "tapete",
+            "cortina",
+            "papel de parede",
+            "quadro",
+            "vaso",
+            "almofada",
+            "espelho",
+            "mesa de cabeceira"
+          ]
+        },
+        {
+          "nome": "Cozinha",
+          "categorias": [
+            "Cozinha"
+          ],
+          "palavras": [
+            "cozinha",
+            "panela",
+            "panelas",
+            "frigideira",
+            "pote",
+            "potes",
+            "marmita",
+            "marmitas",
+            "air fryer",
+            "airfryer",
+            "talheres",
+            "faca",
+            "facas",
+            "escorredor",
+            "copos",
+            "xícara"
+          ]
+        }
+      ],
+      "tipos_unicos": [
+        [
+          "forma",
+          "formas",
+          "forminha",
+          "forminhas",
+          "forro de papel"
+        ],
+        [
+          "fone",
+          "fones",
+          "headphone"
+        ],
+        [
+          "power bank",
+          "carregador portátil",
+          "bateria portátil"
+        ],
+        [
+          "carregador",
+          "carregadores"
+        ],
+        [
+          "cabo usb",
+          "cabo tipo c"
+        ],
+        [
+          "aspirador"
+        ],
+        [
+          "fita",
+          "fitas"
+        ],
+        [
+          "garrafa",
+          "copo térmico"
+        ],
+        [
+          "smartwatch",
+          "relógio"
+        ],
+        [
+          "mochila"
+        ],
+        [
+          "câmera"
+        ],
+        [
+          "parafusadeira",
+          "furadeira"
+        ],
+        [
+          "creatina"
+        ],
+        [
+          "ventilador"
+        ],
+        [
+          "liquidificador"
+        ],
+        [
+          "fritadeira"
+        ],
+        [
+          "cafeteira"
+        ],
+        [
+          "geladeira",
+          "refrigerador"
+        ],
+        [
+          "smart tv"
+        ],
+        [
+          "luminária",
+          "lâmpada"
+        ],
+        [
+          "tapete"
+        ],
+        [
+          "cortina"
+        ],
+        [
+          "lençol",
+          "lencol",
+          "jogo de cama"
+        ],
+        [
+          "varal"
+        ],
+        [
+          "potes",
+          "pote"
+        ],
+        [
+          "capa de chuva"
+        ],
+        [
+          "mop"
+        ],
+        [
+          "mini compressor"
+        ],
+        [
+          "areia"
+        ]
+      ]
     }
   ]
 }

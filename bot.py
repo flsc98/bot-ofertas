@@ -22,6 +22,7 @@ Roda 4 vezes por dia (horários no .github/workflows/ofertas.yml):
 Só usa bibliotecas que já vêm com o Python (não precisa instalar nada).
 """
 
+import math
 import csv
 import datetime
 import hashlib
@@ -306,7 +307,7 @@ def ofertas_da_shopee(grupo: dict) -> list:
             if hist.get("nivel") == "caro" or (o["desconto"] < grupo.get("desconto_minimo", 0) and not preco_bom):
                 continue
             o.update({"id": f"shopee:{item}", "imagem": n.get("imageUrl", ""),
-                      "avaliacao": avaliacao, "vendidos": vendidos})
+                      "avaliacao": avaliacao, "vendidos": vendidos, "busca": palavra})
             saida.append(o)
             aproveitados += 1
         print(f"  API '{palavra}': {len(nos)} encontrados, {aproveitados} aproveitados")
@@ -829,9 +830,125 @@ def preco_bom_ok(o: dict, f: dict) -> bool:
     if not f.get("so_preco_bom"):
         return True
     h = o.get("hist") or {}
+    # muito vendido (campo "popular" da faixa): basta não estar acima do preço normal
+    if f.get("popular") and h.get("nivel") != "caro" and vendidos_de(o) >= f["popular"]:
+        return True
     if h.get("dias", 0) >= 7:
         return h.get("nivel") in ("otimo", "bom")
     return o.get("desconto", 0) >= 20  # sem histórico ainda: exige desconto de pelo menos 20%
+
+
+# ---- temas (categorias) e popularidade: variedade no dia
+def _limpo(texto) -> str:
+    return " " + re.sub(r"[^a-z0-9]+", " ", sem_acento(texto)).strip() + " "
+
+
+def tem_palavra(texto_limpo: str, palavras: list) -> bool:
+    return any(_limpo(p) in texto_limpo for p in palavras)
+
+
+def tema_de(o: dict, g: dict) -> str:
+    """Tema da oferta: 1º palavras no título, 2º categoria da planilha, 3º palavra buscada na API."""
+    temas = g.get("temas", [])
+    titulo = _limpo(o.get("titulo"))
+    for t in temas:
+        if tem_palavra(titulo, t.get("palavras", [])):
+            return t["nome"]
+    categoria = sem_acento((o.get("observacao") or "").split(";")[0])
+    for t in temas:
+        if categoria and categoria in [sem_acento(c) for c in t.get("categorias", [])]:
+            return t["nome"]
+    busca = _limpo(o.get("busca"))
+    for t in temas:
+        if tem_palavra(busca, t.get("palavras", [])):
+            return t["nome"]
+    return "Outros"
+
+
+def em_epoca(t: dict, dia) -> bool:
+    return dia.month in t.get("meses", [])
+
+
+def maximo_do_tema(nome: str, g: dict, dia) -> int:
+    """Limite de ofertas do tema no dia (na época do tema, uma a mais)."""
+    padrao = int(g.get("max_por_tema", 3))
+    for t in g.get("temas", []):
+        if t["nome"] == nome:
+            return int(t.get("max", padrao)) + (1 if em_epoca(t, dia) else 0)
+    return padrao
+
+
+def tipo_repetido(o: dict, ja: list, g: dict) -> bool:
+    """tipos_unicos: no máximo um produto de cada tipo por dia (ex.: um só fone)."""
+    titulo = _limpo(o.get("titulo"))
+    for palavras in g.get("tipos_unicos", []):
+        if tem_palavra(titulo, palavras) and any(tem_palavra(_limpo(x.get("titulo")), palavras) for x in ja):
+            return True
+    return False
+
+
+def vendidos_de(o: dict) -> int:
+    """Vendas: da API ou da observação da planilha ("...; 30mil+ vendidos; ...")."""
+    if o.get("vendidos"):
+        return int(o["vendidos"])
+    m = re.search(r"([\d.,]+)\s*(mil|mi)?\+?\s*vendidos", sem_acento(o.get("observacao")))
+    if not m:
+        return 0
+    return int(numero(m.group(1).replace(".", "")) * {"mil": 1000, "mi": 1000000}.get(m.group(2), 1))
+
+
+def usar_ultimo_preco(o: dict) -> None:
+    """Item da planilha: troca o preço antigo da planilha pelo último do histórico (sem gastar consulta)."""
+    chave = chave_hist(o.get("item_id"))
+    for mes, itens in sorted(_hist_meses().items(), reverse=True) if chave else []:
+        dias = itens.get(chave)
+        if dias:
+            preco = dias[max(dias)] / 100
+            definir_preco(o, f"{preco:.2f}", o.get("preco_antigo"))
+            o["hist"] = avaliar_preco(chave, preco)
+            return
+
+
+def interesse(o: dict) -> float:
+    """Nota de interesse: mais vendidos primeiro, com ajuda do preço bom e do desconto."""
+    nivel = {"otimo": 0.8, "bom": 0.5, "caro": -1.0}.get((o.get("hist") or {}).get("nivel"), 0)
+    bobagem = -0.7 if numero(o.get("preco")) < 12 else 0  # baratinho demais raramente chama atenção
+    return math.log10(vendidos_de(o) + 1) + nivel + bobagem + min(o.get("desconto") or 0, 50) / 100
+
+
+def variar_temas(lista: list, g: dict, dia) -> list:
+    """Intercala os temas (um de cada por vez), com os de mais interesse primeiro em cada um.
+    A cada dia começa por um tema diferente; os que estão na época vêm antes."""
+    if not g.get("temas"):
+        return lista
+    por_tema = {}
+    for o in lista:
+        o["tema"] = tema_de(o, g)
+        por_tema.setdefault(o["tema"], []).append(o)
+    for itens in por_tema.values():
+        itens.sort(key=interesse, reverse=True)
+    nomes = [t["nome"] for t in g["temas"]] + ["Outros"]
+    giro = dia.toordinal() * 5 % len(nomes)
+    nomes = nomes[giro:] + nomes[:giro]
+    epoca = {t["nome"] for t in g["temas"] if em_epoca(t, dia)}
+    nomes.sort(key=lambda n: n not in epoca)
+    filas = [por_tema[n] for n in nomes if n in por_tema]
+    return [f[i] for i in range(max(map(len, filas), default=0)) for f in filas if i < len(f)]
+
+
+def espalhar(escolhidas: list) -> list:
+    """Ordem do dia: evita dois temas iguais seguidos e alterna as faixas de preço."""
+    resto, saida, total, usadas = list(escolhidas), [], {}, {}
+    for o in resto:
+        total[o.get("faixa")] = total.get(o.get("faixa"), 0) + 1
+    while resto:
+        ultimos = [x.get("tema") for x in saida[-2:]]
+        o = min(resto, key=lambda x: (x.get("tema") in ultimos,
+                                      (usadas.get(x.get("faixa"), 0) + 0.5) / total[x.get("faixa")]))
+        resto.remove(o)
+        usadas[o.get("faixa")] = usadas.get(o.get("faixa"), 0) + 1
+        saida.append(o)
+    return saida
 
 
 def selecionar_grupo(g: dict, planilha: list, da_api_lista: list, estado: dict, dia, n: int,
@@ -841,7 +958,23 @@ def selecionar_grupo(g: dict, planilha: list, da_api_lista: list, estado: dict, 
     bloqueadas = lista_bloqueadas(config, g)
     limite_api = int(g.get("da_api", 8))
     mix, cotas = cotas_do_mix(g, dia, n)
-    usadas = {}
+    usadas, por_tema = {}, {}
+    variado = bool(g.get("temas"))
+    if variado:
+        for o in planilha:
+            if not o.get("conferido"):
+                usar_ultimo_preco(o)
+        planilha, da_api_lista = variar_temas(planilha, g, dia), variar_temas(da_api_lista, g, dia)
+    # títulos parecidos com os dos últimos dias também ficam de fora
+    anteriores = [x for d, r in estado["dias"].items() if variado and d < dia.isoformat()
+                  for x in (r.get("selecao") or {}).get(g["id"], [])]
+
+    def variado_ok(o, livre=False) -> bool:
+        if not variado:
+            return True
+        if tipo_repetido(o, escolhidas, g):
+            return False
+        return livre or por_tema.get(o["tema"], 0) < maximo_do_tema(o["tema"], g, dia)
 
     def cabe(o, forcar=False, antes=False) -> bool:
         if not mix:
@@ -850,10 +983,14 @@ def selecionar_grupo(g: dict, planilha: list, da_api_lista: list, estado: dict, 
         if not f:
             return False
         # item da planilha ainda sem preço de hoje: deixa passar para conferir (e checa de novo depois)
-        adiar = antes and api and f.get("so_preco_bom") and o.get("origem") != "api" and not o.get("conferido")
+        # (se o histórico já mostra que o preço não está bom, nem gasta a consulta)
+        adiar = (antes and api and f.get("so_preco_bom") and o.get("origem") != "api" and not o.get("conferido")
+                 and (o.get("hist") or {}).get("dias", 0) < 7)
         if not preco_bom_ok(o, f) and not adiar:
             return False
         if forcar:
+            if variado and forcar == "medio":
+                return f["nome"] == "medio"
             return "ate" in f  # completando: só iscas e médios
         return usadas.get(f["nome"], 0) < cotas.get(f["nome"], 0)
 
@@ -862,26 +999,34 @@ def selecionar_grupo(g: dict, planilha: list, da_api_lista: list, estado: dict, 
             f = faixa_de(o, mix)
             o["faixa"] = f["nome"]
             usadas[f["nome"]] = usadas.get(f["nome"], 0) + 1
+        por_tema[o.get("tema")] = por_tema.get(o.get("tema"), 0) + 1
         escolhidas.append(o)
 
-    if mix:  # iscas: os mais vendidos primeiro
+    if mix and not variado:  # iscas: os mais vendidos primeiro
         nota = {"otimo": 2, "bom": 1}
         da_api_lista = sorted(da_api_lista, key=lambda o: (nota.get((o.get("hist") or {}).get("nivel"), 0),
                                                            o.get("vendidos") or 0), reverse=True)
     for o in ordenar(da_api_lista, postados, dia, folga, so_livres=True):
         if len(escolhidas) >= min(n, limite_api):
             break
-        if aceitavel(o, escolhidas, bloqueadas) and cabe(o):
+        if not cabe(o) or not variado_ok(o):
+            continue
+        f = faixa_de(o, mix) if variado and mix else None
+        if f and "ate" in f and usadas.get(f["nome"], 0) >= (cotas[f["nome"]] + 1) // 2:
+            continue  # metade das iscas e médios fica para os produtos da planilha
+        if aceitavel(o, anteriores + escolhidas, bloqueadas):
             escolher(o)
     da_api = len(escolhidas)
     cont = {"trocadas": 0, "conferidas": 0, "caras": 0}
 
-    def passe(forcar: bool) -> None:
+    def passe(forcar, livre: bool = False) -> None:
         ids = {id(x) for x in escolhidas}
         for o in ordenar(planilha, postados, dia, folga):
             if len(escolhidas) >= n:
                 break
-            if id(o) in ids or not aceitavel(o, escolhidas, bloqueadas) or not cabe(o, forcar, antes=True):
+            if id(o) in ids or not cabe(o, forcar, antes=True) or not variado_ok(o, livre):
+                continue
+            if not aceitavel(o, anteriores + escolhidas, bloqueadas):
                 continue
             if api and cont["conferidas"] < n * 3:  # confere o preço de hoje antes de escolher
                 cont["conferidas"] += 1
@@ -906,8 +1051,14 @@ def selecionar_grupo(g: dict, planilha: list, da_api_lista: list, estado: dict, 
             escolher(o)
 
     passe(False)
+    if variado and len(escolhidas) < n:  # faltou caro/eletro: completa primeiro com preço médio
+        passe("medio")
     if mix and len(escolhidas) < n:
         passe(True)
+    if variado and len(escolhidas) < n:  # ainda faltou: libera o limite por tema
+        passe(True, livre=True)
+    if variado:
+        escolhidas = espalhar(escolhidas)
     slots = horarios(config, len(escolhidas))
     if mix:  # caros perto de 12h e 20h; o resto na ordem
         alvo = [minutos(h) for h in g.get("horarios_caros", ["12:00", "20:00"])]
@@ -927,6 +1078,8 @@ def selecionar_grupo(g: dict, planilha: list, da_api_lista: list, estado: dict, 
     resumo = (" — " + ", ".join(f"{k} {usadas.get(k, 0)}/{v}" for k, v in cotas.items())) if mix else ""
     print(f"  {g['nome']}: {len(escolhidas)} de {n} ({da_api} da API; {cont['trocadas']} trocadas por estarem "
           f"fora do ar; {cont['caras']} puladas por estarem caras){resumo}")
+    if variado:
+        print("  temas: " + ", ".join(f"{k} {v}" for k, v in sorted(por_tema.items(), key=lambda t: -t[1])))
     return escolhidas
 
 
@@ -971,14 +1124,32 @@ def acrescentar_novas(g: dict, registro: dict, estado: dict, dia, folga: int, qt
     novas = []
     mix = g.get("mix")
     lista = ofertas_da_shopee(g)
-    if mix:  # as novas do dia são sempre iscas (baratas e muito vendidas)
+    variado = bool(mix and g.get("temas"))
+    if variado:  # uma de cada faixa de extras_faixas, começando pelos temas que menos saíram hoje
+        por_tema = {}
+        for o in do_dia:
+            t = o.get("tema") or tema_de(o, g)
+            por_tema[t] = por_tema.get(t, 0) + 1
+        lista = variar_temas(lista, g, dia)
+        lista.sort(key=lambda o: por_tema.get(o["tema"], 0))
+        faixas = g.get("extras_faixas") or [mix[0]["nome"]]
+        faltam = [faixas[i % len(faixas)] for i in range(qtd)]
+    elif mix:  # as novas do dia são sempre iscas (baratas e muito vendidas)
         lista = sorted([o for o in lista if faixa_de(o, mix) is mix[0]],
                        key=lambda o: o.get("vendidos") or 0, reverse=True)
     for o in ordenar(lista, estado["postados"], dia, folga, so_livres=True):
         if len(novas) >= qtd:
             break
+        if variado:
+            f = faixa_de(o, mix)
+            if (not f or f["nome"] not in faltam or not preco_bom_ok(o, f) or tipo_repetido(o, do_dia + novas, g)
+                    or o["tema"] in [x["tema"] for x in novas]):
+                continue
         if o["id"] not in ids and aceitavel(o, do_dia + novas, bloqueadas):
-            if mix:
+            if variado:
+                o["faixa"] = f["nome"]
+                faltam.remove(f["nome"])
+            elif mix:
                 o["faixa"] = mix[0]["nome"]
             novas.append(o)
     rodada = agora().strftime("%H:%M")
@@ -1216,6 +1387,8 @@ def avisos_do_item(o: dict) -> list:
         saida.append(("ruim", "⚠️ conferir o link antes de postar"))
     if o.get("faixa"):
         saida.append(("cinza", NOMES_FAIXA.get(o["faixa"], o["faixa"])))
+    if o.get("tema"):
+        saida.append(("cinza", f"🏷️ {o['tema']}"))
     h = o.get("hist") or {}
     if h.get("selo"):
         saida.append(("bom", f"{h['selo']} (normal: {reais(h['normal'])})"))
@@ -1439,7 +1612,8 @@ def main() -> None:
             plan = planilha.get(g["id"], [])
             if not plan and not da_api:
                 continue  # grupo ainda sem produtos: não aparece
-            selecao[g["id"]] = selecionar_grupo(g, plan, da_api, estado, dia, pedidas[g["id"]], folga, api, config)
+            selecao[g["id"]] = selecionar_grupo(g, plan, da_api, estado, dia, pedidas[g["id"]],
+                                                int(g.get("dias_sem_repetir", folga)), api, config)
         registro = {"selecao": selecao, "feita_em": agora().strftime("%H:%M")}
         if api:
             registro["conferido_em"] = agora().strftime("%H:%M")
@@ -1454,7 +1628,7 @@ def main() -> None:
             print("Buscando ofertas novas...")
             for g in grupos:
                 if g["id"] in registro["selecao"]:
-                    acrescentar_novas(g, registro, estado, dia, folga,
+                    acrescentar_novas(g, registro, estado, dia, int(g.get("dias_sem_repetir", folga)),
                                       int(g.get("extras_por_conferencia", config.get("extras_por_conferencia", 3))),
                                       config)
             registro["conferido_em"] = agora().strftime("%H:%M")
