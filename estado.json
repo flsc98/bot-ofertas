@@ -465,7 +465,7 @@
   "shopee:58202180351": "2026-12-13",
   "shopee:23798855636": "2026-12-13",
   "shopee:23995790130": "2026-12-13",
-  "shopee:23702601424": "2026-12-26",
+  "shopee:23702601424": "2026-12-29",
   "shopee:58257985989": "2026-12-13",
   "shopee:21399069053": "2026-12-13",
   "shopee:58212982407": "2026-12-13",
@@ -887,7 +887,9 @@
   "https://s.shopee.com.br/80EjfzpiM8": "2026-12-29",
   "shopee:22894684787": "2026-12-29",
   "shopee:58217142013": "2026-12-29",
-  "shopee:23098514649": "2026-12-29"
+  "shopee:23098514649": "2026-12-29",
+  "shopee:58258957010": "2026-12-29",
+  "shopee:22194238759": "2026-12-29"
  },
  "dias": {
   "2026-12-27": {
@@ -6397,6 +6399,40 @@
       "preco_base": 49.9,
       "status": "ok",
       "preco_agora": 49.9
+     },
+     {
+      "id": "shopee:23702601424",
+      "link": "https://s.shopee.com.br/2BHY4qXoNb",
+      "titulo": "Gel Sachê Vòlia Refil 14g Classic Control Hybrid Alongamento Extensão De Unha Molde F1 Fibra Tips",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23702601424",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258r-msygm514740016",
+      "avaliacao": 4.8,
+      "vendidos": 129,
+      "preco": "37.90",
+      "preco_antigo": "70.19",
+      "desconto": 46,
+      "hist": {
+       "dias": 16,
+       "periodo": 16,
+       "minimo": 39.9,
+       "normal": 39.9,
+       "nivel": "otimo",
+       "selo": "🏆 Menor preço em 16 dias",
+       "falso": false
+      },
+      "busca": "tips unha fibra",
+      "hora": "14:15",
+      "preco_base": 37.9,
+      "status": "ok",
+      "nova": "13:52",
+      "conferido": true
      }
     ],
     "Achados": [
@@ -6866,25 +6902,25 @@
       "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rfgr-m9srcfiqmq8s1a",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "31.98",
-      "preco_antigo": "",
-      "desconto": 0,
+      "preco": "29.98",
+      "preco_antigo": "59.96",
+      "desconto": 50,
       "hist": {
        "dias": 20,
        "periodo": 20,
        "minimo": 20.99,
        "normal": 33.48,
-       "nivel": "normal",
-       "selo": "",
-       "falso": true
+       "nivel": "bom",
+       "selo": "📉 10% abaixo do preço normal",
+       "falso": false
       },
       "tema": "Viagem e garrafas",
       "conferido": true,
       "faixa": "medio",
       "hora": "15:35",
       "preco_base": 31.98,
-      "status": "ok",
-      "preco_agora": 31.98
+      "status": "baixou",
+      "preco_agora": 29.98
      },
      {
       "id": "https://s.shopee.com.br/5qAalwxDPB",
@@ -7301,7 +7337,8 @@
       "preco_base": 46.88,
       "status": "ok",
       "nova": "10:01",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 46.88
      },
      {
       "id": "shopee:58217142013",
@@ -7333,7 +7370,8 @@
       "preco_base": 28.98,
       "status": "ok",
       "nova": "10:01",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 28.98
      },
      {
       "id": "shopee:23098514649",
@@ -7350,25 +7388,90 @@
       "imagem": "https://cf.shopee.com.br/file/sg-11134201-8260g-ml5mgbjd1edd42",
       "avaliacao": 5.0,
       "vendidos": 992,
-      "preco": "259.90",
-      "preco_antigo": "351.22",
-      "desconto": 26,
+      "preco": "289.90",
+      "preco_antigo": "",
+      "desconto": 0,
       "hist": {
        "dias": 20,
        "periodo": 20,
        "minimo": 259.9,
        "normal": 289.9,
-       "nivel": "otimo",
-       "selo": "🏆 Menor preço em 20 dias",
-       "falso": false
+       "nivel": "normal",
+       "selo": "",
+       "falso": true
       },
       "busca": "cafeteira elétrica",
       "tema": "Eletrodomésticos",
       "faixa": "eletro",
       "hora": "11:25",
       "preco_base": 259.9,
-      "status": "ok",
+      "status": "subiu",
       "nova": "10:01",
+      "conferido": true,
+      "preco_agora": 289.9
+     },
+     {
+      "id": "shopee:58258957010",
+      "link": "https://s.shopee.com.br/6q3Od2zOz8",
+      "titulo": "Capa de Chuva PVC Impermeável Moto Conjunto Completo Motoqueiro Motoboy Faixa Refletiva Com Capuz",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58258957010",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8259z-msb13mci5h5450",
+      "avaliacao": 4.7,
+      "vendidos": 3280,
+      "preco": "49.69",
+      "preco_antigo": "130.76",
+      "desconto": 62,
+      "hist": {
+       "dias": 1,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "capa de chuva moto",
+      "tema": "Carro e moto",
+      "faixa": "medio",
+      "hora": "14:20",
+      "preco_base": 49.69,
+      "status": "ok",
+      "nova": "13:59",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22194238759",
+      "link": "https://s.shopee.com.br/8KsCPreoCA",
+      "titulo": "BODY SPLASH FEMININO ARABE AMBER ROYALE 100ML - PRIMACIAL PERFUME ORIENTAL",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22194238759",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lk-mukoqlfbx98j53",
+      "avaliacao": 4.7,
+      "vendidos": 8480,
+      "preco": "24.90",
+      "preco_antigo": "40.16",
+      "desconto": 38,
+      "hist": {
+       "dias": 5,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "perfume feminino",
+      "tema": "Beleza",
+      "faixa": "isca",
+      "hora": "14:50",
+      "preco_base": 24.9,
+      "status": "ok",
+      "nova": "13:59",
       "conferido": true
      }
     ],
@@ -7724,7 +7827,7 @@
     ]
    },
    "feita_em": "01:58",
-   "conferido_em": "10:01"
+   "conferido_em": "13:59"
   }
  },
  "item_ids": {
