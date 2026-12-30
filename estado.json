@@ -923,7 +923,9 @@
   "shopee:22597349492": "2026-12-30",
   "shopee:19198316357": "2026-12-30",
   "shopee:23594970510": "2026-12-30",
-  "shopee:22498653921": "2026-12-30"
+  "shopee:22498653921": "2026-12-30",
+  "shopee:3175146832": "2026-12-30",
+  "shopee:22898352193": "2026-12-30"
  },
  "dias": {
   "2026-12-28": {
@@ -6954,16 +6956,16 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820ld-mx2um56d7a4h48",
       "avaliacao": 4.8,
       "vendidos": 1324,
-      "preco": "160.99",
-      "preco_antigo": "229.99",
-      "desconto": 30,
+      "preco": "176.99",
+      "preco_antigo": "239.18",
+      "desconto": 26,
       "hist": {
        "dias": 13,
        "periodo": 13,
        "minimo": 160.99,
        "normal": 177.99,
-       "nivel": "otimo",
-       "selo": "🏆 Menor preço em 13 dias",
+       "nivel": "normal",
+       "selo": "",
        "falso": false
       },
       "busca": "jogo de panelas",
@@ -6971,8 +6973,8 @@
       "faixa": "caro",
       "hora": "12:40",
       "preco_base": 160.99,
-      "status": "ok",
-      "preco_agora": 160.99,
+      "status": "subiu",
+      "preco_agora": 176.99,
       "conferido": true
      },
      {
@@ -7627,7 +7629,8 @@
       "preco_base": 44.89,
       "status": "ok",
       "nova": "13:56",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 44.89
      },
      {
       "id": "shopee:23594970510",
@@ -7659,7 +7662,8 @@
       "preco_base": 22.88,
       "status": "ok",
       "nova": "13:56",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 22.88
      },
      {
       "id": "shopee:22498653921",
@@ -7691,6 +7695,75 @@
       "preco_base": 79.95,
       "status": "ok",
       "nova": "13:56",
+      "conferido": true,
+      "preco_agora": 79.95
+     },
+     {
+      "id": "shopee:3175146832",
+      "link": "https://s.shopee.com.br/80FM17Ri76",
+      "titulo": "Tapete Sala 2,00x1,50 Peludo 4 Cm De Altura Shaggy Promoção",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "3175146832",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820me-mly2l74vy39cce",
+      "avaliacao": 4.8,
+      "vendidos": 1951,
+      "preco": "57.49",
+      "preco_antigo": "119.77",
+      "desconto": 52,
+      "hist": {
+       "dias": 13,
+       "periodo": 13,
+       "minimo": 59.49,
+       "normal": 59.89,
+       "nivel": "otimo",
+       "selo": "🏆 Menor preço em 13 dias",
+       "falso": false
+      },
+      "busca": "tapete sala",
+      "tema": "Decoração",
+      "faixa": "medio",
+      "hora": "19:15",
+      "preco_base": 57.49,
+      "status": "ok",
+      "nova": "18:52",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22898352193",
+      "link": "https://s.shopee.com.br/60UHdYJMkh",
+      "titulo": "Kit peças Caneta em Gel ponta fina Glamour Cristal Luxo Com Diamante material escolares",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22898352193",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m1-mu0uoc9681kwe9",
+      "avaliacao": 4.8,
+      "vendidos": 1675,
+      "preco": "16.99",
+      "preco_antigo": "33.98",
+      "desconto": 50,
+      "hist": {
+       "dias": 2,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "material escolar",
+      "tema": "Volta às aulas",
+      "faixa": "isca",
+      "hora": "19:45",
+      "preco_base": 16.99,
+      "status": "ok",
+      "nova": "18:52",
       "conferido": true
      }
     ],
@@ -8058,7 +8131,7 @@
     ]
    },
    "feita_em": "00:45",
-   "conferido_em": "13:56"
+   "conferido_em": "18:52"
   }
  },
  "item_ids": {
