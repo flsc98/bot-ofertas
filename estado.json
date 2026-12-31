@@ -955,7 +955,9 @@
   "shopee:22798698612": "2026-12-31",
   "shopee:22594546423": "2026-12-31",
   "shopee:58208944738": "2026-12-31",
-  "shopee:22795207865": "2026-12-31"
+  "shopee:22795207865": "2026-12-31",
+  "shopee:17240531291": "2026-12-31",
+  "shopee:58253253743": "2026-12-31"
  },
  "dias": {
   "2026-12-29": {
@@ -6517,7 +6519,8 @@
       "preco_base": 76.99,
       "status": "ok",
       "nova": "09:54",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 76.99
      }
     ],
     "Achados": [
@@ -7394,7 +7397,8 @@
       "preco_base": 15.4,
       "status": "ok",
       "nova": "10:00",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 15.4
      },
      {
       "id": "shopee:58208944738",
@@ -7426,7 +7430,8 @@
       "preco_base": 35.16,
       "status": "ok",
       "nova": "10:00",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 35.16
      },
      {
       "id": "shopee:22795207865",
@@ -7458,6 +7463,71 @@
       "preco_base": 92.98,
       "status": "ok",
       "nova": "10:00",
+      "conferido": true,
+      "preco_agora": 92.98
+     },
+     {
+      "id": "shopee:17240531291",
+      "link": "https://s.shopee.com.br/BWZT39f8r",
+      "titulo": "Jogo De Cama Extra Macio Lençol Elástico Com Fronhas 400 fios Micropercal",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "17240531291",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m7-mor2n6gfsdtv86",
+      "avaliacao": 4.9,
+      "vendidos": 8839,
+      "preco": "12.79",
+      "preco_antigo": "27.80",
+      "desconto": 54,
+      "hist": {
+       "dias": 3,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "jogo de cama",
+      "tema": "Cama e banho",
+      "faixa": "isca",
+      "hora": "14:20",
+      "preco_base": 12.79,
+      "status": "ok",
+      "nova": "13:57",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58253253743",
+      "link": "https://s.shopee.com.br/3qPrpuF0rb",
+      "titulo": "Conjunto Fitness Calça Legging e Top com Bojo Feminino Bicolor Academia Costura Reforçada Cós Alto",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58253253743",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjgy6b61bqir1d",
+      "avaliacao": 4.9,
+      "vendidos": 1886,
+      "preco": "77.90",
+      "preco_antigo": "119.85",
+      "desconto": 35,
+      "hist": {
+       "dias": 3,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "legging fitness",
+      "tema": "Moda",
+      "faixa": "medio",
+      "hora": "14:50",
+      "preco_base": 77.9,
+      "status": "ok",
+      "nova": "13:57",
       "conferido": true
      }
     ],
@@ -7817,7 +7887,7 @@
     ]
    },
    "feita_em": "00:43",
-   "conferido_em": "10:00"
+   "conferido_em": "13:57"
   }
  },
  "item_ids": {
