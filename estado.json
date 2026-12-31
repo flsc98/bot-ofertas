@@ -957,7 +957,9 @@
   "shopee:58208944738": "2026-12-31",
   "shopee:22795207865": "2026-12-31",
   "shopee:17240531291": "2026-12-31",
-  "shopee:58253253743": "2026-12-31"
+  "shopee:58253253743": "2026-12-31",
+  "shopee:23693567950": "2026-12-31",
+  "shopee:46667420780": "2026-12-31"
  },
  "dias": {
   "2026-12-29": {
@@ -7496,7 +7498,8 @@
       "preco_base": 12.79,
       "status": "ok",
       "nova": "13:57",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 12.79
      },
      {
       "id": "shopee:58253253743",
@@ -7528,6 +7531,71 @@
       "preco_base": 77.9,
       "status": "ok",
       "nova": "13:57",
+      "conferido": true,
+      "preco_agora": 77.9
+     },
+     {
+      "id": "shopee:23693567950",
+      "link": "https://s.shopee.com.br/8VBhOVIqCX",
+      "titulo": "24 ou 48 Cores Touch Marker Caneta Marcadora Com Ponta Dupla/Pintura De Arte/Aquarela/Material Escolar/Escritório",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23693567950",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rfib-m3c7plunjd9h83",
+      "avaliacao": 4.9,
+      "vendidos": 7964,
+      "preco": "10.00",
+      "preco_antigo": "38.46",
+      "desconto": 74,
+      "hist": {
+       "dias": 3,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "material escolar",
+      "tema": "Volta às aulas",
+      "faixa": "isca",
+      "hora": "19:10",
+      "preco_base": 10.0,
+      "status": "ok",
+      "nova": "18:50",
+      "conferido": true
+     },
+     {
+      "id": "shopee:46667420780",
+      "link": "https://s.shopee.com.br/7Kzk0HGVDR",
+      "titulo": "Powerbank Novo 12000mAh ou 26000mAh Grande Capacidade com Visor LED, 4 Cabos Integrados e Corpo Brilhante Portátil",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "46667420780",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258q-msqe41x5yo78d8",
+      "avaliacao": 4.9,
+      "vendidos": 2052,
+      "preco": "65.99",
+      "preco_antigo": "99.98",
+      "desconto": 34,
+      "hist": {
+       "dias": 3,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "power bank",
+      "tema": "Casa inteligente e luz",
+      "faixa": "medio",
+      "hora": "19:40",
+      "preco_base": 65.99,
+      "status": "ok",
+      "nova": "18:50",
       "conferido": true
      }
     ],
@@ -7887,7 +7955,7 @@
     ]
    },
    "feita_em": "00:43",
-   "conferido_em": "13:57"
+   "conferido_em": "18:50"
   }
  },
  "item_ids": {
