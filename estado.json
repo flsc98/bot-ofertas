@@ -988,7 +988,9 @@
   "https://s.shopee.com.br/LpeELaQgO": "2027-01-01",
   "shopee:22298306620": "2027-01-01",
   "shopee:12220001715": "2027-01-01",
-  "shopee:22998482488": "2027-01-01"
+  "shopee:22998482488": "2027-01-01",
+  "shopee:58220090685": "2027-01-01",
+  "shopee:58269460301": "2027-01-01"
  },
  "dias": {
   "2026-12-30": {
@@ -6483,7 +6485,8 @@
       "preco_base": 19.9,
       "status": "ok",
       "nova": "09:52",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 19.9
      }
     ],
     "Achados": [
@@ -7372,7 +7375,8 @@
       "preco_base": 19.9,
       "status": "ok",
       "nova": "09:58",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 19.9
      },
      {
       "id": "shopee:22998482488",
@@ -7404,6 +7408,71 @@
       "preco_base": 42.9,
       "status": "ok",
       "nova": "09:58",
+      "conferido": true,
+      "preco_agora": 42.9
+     },
+     {
+      "id": "shopee:58220090685",
+      "link": "https://s.shopee.com.br/W9RSq1Yva",
+      "titulo": "20.000mah Carregador Portátil Power Bank Solar 5 Em1 LED lanterna COM Saida 4 Cabos",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58220090685",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825aq-mu2ymj7fbu2y7e",
+      "avaliacao": 4.7,
+      "vendidos": 1129,
+      "preco": "73.98",
+      "preco_antigo": "246.60",
+      "desconto": 70,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "power bank",
+      "tema": "Celular e acessórios",
+      "faixa": "medio",
+      "hora": "14:15",
+      "preco_base": 73.98,
+      "status": "ok",
+      "nova": "13:55",
+      "conferido": true
+     },
+     {
+      "id": "shopee:58269460301",
+      "link": "https://s.shopee.com.br/2qXMFCdb6l",
+      "titulo": "Kit Caneta Apagável Mágica 0,8mm SP LORO Azul/Preta Material Escolar Papelaria",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58269460301",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lj-mtr5dmpvxjia3d",
+      "avaliacao": 4.9,
+      "vendidos": 1223,
+      "preco": "14.99",
+      "preco_antigo": "34.07",
+      "desconto": 56,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "material escolar",
+      "tema": "Volta às aulas",
+      "faixa": "isca",
+      "hora": "14:45",
+      "preco_base": 14.99,
+      "status": "ok",
+      "nova": "13:55",
       "conferido": true
      }
     ],
@@ -7763,7 +7832,7 @@
     ]
    },
    "feita_em": "00:46",
-   "conferido_em": "09:58"
+   "conferido_em": "13:55"
   }
  },
  "item_ids": {
