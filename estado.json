@@ -990,7 +990,9 @@
   "shopee:12220001715": "2027-01-01",
   "shopee:22998482488": "2027-01-01",
   "shopee:58220090685": "2027-01-01",
-  "shopee:58269460301": "2027-01-01"
+  "shopee:58269460301": "2027-01-01",
+  "shopee:21499491641": "2027-01-01",
+  "shopee:57356208902": "2027-01-01"
  },
  "dias": {
   "2026-12-30": {
@@ -6840,25 +6842,25 @@
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820m8-mo5vncqk1ssi68",
       "avaliacao": 4.9,
       "vendidos": 2147,
-      "preco": "128.71",
-      "preco_antigo": "218.15",
-      "desconto": 41,
+      "preco": "149.99",
+      "preco_antigo": "",
+      "desconto": 0,
       "hist": {
        "dias": 23,
        "periodo": 23,
        "minimo": 108.99,
        "normal": 149.99,
-       "nivel": "bom",
-       "selo": "📉 14% abaixo do preço normal",
-       "falso": false
+       "nivel": "normal",
+       "selo": "",
+       "falso": true
       },
       "busca": "aspirador de pó",
       "tema": "Eletrodomésticos",
       "faixa": "eletro",
       "hora": "13:50",
       "preco_base": 128.71,
-      "status": "ok",
-      "preco_agora": 128.71,
+      "status": "subiu",
+      "preco_agora": 149.99,
       "conferido": true
      },
      {
@@ -7045,25 +7047,25 @@
       "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rbn2-lpgp2ote7w8u35",
       "avaliacao": null,
       "vendidos": null,
-      "preco": "335.90",
-      "preco_antigo": "447.87",
-      "desconto": 25,
+      "preco": "372.90",
+      "preco_antigo": "",
+      "desconto": 0,
       "hist": {
        "dias": 15,
        "periodo": 15,
        "minimo": 335.9,
        "normal": 372.9,
-       "nivel": "otimo",
-       "selo": "🏆 Menor preço em 15 dias",
-       "falso": false
+       "nivel": "normal",
+       "selo": "",
+       "falso": true
       },
       "tema": "Verão",
       "conferido": true,
       "faixa": "caro",
       "hora": "17:20",
       "preco_base": 335.9,
-      "status": "ok",
-      "preco_agora": 335.9
+      "status": "subiu",
+      "preco_agora": 372.9
      },
      {
       "id": "https://s.shopee.com.br/20xWX64zeF",
@@ -7441,7 +7443,8 @@
       "preco_base": 73.98,
       "status": "ok",
       "nova": "13:55",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 73.98
      },
      {
       "id": "shopee:58269460301",
@@ -7473,6 +7476,71 @@
       "preco_base": 14.99,
       "status": "ok",
       "nova": "13:55",
+      "conferido": true,
+      "preco_agora": 14.99
+     },
+     {
+      "id": "shopee:21499491641",
+      "link": "https://s.shopee.com.br/8fV9BnOsuu",
+      "titulo": "Mop C/ cabo de 140 cm + 2 Refis - Rodinhas e Cesto Em Inox - Balde Centrífuga - CH",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "21499491641",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m0-mqm69hmdu3uo02",
+      "avaliacao": 4.8,
+      "vendidos": 3373,
+      "preco": "59.90",
+      "preco_antigo": "119.80",
+      "desconto": 50,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "mop",
+      "tema": "Limpeza e organização",
+      "faixa": "medio",
+      "hora": "19:10",
+      "preco_base": 59.9,
+      "status": "ok",
+      "nova": "18:48",
+      "conferido": true
+     },
+     {
+      "id": "shopee:57356208902",
+      "link": "https://s.shopee.com.br/3qPtQz1nuI",
+      "titulo": "Palmilha Ortopédica  4D Anatômica Alto Conforto Tênis Sapatos",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "57356208902",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820l8-mp8rytlm90cl8c",
+      "avaliacao": 4.9,
+      "vendidos": 3063,
+      "preco": "29.99",
+      "preco_antigo": "49.98",
+      "desconto": 40,
+      "hist": {
+       "dias": 4,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "tênis",
+      "tema": "Moda",
+      "faixa": "isca",
+      "hora": "19:40",
+      "preco_base": 29.99,
+      "status": "ok",
+      "nova": "18:48",
       "conferido": true
      }
     ],
@@ -7832,7 +7900,7 @@
     ]
    },
    "feita_em": "00:46",
-   "conferido_em": "13:55"
+   "conferido_em": "18:48"
   }
  },
  "item_ids": {
