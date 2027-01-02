@@ -323,7 +323,7 @@
   "https://s.shopee.com.br/1CS5bSfOC": "2026-12-29",
   "https://s.shopee.com.br/2LaMrtJmes": "2026-12-29",
   "shopee:58266258489": "2026-12-21",
-  "shopee:58269110000": "2026-12-26",
+  "shopee:58269110000": "2027-01-02",
   "shopee:23091546001": "2026-12-25",
   "shopee:58269499294": "2026-12-21",
   "shopee:58264166883": "2026-12-10",
@@ -341,7 +341,7 @@
   "shopee:19597985361": "2026-12-22",
   "shopee:23697565475": "2026-12-18",
   "shopee:23693605782": "2026-12-18",
-  "shopee:23799029495": "2026-12-30",
+  "shopee:23799029495": "2027-01-02",
   "shopee:23898629830": "2026-12-19",
   "shopee:51269297210": "2026-12-18",
   "shopee:23697491383": "2026-12-24",
@@ -1020,7 +1020,9 @@
   "https://s.shopee.com.br/6q2mHoHIW4": "2027-01-02",
   "https://s.shopee.com.br/6L6VgtJCY6": "2027-01-02",
   "shopee:23393729993": "2027-01-02",
-  "shopee:22798465103": "2027-01-02"
+  "shopee:22798465103": "2027-01-02",
+  "shopee:58206873598": "2027-01-02",
+  "shopee:22397353238": "2027-01-02"
  },
  "dias": {
   "2026-12-31": {
@@ -6453,6 +6455,75 @@
       "preco_base": 21.3,
       "status": "ok",
       "nova": "09:47",
+      "conferido": true,
+      "preco_agora": 21.3
+     },
+     {
+      "id": "shopee:58269110000",
+      "link": "https://s.shopee.com.br/AAJwyQI4er",
+      "titulo": "Esmalte Em Gel olho de gato Bella Rosa Soak Off UV Com LED - Cat eye",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58269110000",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820l8-mtlqj9c0z4zl02",
+      "avaliacao": 4.9,
+      "vendidos": 136,
+      "preco": "10.00",
+      "preco_antigo": "27.03",
+      "desconto": 63,
+      "hist": {
+       "dias": 23,
+       "periodo": 23,
+       "minimo": 10.0,
+       "normal": 16.99,
+       "nivel": "otimo",
+       "selo": "🏆 Menor preço em 23 dias",
+       "falso": false
+      },
+      "busca": "esmalte em gel",
+      "hora": "14:00",
+      "preco_base": 10.0,
+      "status": "ok",
+      "nova": "13:40",
+      "conferido": true
+     },
+     {
+      "id": "shopee:23799029495",
+      "link": "https://s.shopee.com.br/1LiYSBphZr",
+      "titulo": "Removedor de esmalte em gel",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Nail",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "23799029495",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfww01aa366f34",
+      "avaliacao": 4.8,
+      "vendidos": 2029,
+      "preco": "12.99",
+      "preco_antigo": "19.98",
+      "desconto": 35,
+      "hist": {
+       "dias": 12,
+       "periodo": 24,
+       "minimo": 12.99,
+       "normal": 12.99,
+       "nivel": "normal",
+       "selo": "",
+       "falso": false
+      },
+      "busca": "esmalte em gel",
+      "hora": "14:30",
+      "preco_base": 12.99,
+      "status": "ok",
+      "nova": "13:40",
       "conferido": true
      }
     ],
@@ -7330,7 +7401,8 @@
       "preco_base": 26.9,
       "status": "ok",
       "nova": "09:52",
-      "conferido": true
+      "conferido": true,
+      "preco_agora": 26.9
      },
      {
       "id": "shopee:22798465103",
@@ -7362,6 +7434,71 @@
       "preco_base": 49.0,
       "status": "ok",
       "nova": "09:52",
+      "conferido": true,
+      "preco_agora": 49.0
+     },
+     {
+      "id": "shopee:58206873598",
+      "link": "https://s.shopee.com.br/9ARPmkHqFj",
+      "titulo": "Tapete Peludo Felpudo De Sala Luxo 2,00 x 1,50 Grande Extra Macio Antiderrapante shaggy Premium",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "58206873598",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lw-mraqd6g7ghl181",
+      "avaliacao": 4.8,
+      "vendidos": 2044,
+      "preco": "55.89",
+      "preco_antigo": "109.59",
+      "desconto": 49,
+      "hist": {
+       "dias": 5,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "tapete sala",
+      "tema": "Decoração",
+      "faixa": "medio",
+      "hora": "14:10",
+      "preco_base": 55.89,
+      "status": "ok",
+      "nova": "13:47",
+      "conferido": true
+     },
+     {
+      "id": "shopee:22397353238",
+      "link": "https://s.shopee.com.br/70MvCjVEIY",
+      "titulo": "Kit 5 Suporte Organizador de Vassoura Rodo Mop Utensílios de Parede Gancho Multiuso Adesivo Cozinha",
+      "cupom": "",
+      "observacao": "",
+      "loja": "Shopee",
+      "grupo": "Achados",
+      "origem": "api",
+      "destaque": "",
+      "indica": "",
+      "item_id": "22397353238",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825ao-mtvyz2337if8c6",
+      "avaliacao": 4.7,
+      "vendidos": 2845,
+      "preco": "13.98",
+      "preco_antigo": "39.94",
+      "desconto": 65,
+      "hist": {
+       "dias": 5,
+       "nivel": "",
+       "selo": ""
+      },
+      "busca": "mop",
+      "tema": "Limpeza e organização",
+      "faixa": "isca",
+      "hora": "14:40",
+      "preco_base": 13.98,
+      "status": "ok",
+      "nova": "13:47",
       "conferido": true
      }
     ],
@@ -7725,7 +7862,7 @@
     ]
    },
    "feita_em": "00:37",
-   "conferido_em": "09:52"
+   "conferido_em": "13:47"
   }
  },
  "item_ids": {
